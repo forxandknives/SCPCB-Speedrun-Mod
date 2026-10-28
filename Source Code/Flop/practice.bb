@@ -74,6 +74,13 @@ Function DeletePracticeMenu(m.PracticeMenu)
 end function
 
 Function UpdatePracticeMenu(m.PracticeMenu)
+	
+	if keyhit(25) then
+		PracticeMenu = Not PracticeMenu
+	endif
+	
+	if not PracticeMenu then return
+
     m\menuIsHot = MouseInRect(m\rect)
     m\headerIsHot = MouseInRect(m\headerRect)
 

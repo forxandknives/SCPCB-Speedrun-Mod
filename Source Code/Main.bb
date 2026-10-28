@@ -488,7 +488,7 @@ Global RainbowMode% = GetINIInt(OptionFile, "options", "rainbow mode")
 
 ;;;;;;;;;;;;;;PRACTICE MODE;;;;;;;;;;;;;;;;;;;;;;
 
-Global PracticeMenu = true
+Global PracticeMenu = false
 Global menu.PracticeMenu = CreatePracticeMenu(MonitorWidth / 5, MonitorHeight / 4, MonitorWidth/3, MonitorHeight/3)
 
 
@@ -2528,7 +2528,7 @@ Function CreateDoor.Doors(lvl, x#, y#, z#, angle#, room.Rooms, dopen% = False,  
 	
 	EntityPickMode d\frameobj,2
 	
-	If d\open And big = False And Rand(8) = 1 Then d\AutoClose = True
+	If Rand(8) = 1 And d\open And big = False Then d\AutoClose = True
 	d\dir=big
 	d\room=room
 	
@@ -3439,9 +3439,7 @@ Repeat
 		Input_ResetTime = Max(Input_ResetTime-FPSfactor,0.0)
 	EndIf
 	
-	If PracticeMenu Then
-		UpdatePracticeMenu(menu)
-	EndIF
+	UpdatePracticeMenu(menu)
 
 	UpdateMusic()
 	If EnableSFXRelease Then AutoReleaseSounds()
