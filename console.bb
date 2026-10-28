@@ -2,6 +2,12 @@ Graphics 1280,720,32,2
 
 Const DEBUG_MODE% = false
 
+Global sound = LoadSound("SFX\Room\SinkholeFall.ogg")
+
+SoundVolume(sound, 0.1)
+LoopSound(sound)
+PlaySound(sound)
+
 ;If DEBUG_MODE Then AllocConsole()
 
 Const SplitStringMaxAmount = 100
@@ -229,12 +235,15 @@ until ShouldQuitGame = true
 DeleteFlopConsole(Flop)
 FreeImage(Floppa)
 ;FreeFont(FontMono)
+FreeSound(sound)
 
 Local leak% = CheckForMemoryLeaks()
 If leak Then
 	FlushKeys()
 	WaitKey()
 EndIf
+
+End
 
 Type FlopConsole
 

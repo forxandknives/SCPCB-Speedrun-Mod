@@ -704,9 +704,9 @@ Function UpdateMainMenu()
 								
 									If DEBUG_MODE Then
 										If SeedRNGDirectly Then
-											FPrint(Str(RerollChoice) + ": Rerolled " + Str(SeedsRerolled) + " With Seed: " + Str(RandomSeed) + " Code: " + Str(returnValue))
+											;Fprint(Str(RerollChoice) + ": Rerolled " + Str(SeedsRerolled) + " With Seed: " + Str(RandomSeed) + " Code: " + Str(returnValue))
 										Else
-											FPrint(Str(RerollChoice) + ": Rerolled " + Str(SeedsRerolled) + " With Seed: " + Str(RandomSeed) + " (" + GenerateSeedNumber(RandomSeed) + ") Code: " + Str(returnValue))
+											;Fprint(Str(RerollChoice) + ": Rerolled " + Str(SeedsRerolled) + " With Seed: " + Str(RandomSeed) + " (" + GenerateSeedNumber(RandomSeed) + ") Code: " + Str(returnValue))
 										EndIf
 										
 									EndIf	
@@ -719,7 +719,7 @@ Function UpdateMainMenu()
 							Wend
 							
 							If DEBUG_MODE Then								
-								FPrint("Total Rerolls: " + Str(SeedsRerolled) + " Good Seed: " + Str(RandomSeed))
+								;Fprint("Total Rerolls: " + Str(SeedsRerolled) + " Good Seed: " + Str(RandomSeed))
 							EndIf				
 						EndIf		
 						;;;;;;;;;;;;;;;;;;;;;;;;
@@ -1686,8 +1686,8 @@ Function UpdateMainMenu()
 					mouseWidth% = padding1*2 + rectWidth*2
 					;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 					If DEBUG_MODE Then
-						FPrint(Str("Slider: " + ShowInputsSlider))
-						FPrint(Str("BoxSize: " + boxSize))
+						;Fprint(Str("Slider: " + ShowInputsSlider))
+						;Fprint(Str("BoxSize: " + boxSize))
 					EndIf
 										
 					y = y + 35 * MenuScale

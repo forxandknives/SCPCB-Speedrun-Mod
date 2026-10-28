@@ -2368,7 +2368,7 @@ Function UpdateEvents()
 								EndIf
 								
 								If DEBUG_MODE Then
-									FPrint("PDTemp: " + Str(PDTemp))
+									;Fprint("PDTemp: " + Str(PDTemp))
 								EndIf
 								
 							EndIf

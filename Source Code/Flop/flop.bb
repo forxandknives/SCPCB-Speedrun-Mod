@@ -26,7 +26,7 @@ Const DO_NOT_REROLL      = 15
 Function FlopFunction()
 
 	Local cpuReturn% = CPUGenerator(Abs(MilliSecs()), CHECK_FOR_BEATABLE);2536653)
-	FPrint("CPU: " + Str(cpuReturn))
+	;Fprint("CPU: " + Str(cpuReturn))
 
 
 End Function
