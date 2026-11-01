@@ -79,10 +79,26 @@ end function
 Function UpdatePracticeMenu(m.PracticeMenu)
 	
 	if keyhit(25) then
-		PracticeMenu = Not PracticeMenu
+		PracticeMenu = true
+		
+		if PracticeMenu Then
+			if Menu3D = 0 Then
+				Menu3D = CreateRectangleMesh(2.0, 1.0)
+				EntityColor(Menu3D, 255, 255, 255)
+				EntityFx(Menu3D, 1)
+				EntityPickMode(Menu3D, 2)
+			EndIf
+			
+			if MenuTexture = 0 Then
+				MenuTexture = CreateTexture(512, 256, 1024) ;yea idk
+				TextureBlend(MenuTexture, 1)
+				EntityTexture(Menu3D, MenuTexture)
+			EndIf
+		EndIf
 	endif
 	
 	if not PracticeMenu then return
+		
 	
 	If Keyhit(38) Then ;L		
 		PositionMenu()
@@ -113,7 +129,7 @@ Function UpdatePracticeMenu(m.PracticeMenu)
 		m\pixelX = pixelX
 		m\pixelY = pixelY
 		
-		Debuglog("HIT AT: " + str(pixelX) + " : " + str(pixelY))
+		;Debuglog("HIT AT: " + str(pixelX) + " : " + str(pixelY))
 	Else
 		return ; We picked something that isn't the menu.
 	endif
@@ -172,6 +188,9 @@ End Function
 
 Function DrawPracticeMenu(m.PracticeMenu)
 
+	
+	if MenuTexture = 0 Then Return
+	
 	SetBuffer(TextureBuffer(MenuTexture))
 
 	Cls
@@ -212,6 +231,11 @@ Function DrawFlopButtons(m.PracticeMenu)
         endif    
         Rect(bx, by, m\buttons\rect\width, m\buttons\rect\height, hot)
 
+		if m\activeButton = m\buttons then
+			Color(0, 255, 0)
+			Rect(bx, by, m\buttons\rect\width, m\buttons\rect\height, false)
+		endif
+
         Local bmx% = m\buttons\rect\x + (m\buttons\rect\width / 2)
         Local bmy% = m\buttons\rect\y + (m\buttons\rect\height / 2)
         Color(255, 255, 255)
@@ -229,6 +253,12 @@ Function UpdateButtons(m.PracticeMenu)
 
 		if PointInRect(m\pixelX, m\pixelY, m\buttons\rect) Then
 			m\hotButton = m\buttons
+			
+			if MouseHit1 or MouseDown1 Then
+				m\activeButton = m\buttons
+				Debuglog("AMONGUS AT: " + FlopMillisecs())
+			Endif
+			
 		EndIf
         ;if MouseInRect(m\buttons\rect) Then
         ;    m\hotButton = m\buttons

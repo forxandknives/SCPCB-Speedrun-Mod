@@ -497,13 +497,14 @@ Global menu.PracticeMenu = CreatePracticeMenu(0, 0, 512, 256)
 
 ;;;;;;;;;;In-Game (3D) Menu Testing;;;;;;;;;;;;;;
 
-Global Menu3D = CreateRectangleMesh(2.0, 1.0)
-EntityColor(Menu3D, 255, 255, 255)
-EntityFx(Menu3D, 1)
-EntityPickMode(Menu3D, 2)
-
-Global MenuTexture = CreateTexture(512, 256, 16)
-EntityTexture(Menu3D, MenuTexture)
+Global Menu3D = 0;CreateRectangleMesh(2.0, 1.0)
+;EntityColor(Menu3D, 255, 255, 255)
+;EntityFx(Menu3D, 1)
+;EntityPickMode(Menu3D, 2)
+;
+Global MenuTexture = 0;CreateTexture(512, 256, 1024) ;yea idk
+;TextureBlend(MenuTexture, 1)
+;EntityTexture(Menu3D, MenuTexture)
 
 Function PositionMenu()
 
@@ -559,6 +560,9 @@ Function ResetSpeedrunVariables()
 	DeathEndTime = 0
 	;SeedsRerolled = 0
 	PracticeMenu = False
+	if Menu3D <> 0 Then FreeEntity(Menu3D)
+	if MenuTexture <> 0 Then FreeTexture(MenuTexture) : MenuTexture = 0
+
 	
 End Function
 
@@ -10146,6 +10150,9 @@ Function NullGame(playbuttonsfx%=True)
 	;DeInitExt
 	
 	ClearWorld
+	Menu3D = 0
+	MenuTexture = 0 ;Hacky but ok for now i guess :(
+	
 	ReloadAAFont()
 	Camera = 0
 	ark_blur_cam = 0
