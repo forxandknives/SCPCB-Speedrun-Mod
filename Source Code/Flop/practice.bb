@@ -85,7 +85,7 @@ Function UpdatePracticeMenu(m.PracticeMenu)
 			if Menu3D = 0 Then
 				Menu3D = CreateRectangleMesh(2.0, 1.0)
 				EntityColor(Menu3D, 255, 255, 255)
-				EntityFx(Menu3D, 1)
+				EntityFx(Menu3D, 1 + 8)
 				EntityPickMode(Menu3D, 2)
 			EndIf
 			
@@ -103,6 +103,10 @@ Function UpdatePracticeMenu(m.PracticeMenu)
 	If Keyhit(38) Then ;L		
 		PositionMenu()
 	EndIf
+	
+	Local floatDistance# = 0.00025
+	;PositionEntity(Menu3D, EntityX(Menu3D), EntityY(Menu3D) + (sin(FlopMillisecs()/15)) * floatDistance, EntityZ(Menu3D))
+	MoveEntity(Menu3D, 0, Sin(MilliSecs2() / 10) * floatDistance, 0)
 	
 	if EntityDistance(Collider, Menu3D) > 2.0 Then Return
 	
