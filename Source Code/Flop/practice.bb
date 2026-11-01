@@ -139,7 +139,7 @@ Function UpdatePracticeMenu(m.PracticeMenu)
 	endif
 
     m\menuIsHot = MouseInRect(m\rect)
-    m\headerIsHot = MouseInRect(m\headerRect)
+    m\headerIsHot = PointInRect(m\pixelX, m\pixelY, m\headerRect);MouseInRect(m\headerRect)
 
     ;REMOVE THIS
     ; If m\menuIsHot Then
@@ -215,7 +215,9 @@ Function DrawPracticeMenu(m.PracticeMenu)
     DrawFlopButtons(m)
 
 	;Cursor
-	Oval(m\pixelX, m\pixelY, 5, 5, 1)
+	Local radius% = 4
+	Local halfRadius% = radius / 2
+	Oval(m\pixelX - halfRadius, m\pixelY - halfRadius, radius, radius, 1)
 
     ;Reset back to white & buffer
     Color 255, 255, 255
