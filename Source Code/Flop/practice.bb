@@ -20,6 +20,9 @@ Type PracticeMenu
     field headerMX%
     field headerMY%
 
+	field pixelX%
+	field pixelY%
+
     field menuIsHot = false
 
     field buttons.FlopButton
@@ -80,6 +83,40 @@ Function UpdatePracticeMenu(m.PracticeMenu)
 	endif
 	
 	if not PracticeMenu then return
+	
+	If Keyhit(38) Then ;L		
+		PositionMenu()
+	EndIf
+	
+	if EntityDistance(Collider, Menu3D) > 2.0 Then Return
+	
+	Local pick = CameraPick(Camera, MonitorWidth/2, MonitorHeight/2)
+	
+	if pick = Menu3D then
+		Local hitX# = PickedX()
+		Local hitY# = PickedY()
+		Local hitZ# = PickedZ()
+		
+		TFormPoint(hitX, hitY, hitZ, 0, Menu3D)
+		Local x# = TFormedX()
+		Local y# = TFormedY()
+		
+		Local tWidth = 512
+		Local tHeight = 256
+		
+		Local pWidth = 2.0
+		Local pHeight = 1.0
+		
+		Local pixelX = Int((x + (pWidth / 2.0)) / pWidth * tWidth)
+		Local pixelY = Int(((pHeight / 2.0) - y) / pHeight * tHeight)
+		
+		m\pixelX = pixelX
+		m\pixelY = pixelY
+		
+		Debuglog("HIT AT: " + str(pixelX) + " : " + str(pixelY))
+	Else
+		return ; We picked something that isn't the menu.
+	endif
 
     m\menuIsHot = MouseInRect(m\rect)
     m\headerIsHot = MouseInRect(m\headerRect)
@@ -132,7 +169,12 @@ Function UpdatePracticeMenu(m.PracticeMenu)
 
 End Function
 
+
 Function DrawPracticeMenu(m.PracticeMenu)
+
+	SetBuffer(TextureBuffer(MenuTexture))
+
+	Cls
 
     ;Menu base rectangle
     Color(m\r, m\g, m\b)
@@ -149,8 +191,13 @@ Function DrawPracticeMenu(m.PracticeMenu)
     ;Buttons
     DrawFlopButtons(m)
 
-    ;Reset back to white
+	;Cursor
+	Oval(m\pixelX, m\pixelY, 5, 5, 1)
+
+    ;Reset back to white & buffer
     Color 255, 255, 255
+    SetBuffer(BackBuffer())
+    
 End Function
 
 Function DrawFlopButtons(m.PracticeMenu)
@@ -180,9 +227,12 @@ Function UpdateButtons(m.PracticeMenu)
 
     for m\buttons = Each FlopButton
 
-        if MouseInRect(m\buttons\rect) Then
-            m\hotButton = m\buttons
-        endif
+		if PointInRect(m\pixelX, m\pixelY, m\buttons\rect) Then
+			m\hotButton = m\buttons
+		EndIf
+        ;if MouseInRect(m\buttons\rect) Then
+        ;    m\hotButton = m\buttons
+        ;endif
 
     next
 

@@ -57,3 +57,19 @@ Function MouseInRect%(r.Rectangle)
 
     Return True
 End Function
+
+Function PointInRect%(x#, y#, r.Rectangle)
+	if x < r\x Then Return False
+	if x > r\x + r\width Then Return False
+	if y < r\y Then Return False
+	if y > r\y + r\height Then Return False
+	
+	Return True
+
+End Function
+
+
+
+
+
+

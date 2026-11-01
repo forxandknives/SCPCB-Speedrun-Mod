@@ -50,3 +50,29 @@ Function Split(s$, delimiter$)
 	
 
 End Function
+
+Function CreateRectangleMesh(width#, height#)
+
+	Local mesh = CreateMesh()
+	Local surf = CreateSurface(mesh)
+	
+	Local hw# = width/2.0
+	Local hh# = height/2.0
+	
+	Local v0 = AddVertex(surf, -hw,  hh, 0, 0.0, 0.0) ;Top Left
+	Local v1 = AddVertex(surf,  hw,  hh, 0, 1.0, 0.0) ;Top Right
+	Local v2 = AddVertex(surf,  hw, -hh, 0, 1.0, 1.0) ;Bottom Right
+	Local v3 = AddVertex(surf, -hw, -hh, 0, 0.0, 1.0) ;Bottom Left
+	
+	AddTriangle(surf, v0, v1, v2)
+	AddTriangle(surf, v0, v2, v3)
+	
+	UpdateNormals(mesh)
+	
+	Return mesh
+
+End Function
+
+
+
+

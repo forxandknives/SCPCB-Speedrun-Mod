@@ -488,11 +488,32 @@ Global RainbowMode% = GetINIInt(OptionFile, "options", "rainbow mode")
 
 ;;;;;;;;;;;;;;PRACTICE MODE;;;;;;;;;;;;;;;;;;;;;;
 
-Global PracticeMenu = false
-Global menu.PracticeMenu = CreatePracticeMenu(MonitorWidth / 5, MonitorHeight / 4, MonitorWidth/3, MonitorHeight/3)
+Global PracticeMenu = False
+;Global menu.PracticeMenu = CreatePracticeMenu(MonitorWidth / 5, MonitorHeight / 4, MonitorWidth/3, MonitorHeight/3)
+Global menu.PracticeMenu = CreatePracticeMenu(0, 0, 512, 256) 
 
 
 ;;;;;;;;;;;;;;PRACTICE MODE;;;;;;;;;;;;;;;;;;;;;;
+
+;;;;;;;;;;In-Game (3D) Menu Testing;;;;;;;;;;;;;;
+
+Global Menu3D = CreateRectangleMesh(2.0, 1.0)
+EntityColor(Menu3D, 255, 255, 255)
+EntityFx(Menu3D, 1)
+EntityPickMode(Menu3D, 2)
+
+Global MenuTexture = CreateTexture(512, 256, 16)
+EntityTexture(Menu3D, MenuTexture)
+
+Function PositionMenu()
+
+	PositionEntity(Menu3D, EntityX(Camera), EntityY(Camera), EntityZ(Camera))
+	RotateEntity(Menu3D, EntityPitch(Camera), EntityYaw(Camera), 0)
+	MoveEntity(Menu3D, 0, 0, 1.5)
+
+End Function
+
+;;;;;;;;;;In-Game (3D) Menu Testing;;;;;;;;;;;;;;
 
 Const DEBUG_MODE% = True
 
@@ -507,6 +528,8 @@ EndIf
 Function QuitGame()
 	FSOUND_Stream_Stop(CurrMusicStream)
 	DeletePracticeMenu(menu)
+	FreeEntity(Menu3D)
+	FreeTexture(MenuTexture)
 	End
 end Function
 
@@ -535,6 +558,7 @@ Function ResetSpeedrunVariables()
 	DeathStartTime = 0
 	DeathEndTime = 0
 	;SeedsRerolled = 0
+	PracticeMenu = False
 	
 End Function
 
@@ -3338,7 +3362,7 @@ End Type
 
 Global I_Zone.MapZones = New MapZones
 
-Function StartMainLoop()
+Function STARTMAINLOOP()
 End Function
 
 ;----------------------------------------------------------------------------------------------------------------------------------------------------
@@ -3385,7 +3409,7 @@ Repeat
 		EndIf
 	EndIf
 	
-	Cls
+	Cls		
 	
 	If ShouldIncreasePlayTime Then
 		PlayTime = MilliSecs() - RunStartTime
@@ -3438,8 +3462,6 @@ Repeat
 	Else
 		Input_ResetTime = Max(Input_ResetTime-FPSfactor,0.0)
 	EndIf
-	
-	UpdatePracticeMenu(menu)
 
 	UpdateMusic()
 	If EnableSFXRelease Then AutoReleaseSounds()
@@ -3482,6 +3504,9 @@ Repeat
 		
 		UpdateMainMenu()
 	Else
+	
+		UpdatePracticeMenu(menu)
+	
 		UpdateStreamSounds()
 		
 		ShouldPlay = Min(PlayerZone,2)
@@ -4001,7 +4026,7 @@ Forever
 ;----------------------------------------------------------------------------------------------------------------------------------------------------
 ;----------------------------------------------------------------------------------------------------------------------------------------------------
 
-Function EndMainLoop()
+Function ENDMAINLOOP()
 End Function
 
 Function QuickLoadEvents()
@@ -8048,9 +8073,9 @@ Function DrawGUI()
 		AAText TimerX, TimerY, Str(minutes) + ":" + secondsString + "." + Left(msString, 3), True, True						
 	EndIf
 
-	;If PracticeMenu Then
-	;	DrawPracticeMenu(menu)
-	;EndIf
+	If PracticeMenu Then
+		DrawPracticeMenu(menu)
+	EndIf
 
 	
 	If PrevInvOpen And (Not InvOpen) Then MoveMouse viewport_center_x, viewport_center_y
