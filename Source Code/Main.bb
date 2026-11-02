@@ -3507,9 +3507,7 @@ Repeat
 		EndIf	
 		
 		UpdateMainMenu()
-	Else
-	
-		UpdatePracticeMenu(menu)
+	Else	
 	
 		UpdateStreamSounds()
 		
@@ -3637,6 +3635,7 @@ Repeat
 				UpdateParticles_Devil()
 				UpdateParticles_Time#=0
 			EndIf
+			UpdatePracticeMenu(menu)
 		EndIf
 		
 		If InfiniteStamina% Then Stamina = Min(100, Stamina + (100.0-Stamina)*0.01*FPSfactor)
@@ -3899,7 +3898,7 @@ Repeat
 				FlushKeys()
 			EndIf
 		EndIf
-		
+		;UpdatePracticeMenu(menu)
 		DrawGUI()
 		
 		If EndingTimer < 0 Then
