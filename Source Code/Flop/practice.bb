@@ -1,4 +1,5 @@
 Include "Source Code/Flop/flopFunctions.bb"
+Include "Source Code/Flop/practice_menu_screens.bb"
 
 Type PracticeMenu
 
@@ -51,14 +52,18 @@ Function CreatePracticeMenu.PracticeMenu(x%, y%, width%, height%)
     m\headerRect\height = m\rect\height / 10
     m\headerText = "Here is the header text yippee!"
 
-    Local buttonWidth% = m\rect\width / 4
-    Local buttonHeight% = m\rect\height / 10
+    ;Local buttonWidth% = m\rect\width / 4
+    ;Local buttonHeight% = m\rect\height / 10
 
     Local startY% = m\rect\y + m\headerRect\height
 
-    m\buttons = CreateFlopButton("Amongus", m\rect\x, startY, buttonWidth, buttonHeight)
-    m\buttons\xOffset = m\buttons\rect\x - m\rect\x
-    m\buttons\yOffset = m\buttons\rect\y - m\rect\y
+    ;m\buttons = CreateFlopButton("Amongus", m\rect\x, startY, buttonWidth, buttonHeight)
+    ;m\buttons\xOffset = m\buttons\rect\x - m\rect\x
+    ;m\buttons\yOffset = m\buttons\rect\y - m\rect\y
+
+	;m\buttons = CreateFlopButton("GAY SEX", m\rect\x + buttonWidth + 10, startY, buttonWidth, buttonHeight)
+    ;m\buttons\xOffset = m\buttons\rect\x - m\rect\x
+    ;m\buttons\yOffset = m\buttons\rect\y - m\rect\y
 
     m\hotButton = null
     m\activeButton = null
@@ -90,15 +95,14 @@ Function UpdatePracticeMenu(m.PracticeMenu)
 			EndIf
 			
 			if MenuTexture = 0 Then
-				MenuTexture = CreateTexture(512, 256, 1024) ;yea idk
+				MenuTexture = CreateTexture(m\rect\width, m\rect\height, 1 + 16 + 256 + 1024) ;yea idk
 				TextureBlend(MenuTexture, 1)
 				EntityTexture(Menu3D, MenuTexture)
 			EndIf
 		EndIf
 	endif
 	
-	if not PracticeMenu then return
-		
+	if not PracticeMenu then return		
 	
 	If Keyhit(38) Then ;L		
 		PositionMenu()
@@ -106,9 +110,9 @@ Function UpdatePracticeMenu(m.PracticeMenu)
 	
 	Local floatDistance# = 0.00025
 	;PositionEntity(Menu3D, EntityX(Menu3D), EntityY(Menu3D) + (sin(FlopMillisecs()/15)) * floatDistance, EntityZ(Menu3D))
-	MoveEntity(Menu3D, 0, Sin(MilliSecs2() / 10) * floatDistance, 0)
+	;MoveEntity(Menu3D, 0, Sin(MilliSecs2() / 10) * floatDistance, 0)
 	
-	if EntityDistance(Collider, Menu3D) > 2.0 Then Return
+	if EntityDistance(Collider, Menu3D) > 2.0 Then Return		
 	
 	Local pick = CameraPick(Camera, MonitorWidth/2, MonitorHeight/2)
 	
@@ -121,8 +125,8 @@ Function UpdatePracticeMenu(m.PracticeMenu)
 		Local x# = TFormedX()
 		Local y# = TFormedY()
 		
-		Local tWidth = 512
-		Local tHeight = 256
+		Local tWidth = m\rect\width
+		Local tHeight = m\rect\height
 		
 		Local pWidth = 2.0
 		Local pHeight = 1.0
@@ -137,6 +141,11 @@ Function UpdatePracticeMenu(m.PracticeMenu)
 	Else
 		return ; We picked something that isn't the menu.
 	endif
+
+	;Clear the buttons because we are doing immediate ui.
+	For m\buttons = Each FlopButton
+		DeleteFlopButton(m\buttons)
+	Next
 
     m\menuIsHot = MouseInRect(m\rect)
     m\headerIsHot = PointInRect(m\pixelX, m\pixelY, m\headerRect);MouseInRect(m\headerRect)
@@ -185,7 +194,10 @@ Function UpdatePracticeMenu(m.PracticeMenu)
         m\headerIsActive = false        
     endif
 
-    UpdateButtons(m)
+	;Here we should choose which screen to draw.
+	CreatePracticeMenuHomeScreen(m)
+
+    ;UpdateButtons(m)
 
 End Function
 
@@ -208,13 +220,18 @@ Function DrawPracticeMenu(m.PracticeMenu)
     Rect(m\headerRect\x, m\headerRect\y, m\headerRect\width, m\headerRect\height, m\headerIsHot)
 
     ;Header Text
-    AASetFont(FontMonoSmall)
+    AASetFont(MenuFont)
     AAText(m\headerRect\x + (m\headerRect\width/2), m\headerRect\y + (m\headerRect\height / 2), m\headerText, true, true)
 
     ;Buttons
     DrawFlopButtons(m)
 
 	;Cursor
+	if MouseDown1 Then
+		Color(0, 255, 0)
+	else
+		Color(255, 255, 255)
+	endif
 	Local radius% = 4
 	Local halfRadius% = radius / 2
 	Oval(m\pixelX - halfRadius, m\pixelY - halfRadius, radius, radius, 1)
@@ -228,8 +245,8 @@ End Function
 Function DrawFlopButtons(m.PracticeMenu)
     For m\buttons = each FlopButton
         Color(m\buttons\r, m\buttons\g, m\buttons\b)
-        Local bx% = m\rect\x + m\buttons\xOffset
-        Local by% = m\rect\y + m\buttons\yOffset
+        Local bx% = m\rect\x + m\buttons\rect\x;xOffset
+        Local by% = m\rect\y + m\buttons\rect\y;yOffset
 
         Local hot% = false
         if m\buttons = m\hotButton then 
@@ -245,7 +262,7 @@ Function DrawFlopButtons(m.PracticeMenu)
         Local bmx% = m\buttons\rect\x + (m\buttons\rect\width / 2)
         Local bmy% = m\buttons\rect\y + (m\buttons\rect\height / 2)
         Color(255, 255, 255)
-        AASetFont(FontMonoSmall)        
+        AASetFont(MenuFont)        
         AAText(bmx, bmy, m\buttons\buttonText, true, true)
     Next
 End Function
@@ -260,9 +277,8 @@ Function UpdateButtons(m.PracticeMenu)
 		if PointInRect(m\pixelX, m\pixelY, m\buttons\rect) Then
 			m\hotButton = m\buttons
 			
-			if MouseHit1 or MouseDown1 Then
+			if MouseHit1 Then
 				m\activeButton = m\buttons
-				Debuglog("AMONGUS AT: " + FlopMillisecs())
 			Endif
 			
 		EndIf

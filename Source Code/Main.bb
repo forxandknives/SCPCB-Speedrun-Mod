@@ -24,6 +24,7 @@ Include "Source Code/KeyName.bb"
 
 Include "Source Code/Flop/flop.bb"
 Include "Source Code/Flop/practice.bb"
+Include "Source Code/Flop/practice_menu_screens.bb"
 
 Global OptionFile$ = "options.ini"
 
@@ -42,7 +43,7 @@ Wend
 ErrorFile = ErrorFile+Str(ErrorFileInd)+".txt"
 
 Global UpdaterFont%
-Global Font1%, Font2%, Font3%, Font4%, Font5%, FontMono%, FontMonoSmall
+Global Font1%, Font2%, Font3%, Font4%, Font5%, FontMono%, FontMonoSmall, MenuFont
 Global ConsoleFont%
 
 Global VersionNumber$ = "1.3.11"
@@ -241,6 +242,7 @@ Font4%    = AALoadFont("GFX\font\DS-DIGI\DS-Digital.ttf", Int(60 * (GraphicHeigh
 Font5%    = AALoadFont("GFX\font\Journal\Journal.ttf", Int(58 * (GraphicHeight / 1024.0)), 0,0,0)
 FontMono% = AALoadFont("GFX\font\mono\mono.ttf", Int(58 * (GraphicHeight / 1024.0)), 0, 0, 0)
 FontMonoSmall% = AALoadFont("GFX\font\mono\mono.ttf", Int(30 * (GraphicHeight / 1024.0)), 0, 0, 0)
+MenuFont% = AALoadFont("GFX\font\mono\mono.ttf", Int(MenuTextureHeight * 0.08), 1, 0, 0)
  
 Global CreditsFont%,CreditsFont2%
 
@@ -490,8 +492,7 @@ Global RainbowMode% = GetINIInt(OptionFile, "options", "rainbow mode")
 
 Global PracticeMenu = False
 ;Global menu.PracticeMenu = CreatePracticeMenu(MonitorWidth / 5, MonitorHeight / 4, MonitorWidth/3, MonitorHeight/3)
-Global menu.PracticeMenu = CreatePracticeMenu(0, 0, 512, 256) 
-
+Global menu.PracticeMenu = CreatePracticeMenu(0, 0, MenuTextureWidth, MenuTextureHeight) 
 
 ;;;;;;;;;;;;;;PRACTICE MODE;;;;;;;;;;;;;;;;;;;;;;
 
@@ -502,7 +503,7 @@ Global Menu3D = 0;CreateRectangleMesh(2.0, 1.0)
 ;EntityFx(Menu3D, 1)
 ;EntityPickMode(Menu3D, 2)
 ;
-Global MenuTexture = 0;CreateTexture(512, 256, 1024) ;yea idk
+Global MenuTexture = 0;CreateTexture(512, 256, 1024)
 ;TextureBlend(MenuTexture, 1)
 ;EntityTexture(Menu3D, MenuTexture)
 

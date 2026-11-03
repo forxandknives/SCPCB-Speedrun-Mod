@@ -1,3 +1,9 @@
+Include "Source Code/Flop/practice.bb"
+
+Global MenuTextureWidth%  = 1024
+Global MenuTextureHeight% = 512
+
+
 Type Rectangle
     field x%
     field y%
@@ -30,7 +36,7 @@ Function CreateRect.Rectangle(x%, y%, width%, height%)
     return r
 End Function
 
-Function CreateFlopButton.FlopButton(buttonText$, x%, y%, width%, height%, r%=0, g%=0, b%=0)
+Function UIDoButton%(m.PracticeMenu, buttonText$, x%, y%, width%, height%, r%=0, g%=0, b%=0)
     Local f.FlopButton = new FlopButton
     f\id = FlopMillisecs()
     f\rect = CreateRect(x, y, width, height)
@@ -39,9 +45,22 @@ Function CreateFlopButton.FlopButton(buttonText$, x%, y%, width%, height%, r%=0,
     f\b = b
     f\buttonText = buttonText
 
+	if PointInRect(m\pixelX, m\pixelY, f\rect) then
+		m\hotButton = f
+		if MouseHit1 Then
+			m\activeButton = f
+			return true
+		endif
+	endif
+
     ;MAKE IT SO MINIMUM BUTTON WIDTH IS NOT LOWER THAN STRING WIDTH
 
-    return f
+    return false
+End Function
+
+Function DeleteFlopButton(f.FlopButton)
+	Delete(f\rect)
+	Delete(f)
 End Function
 
 Function MouseInRect%(r.Rectangle)
@@ -68,7 +87,36 @@ Function PointInRect%(x#, y#, r.Rectangle)
 
 End Function
 
+Function TeleportPlayer(StrTemp$)
 
+	Select StrTemp
+		Case "895", "scp-895"
+			StrTemp = "coffin"
+		Case "scp-914"
+			StrTemp = "914"
+		Case "offices", "office"
+			StrTemp = "room2offices"
+	End Select
+	
+	For r.Rooms = Each Rooms
+		If r\RoomTemplate\Name = StrTemp Then
+			;PositionEntity (Collider, EntityX(r\obj), 0.7, EntityZ(r\obj))
+			PositionEntity (Collider, EntityX(r\obj), EntityY(r\obj)+0.7, EntityZ(r\obj))
+			ResetEntity(Collider)
+			UpdateDoors()
+			UpdateRooms()
+			For it.Items = Each Items
+				it\disttimer = 0
+			Next
+			PlayerRoom = r
+			Exit
+		EndIf
+	Next
+	
+	If PlayerRoom\RoomTemplate\Name <> StrTemp Then CreateConsoleMsg("Room not found.",255,150,0)
+	
+
+End Function
 
 
 
