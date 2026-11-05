@@ -1,7 +1,7 @@
 Include "Source Code/Flop/practice.bb"
 
-Global MenuTextureWidth%  = 1024
-Global MenuTextureHeight% = 512
+Global MenuTextureWidth%  = 2048
+Global MenuTextureHeight% = 1024
 
 
 Type Rectangle
@@ -45,6 +45,8 @@ Function UIDoButton%(m.PracticeMenu, buttonText$, x%, y%, width%, height%, r%=0,
     f\b = b
     f\buttonText = buttonText
 
+	;Currently if 2 or more buttons are overlapping, when clicking on
+	;a button, both or more buttons are activated instead of just 1 button.
 	if PointInRect(m\pixelX, m\pixelY, f\rect) then
 		m\hotButton = f
 		if MouseHit1 Then

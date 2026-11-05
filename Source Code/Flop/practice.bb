@@ -11,6 +11,8 @@ Type PracticeMenu
     field g%
     field b%
 
+	field activeScreen%
+
     field headerRect.Rectangle
     field headerText$
     field headerR%
@@ -29,6 +31,10 @@ Type PracticeMenu
     field buttons.FlopButton
     field hotButton.FlopButton
     field activeButton.FlopButton
+    
+    field buttonWidth%
+    field buttonHeight%
+    field padding%
 
 end type
 
@@ -45,6 +51,8 @@ Function CreatePracticeMenu.PracticeMenu(x%, y%, width%, height%)
     m\r = 30
     m\g = 30
     m\b = 30
+
+	m\activeScreen = HOME_SCREEN
 
     m\headerRect\x = m\rect\x
     m\headerRect\y = m\rect\y
@@ -67,6 +75,10 @@ Function CreatePracticeMenu.PracticeMenu(x%, y%, width%, height%)
 
     m\hotButton = null
     m\activeButton = null
+
+	m\buttonWidth = m\rect\width / 4
+	m\buttonHeight = m\rect\height / 10
+	m\padding = Int(Floor(m\rect\height / 25))
 
     return m
 end function
@@ -195,7 +207,16 @@ Function UpdatePracticeMenu(m.PracticeMenu)
     endif
 
 	;Here we should choose which screen to draw.
-	CreatePracticeMenuHomeScreen(m)
+	Select(m\activeScreen)
+		case HOME_SCREEN:
+			CreatePracticeMenuHomeScreen(m)
+		case SECOND_SCREEN:
+			CreatePracticeMenuSecondScreen(m)
+		case CHEAT_SCREEN:
+			CreatePracticeMenuCheatScreen(m)
+		default
+			Debuglog("UNKNOWN ACTIVE SCREEN -> ID: " + str(m\activeScreen))
+	end select
 
     ;UpdateButtons(m)
 
@@ -262,8 +283,20 @@ Function DrawFlopButtons(m.PracticeMenu)
         Local bmx% = m\buttons\rect\x + (m\buttons\rect\width / 2)
         Local bmy% = m\buttons\rect\y + (m\buttons\rect\height / 2)
         Color(255, 255, 255)
-        AASetFont(MenuFont)        
-        AAText(bmx, bmy, m\buttons\buttonText, true, true)
+        
+        ;This will cut off the button text if it is wider than the button itself.
+        AASetFont(MenuFont)              
+        Local textLength% = AAStringWidth(m\buttons\buttonText)
+        if textLength > m\buttons\rect\width then
+	        for i = len(m\buttons\buttonText) to 1 Step -1
+		        Local sub$ = Left(m\buttons\buttonText, i)		        
+		        if AAStringWidth(sub) <= m\buttons\rect\width then
+			        m\buttons\buttonText = sub
+			        exit
+			    endif
+	        next
+		endif
+        AAText(Int(bmx), Int(bmy), m\buttons\buttonText, true, true)
     Next
 End Function
 
