@@ -48,8 +48,8 @@ Global ConsoleFont%
 
 Global VersionNumber$ = "1.3.11"
 Global CompatibleNumber$ = "1.3.11" ;Only change this if the version given isn't working with the current build version - ENDSHN
-Global SpeedrunVersion$ = "0.0.8"
-Global VersionDate$ = "CHANGE THIS"
+Global SpeedrunVersion$ = "0.0.9"
+Global VersionDate$ = "November 6 8:30 PM EST"
 
 Global MenuWhite%, MenuBlack%
 Global ButtonSFX%
@@ -216,7 +216,7 @@ Global GameSaved%
 
 Global CanSave% = True
 
-AppTitle "SCP - Containment Breach v"+ VersionNumber + " Speedrun Mod v" + SpeedrunVersion + " Fast53"
+AppTitle "SCP - Containment Breach v"+ VersionNumber + " Speedrun Mod v" + SpeedrunVersion
 
 PlayStartupVideos()
 
@@ -529,7 +529,7 @@ EndIf
 ;FlopFunction()
 Function QuitGame()
 	FSOUND_Stream_Stop(CurrMusicStream)
-	DeletePracticeMenu(menu)
+	;DeletePracticeMenu(menu)
 	FreeEntity(Menu3D)
 	FreeTexture(MenuTexture)
 	End
@@ -565,6 +565,32 @@ Function ResetSpeedrunVariables()
 	if MenuTexture <> 0 Then FreeTexture(MenuTexture) : MenuTexture = 0
 
 	
+End Function
+
+Function FormatTimerString$(time%)
+	Local ms% = Int(time Mod 1000)
+	Local seconds% = (Time / 1000) Mod 60
+	Local minutes% = Int((time / 1000) / 60)
+		
+	Local secondsString$ = Str(seconds)
+		
+	If seconds < 10 Then
+		secondsString = "0" + secondsString
+	EndIf
+	
+	Local msString$ = Str(ms)
+	
+	If ms < 10 Then
+		msString = "00" + msString
+	EndIf 
+	
+	If ms < 100 Then
+		msString = "0" + msString		
+	EndIf
+
+	Local finalString$ = Str(minutes) + ":" + secondsString + "." + Left(msString, 3)
+	
+	Return finalString
 End Function
 
 Function CopyTextToClipBoard%(inputText$)
@@ -3774,9 +3800,9 @@ Repeat
 				darkA = Max(darkA, Min(Abs(FallTimer / 400.0), 1.0))				
 			EndIf
 			
-			;If SelectedItem <> Null Then
-			;	If SelectedItem\itemtemplate\tempname = "navigator" Or SelectedItem\itemtemplate\tempname = "nav" Then darkA = Max(darkA, 0.5)
-			;End If
+			If SelectedItem <> Null Then
+				If SelectedItem\itemtemplate\tempname = "navigator" Or SelectedItem\itemtemplate\tempname = "nav" Then darkA = Max(darkA, 0.5)
+			End If
 			If SelectedScreen <> Null Then darkA = Max(darkA, 0.5)
 			
 			EntityAlpha(Dark, darkA)	
@@ -3961,7 +3987,6 @@ Repeat
 		
 		DrawQuickLoading()
 		
-		UpdateAchievementMsg()
 		;UpdateSaveMSG()
 	End If
 	
@@ -4541,33 +4566,22 @@ Function DrawEnding()
 		
 		Color 0, 255, 0
 		
-		AAText(GraphicWidth * 0.01, GraphicHeight * 0.40, "Ending " + SpeedrunEnding, False, True)
-		Local ms% = Int(Gametime Mod 1000)
-		Local seconds% = (GameTime / 1000) Mod 60
-		Local minutes% = Int((Gametime / 1000) / 60)
-			
-		Local secondsString$ = Str(seconds)
-			
-		If seconds < 10 Then
-			secondsString = "0" + secondsString
-		EndIf
+		AAText(GraphicWidth * 0.01, GraphicHeight * 0.40, "Ending " + SpeedrunEnding, False, True)		
 		
-		Local msString$ = Str(ms)
+		AAText(GraphicWidth * 0.01, GraphicHeight * 0.45, "Game Time: " + FormatTimerString(GameTime), False, True)
 		
-		If ms < 10 Then
-			msString = "00" + msString
-		EndIf 
+		AAText(GraphicWidth * 0.01, GraphicHeight * 0.50, "Real Time: " + FormatTimerString(PlayTime), False, True)
 		
-		If ms < 100 Then
-			msString = "0" + msString		
-		EndIf
+		AAText(GraphicWidth * 0.01, GraphicHeight * 0.55, "Seed: " + RandomSeed, False, True)
 		
-		AAText(GraphicWidth * 0.01, GraphicHeight * 0.45, "Finished in: " + Str(minutes) + ":" + Str(secondsString) + "." + Left(msString, 3), False, True)
-		
-		AAText(GraphicWidth * 0.01, GraphicHeight * 0.50, "Seed: " + RandomSeed, False, True)
-		
+		Local achievementCount% = 0
+		For i = 0 To MAXACHIEVEMENTS-1
+			achievementCount = achievementCount+ Achievements(i)
+		Next		
+		AAText(GraphicWidth * 0.01, GraphicHeight * 0.60, "Achievements: " + Str(achievementCount) + "/" + Str(MAXACHIEVEMENTS), False, True)
+
 		If SeedRNGDirectly Then
-			AAText(GraphicWidth * 0.01, GraphicHeight * 0.55, "RNG Seeded Directly", False, True)
+			AAText(GraphicWidth * 0.01, GraphicHeight * 0.65, "RNG Seeded Directly", False, True)
 		EndIf
 		
 		Color 255, 255, 255
@@ -5337,29 +5351,7 @@ Function DrawGUI()
 	Else
 		HidePointer()
 		ShowSeed = False
-	EndIf 		
-
-
-	; The code to actually show the timer is at the bottom of DrawGUI().	
-	Local ms% = Int(Gametime Mod 1000)
-	Local seconds% = (GameTime / 1000) Mod 60
-	Local minutes% = Int((Gametime / 1000) / 60)
-		
-	Local secondsString$ = Str(seconds)
-		
-	If seconds < 10 Then
-		secondsString = "0" + secondsString
-	EndIf
-	
-	Local msString$ = Str(ms)
-	
-	If ms < 10 Then
-		msString = "00" + msString
-	EndIf 
-	
-	If ms < 100 Then
-		msString = "0" + msString		
-	EndIf	
+	EndIf 			
 	
 	If ShowSeedIsBeatable Then
 		If Not(IsSeedBeatable) Then
@@ -5375,21 +5367,29 @@ Function DrawGUI()
 		EndIf
 	EndIf
 	
-	;If (GuaranteedOmni) Then 
-	;	
-	;	AASetFont ConsoleFont
-	;	Color 255, 255, 255
-	;	
-	;	Local omniText$ = "Guaranteed omni enabled"
-	;	AAText(MonitorWidth / 2, MonitorHeight - 2*AAStringHeight(omniText), omniText, True, False)
-	;	
-	;EndIf
+	If (GuaranteedOmni) Then 
+		
+		AASetFont ConsoleFont
+		Color 255, 255, 255
+		
+		Local omniText$ = "Guaranteed omni enabled"
+		AAText(MonitorWidth / 2, MonitorHeight - 2*AAStringHeight(omniText), omniText, True, False)
+		
+	EndIf
 	
-	If ShowInputs Then			
-		
-		DrawInputs()
-		
+	If (GuaranteedPD) Then
+		AASetFont ConsoleFont
+		Color 255, 255, 255
+		Local pdText$ = "Guaranteed PD exit enabled"
+		AAText(MonitorWidth/2, MonitorHeight - AAStringHeight(pdText), pdText, True, False)
+	EndIf		
+
+	
+	If ShowInputs Then					
+		DrawInputs()			
 	EndIf	
+	
+	UpdateAchievementMsg()
 	
 	If ESP Then
 		CameraProject(Camera, EntityX(Curr173\Collider), EntityY(Curr173\Collider), EntityZ(Curr173\Collider))				
@@ -5474,7 +5474,7 @@ Function DrawGUI()
 	If RunFinished Then
 		Color 0, 255, 0
 		AASetFont Font2
-		AAText (GraphicWidth/2), (GraphicHeight/2), "Ending " + SpeedrunEnding + " Finished In: " + Str(minutes) + ":" + secondsString + "." + Left(msString, 3), True, True
+		AAText (GraphicWidth/2), (GraphicHeight/2), "Ending " + SpeedrunEnding + " Finished In: " + FormatTimerString(GameTime), True, True
 		AAText (GraphicWidth/2), (GraphicHeight * 0.55), "Seed: " + RandomSeed, True, True
 		If SeedRNGDirectly Then
 			AAText (GraphicWidth/2), (GraphicHeight * 0.60), "RNG Seeded Directly", True, True
@@ -8074,7 +8074,7 @@ Function DrawGUI()
 			Color TimerR, TimerG, TimerB
 		EndIf
 		AASetFont FontMono
-		AAText TimerX, TimerY, Str(minutes) + ":" + secondsString + "." + Left(msString, 3), True, True						
+		AAText TimerX, TimerY, FormatTimerString(GameTime), True, True						
 	EndIf
 
 	If PracticeMenu Then
@@ -8122,11 +8122,24 @@ Function DrawInputs()
 		EndIf	
 		Rect(MonitorWidth - (padding1 * 2) - (boxSize * 2) - mouseWidth, MonitorHeight - padding1*2 - barHeight - boxSize, boxSize, boxSize, sPressed)
 		
+		Local escapePressed% = False
+		If KeyDown(1) Then ;1 is escape key
+			escapePressed = True
+		EndIf
+		Rect(MonitorWidth - (padding1 * 3) - (boxSize * 3) - mouseWidth, MonitorHeight - padding1*3 - barHeight - boxSize*2, boxSize, boxSize, escapePressed)
+		
 		Local wPressed% = False	
 		If KeyDown(KEY_UP) Then
 			wPressed = True				
 		EndIf
-		Rect(MonitorWidth - (padding1 * 2) - (boxSize * 2) - mouseWidth, MonitorHeight - padding1*3 - barHeight - boxSize*2, boxSize, boxSize, wPressed)
+		Rect(MonitorWidth - (padding1 * 2) - (boxSize * 2) - mouseWidth, MonitorHeight - padding1*3 - barHeight - boxSize*2, boxSize, boxSize, wPressed)			
+		
+		Local savePressed% = False
+		If KeyDown(KEY_SAVE) Then
+			savePressed = True
+		EndIf
+		Rect(MonitorWidth - padding1 - boxSize - mouseWidth, MonitorHeight - padding1*3 - barHeight - boxSize*2, boxSize, boxSize, savePressed)
+
 		
 		Local aPressed% = False
 		If KeyDown(KEY_LEFT) Then
