@@ -25,6 +25,7 @@ Include "Source Code/KeyName.bb"
 Include "Source Code/Flop/flop.bb"
 Include "Source Code/Flop/practice.bb"
 Include "Source Code/Flop/practice_menu_screens.bb"
+Include "Source Code/Flop/flopFunctions.bb"
 
 Global OptionFile$ = "options.ini"
 
@@ -325,7 +326,7 @@ Global PlayerZone%, PlayerRoom.Rooms
 Global GrabbedEntity%
 
 Global InvertMouse% = GetINIInt(OptionFile, "options", "invert mouse y")
-Global MouseHit1%, MouseDown1%, MouseHit2%, DoubleClick%, LastMouseHit1%, MouseUp1%
+Global MouseHit1%, MouseDown1%, MouseHit2%, DoubleClick%, LastMouseHit1%, MouseUp1%, MouseReleased1%, MouseReleased2%
 
 Global GodMode%, NoClip%, NoClipSpeed# = 2.0
 
@@ -493,7 +494,7 @@ Global RainbowMode% = GetINIInt(OptionFile, "options", "rainbow mode")
 Global PracticeMenu = False
 ;Global menu.PracticeMenu = CreatePracticeMenu(MonitorWidth / 5, MonitorHeight / 4, MonitorWidth/3, MonitorHeight/3)
 Global menu.PracticeMenu = CreatePracticeMenu(0, 0, MenuTextureWidth, MenuTextureHeight) 
-
+Global PracticeMenuUIID% = 0 ; 0 Means no ui.
 ;;;;;;;;;;;;;;PRACTICE MODE;;;;;;;;;;;;;;;;;;;;;;
 
 ;;;;;;;;;;In-Game (3D) Menu Testing;;;;;;;;;;;;;;
@@ -517,7 +518,7 @@ End Function
 
 ;;;;;;;;;;In-Game (3D) Menu Testing;;;;;;;;;;;;;;
 
-Const DEBUG_MODE% = True
+Const DEBUG_MODE% = False
 
 
 
@@ -3488,6 +3489,9 @@ Repeat
 		If prevmousedown1 = True And MouseDown1=False Then MouseUp1 = True Else MouseUp1 = False
 		
 		MouseHit2 = MouseHit(2)
+		
+		MouseReleased1 = MouseReleased(1)
+		MouseReleased2 = MouseReleased(2)
 		
 		If (Not MouseDown1) And (Not MouseHit1) Then GrabbedEntity = 0
 	Else
@@ -13275,9 +13279,13 @@ Function ResetInput()
 	MouseHit2 = 0
 	MouseDown1 = 0
 	MouseUp1 = 0
+	MouseReleased1 = 0
+	MouseReleased2 = 0
 	MouseHit(1)
 	MouseHit(2)
 	MouseDown(1)
+	MouseReleased(1)
+	MouseReleased(2)
 	GrabbedEntity = 0
 	Input_ResetTime# = 10.0
 	

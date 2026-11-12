@@ -1,5 +1,6 @@
 Include "Source Code/Flop/flopFunctions.bb"
 Include "Source Code/Flop/practice_menu_screens.bb"
+Include "Source Code/Flop/practice_ui.bb"
 
 Type PracticeMenu
 
@@ -28,9 +29,12 @@ Type PracticeMenu
 
     field menuIsHot = false
 
+	field UIID%
     field buttons.FlopButton
-    field hotButton.FlopButton
-    field activeButton.FlopButton
+    field hotUIID%
+    field hotUIIDLastFrame%
+    field activeUIID%
+    field activeUIIDLastFrame%
     
     field buttonWidth%
     field buttonHeight%
@@ -73,8 +77,12 @@ Function CreatePracticeMenu.PracticeMenu(x%, y%, width%, height%)
     ;m\buttons\xOffset = m\buttons\rect\x - m\rect\x
     ;m\buttons\yOffset = m\buttons\rect\y - m\rect\y
 
-    m\hotButton = null
-    m\activeButton = null
+	m\UIID = 0
+    m\hotUIID = 0
+    m\hotUIIDLastFrame = 0
+    
+    m\activeUIID = 0
+    ;m\activeButtonIDLastFrame = 0
 
 	m\buttonWidth = m\rect\width / 4
 	m\buttonHeight = m\rect\height / 10
@@ -158,6 +166,17 @@ Function UpdatePracticeMenu(m.PracticeMenu)
 	For m\buttons = Each FlopButton
 		DeleteFlopButton(m\buttons)
 	Next
+	m\buttons = null
+	m\UIID = 0
+	
+	if (not MouseDown1) and (not MouseReleased1) then
+		m\activeUIID = 0
+	endif
+	
+	m\hotUIIDLastFrame = m\hotUIID
+	m\hotUIID = 0
+	;m\activeButtonIDLastFrame = m\activeButtonID
+	;m\activeButtonID = 0
 
     m\menuIsHot = MouseInRect(m\rect)
     m\headerIsHot = PointInRect(m\pixelX, m\pixelY, m\headerRect);MouseInRect(m\headerRect)
@@ -253,7 +272,7 @@ Function DrawPracticeMenu(m.PracticeMenu)
 	else
 		Color(255, 255, 255)
 	endif
-	Local radius% = 4
+	Local radius% = 12
 	Local halfRadius% = radius / 2
 	Oval(m\pixelX - halfRadius, m\pixelY - halfRadius, radius, radius, 1)
 
@@ -270,12 +289,12 @@ Function DrawFlopButtons(m.PracticeMenu)
         Local by% = m\rect\y + m\buttons\rect\y;yOffset
 
         Local hot% = false
-        if m\buttons = m\hotButton then 
+        if m\buttons\id = m\hotUIID then 
             hot = true 
         endif    
         Rect(bx, by, m\buttons\rect\width, m\buttons\rect\height, hot)
 
-		if m\activeButton = m\buttons then
+		if m\activeUIID = m\buttons\id then
 			Color(0, 255, 0)
 			Rect(bx, by, m\buttons\rect\width, m\buttons\rect\height, false)
 		endif
@@ -302,16 +321,16 @@ End Function
 
 Function UpdateButtons(m.PracticeMenu)
 
-    m\hotButton = null
-    m\activeButton = null
+    m\hotUIID = 0
+    m\activeUIID = 0
 
     for m\buttons = Each FlopButton
 
 		if PointInRect(m\pixelX, m\pixelY, m\buttons\rect) Then
-			m\hotButton = m\buttons
+			m\hotUIID = m\buttons\id
 			
 			if MouseHit1 Then
-				m\activeButton = m\buttons
+				m\activeUIID = m\buttons\id
 			Endif
 			
 		EndIf
