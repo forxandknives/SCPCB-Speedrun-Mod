@@ -3,7 +3,6 @@ Include "Source Code/Flop/practice.bb"
 Global MenuTextureWidth%  = 2048
 Global MenuTextureHeight% = 1024
 
-
 Type Rectangle
     field x%
     field y%
@@ -27,6 +26,25 @@ Type FlopButton
     field buttonText$
 End Type    
 
+Type FlopText
+	field id%
+	
+	field s$
+	
+	field x%
+	field y%
+	
+	field cx%
+	field cy%
+	
+	field r%
+	field g%
+	field b%
+	
+	;Giving it a rect incase we want some hover events or whatever.
+	field rect.Rectangle
+end type
+
 Function CreateRect.Rectangle(x%, y%, width%, height%) 
     Local r.Rectangle = new Rectangle
     r\x = x
@@ -36,56 +54,16 @@ Function CreateRect.Rectangle(x%, y%, width%, height%)
     return r
 End Function
 
-Function UIDoButton%(m.PracticeMenu, buttonText$, x%, y%, width%, height%, r%=0, g%=0, b%=0)
-    Local f.FlopButton = new FlopButton
-    m\UIID = m\UIID + 1
-    f\id = m\UIID
-    f\rect = CreateRect(x, y, width, height)
-    f\r = r
-    f\g = g
-    f\b = b
-    f\buttonText = buttonText
-
-	if ui_element_is_active(m, f\id) then		
-		if MouseReleased1 and PointInRect(m\pixelX, m\pixelY, f\rect)
-			m\activeUIID = 0
-			MouseReleased1 = false
-			debuglog("RELEASED MOUSE ON BUTTON")
-			return true
-		endif
-	else if ui_element_is_hot(m, f\id) then
-		if MouseHit1 then
-			m\activeUIID = f\id
-			MouseHit1 = false
-			debuglog("SET BUTTON ACTIVE")
-		endif
-	endif
-
-	If PointInRect(m\pixelX, m\pixelY, f\rect) then
-		;DebugLog("SET BUTTON HOT")
-		ui_element_set_hot(m, f\id)
-	endif
-
-
-	;Currently if 2 or more buttons are overlapping, when clicking on
-	;a button, both or more buttons are activated instead of just 1 button.
-	;if PointInRect(m\pixelX, m\pixelY, f\rect) then
-	;	m\hotButton = f
-	;	if MouseHit1 Then
-	;		m\activeButton = f
-	;		return true
-	;	endif
-	;endif
-
-    ;MAKE IT SO MINIMUM BUTTON WIDTH IS NOT LOWER THAN STRING WIDTH
-
-    return false
-End Function
 
 Function DeleteFlopButton(f.FlopButton)
 	Delete(f\rect)
 	Delete(f)
 End Function
+
+Function DeleteFlopText(f.FlopText)
+	Delete(f\rect)
+	delete(f)
+end function
 
 Function MouseInRect%(r.Rectangle)
 

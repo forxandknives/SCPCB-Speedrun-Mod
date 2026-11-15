@@ -40,6 +40,7 @@ Type PracticeMenu
     field buttonHeight%
     field padding%
 
+	field texts.FlopText
 end type
 
 Function CreatePracticeMenu.PracticeMenu(x%, y%, width%, height%)
@@ -91,6 +92,7 @@ Function CreatePracticeMenu.PracticeMenu(x%, y%, width%, height%)
     return m
 end function
 
+;NOT IN USE
 Function DeletePracticeMenu(m.PracticeMenu)
     delete m\rect
     delete m\headerRect
@@ -98,6 +100,7 @@ Function DeletePracticeMenu(m.PracticeMenu)
         delete m\buttons\rect
         delete m\buttons
     Next    
+	    
     delete m
 end function
 
@@ -118,7 +121,11 @@ Function UpdatePracticeMenu(m.PracticeMenu)
 				MenuTexture = CreateTexture(m\rect\width, m\rect\height, 1 + 16 + 256 + 1024) ;yea idk
 				TextureBlend(MenuTexture, 1)
 				EntityTexture(Menu3D, MenuTexture)
-			EndIf
+			EndIf					
+			
+			;if MenuImage = 0 Then
+			;	MenuImage = CreateImage(m\rect\width, m\rect\height)
+			;EndIf
 		EndIf
 	endif
 	
@@ -128,7 +135,7 @@ Function UpdatePracticeMenu(m.PracticeMenu)
 		PositionMenu()
 	EndIf
 	
-	Local floatDistance# = 0.00025
+	;Local floatDistance# = 0.00025
 	;PositionEntity(Menu3D, EntityX(Menu3D), EntityY(Menu3D) + (sin(FlopMillisecs()/15)) * floatDistance, EntityZ(Menu3D))
 	;MoveEntity(Menu3D, 0, Sin(MilliSecs2() / 10) * floatDistance, 0)
 	
@@ -166,7 +173,12 @@ Function UpdatePracticeMenu(m.PracticeMenu)
 	For m\buttons = Each FlopButton
 		DeleteFlopButton(m\buttons)
 	Next
+	For m\texts = Each FlopText
+		DeleteFlopText(m\texts)
+	next
+	
 	m\buttons = null
+	m\texts = null
 	m\UIID = 0
 	
 	if (not MouseDown1) and (not MouseReleased1) then
@@ -266,6 +278,9 @@ Function DrawPracticeMenu(m.PracticeMenu)
     ;Buttons
     DrawFlopButtons(m)
 
+	;Text
+	DrawFlopTexts(m)
+
 	;Cursor
 	if MouseDown1 Then
 		Color(0, 255, 0)
@@ -274,19 +289,22 @@ Function DrawPracticeMenu(m.PracticeMenu)
 	endif
 	Local radius% = 12
 	Local halfRadius% = radius / 2
-	Oval(m\pixelX - halfRadius, m\pixelY - halfRadius, radius, radius, 1)
+	Oval(m\pixelX - halfRadius, m\pixelY - halfRadius, radius, radius, 1)	
 
     ;Reset back to white & buffer
     Color 255, 255, 255
-    SetBuffer(BackBuffer())
+    SetBuffer(BackBuffer())       
     
 End Function
 
+;BUTTONS;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 Function DrawFlopButtons(m.PracticeMenu)
     For m\buttons = each FlopButton
         Color(m\buttons\r, m\buttons\g, m\buttons\b)
         Local bx% = m\rect\x + m\buttons\rect\x;xOffset
         Local by% = m\rect\y + m\buttons\rect\y;yOffset
+
+		debuglog(m\buttons\buttonText)
 
         Local hot% = false
         if m\buttons\id = m\hotUIID then 
@@ -341,3 +359,36 @@ Function UpdateButtons(m.PracticeMenu)
     next
 
 End Function
+;BUTTONS;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+;TEXT;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+Function DrawFlopTexts(m.PracticeMenu)
+
+	For m\texts = Each FlopText		
+		if ui_element_is_hot(m, m\texts\id) then
+			Color(0, 0, 255)
+			Rect(m\texts\rect\x, m\texts\rect\y, m\texts\rect\width, m\texts\rect\height, true)
+		endif
+			
+		Color(m\texts\r, m\texts\g, m\texts\b)
+		AASetFont(MenuFont)
+		AAText(m\texts\rect\x, m\texts\rect\y, m\texts\s, m\texts\cx, m\texts\cy)
+	next
+
+End Function
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

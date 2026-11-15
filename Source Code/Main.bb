@@ -508,6 +508,8 @@ Global MenuTexture = 0;CreateTexture(512, 256, 1024)
 ;TextureBlend(MenuTexture, 1)
 ;EntityTexture(Menu3D, MenuTexture)
 
+;Global MenuImage = 0
+
 Function PositionMenu()
 
 	PositionEntity(Menu3D, EntityX(Camera), EntityY(Camera), EntityZ(Camera))
@@ -533,6 +535,8 @@ Function QuitGame()
 	;DeletePracticeMenu(menu)
 	FreeEntity(Menu3D)
 	FreeTexture(MenuTexture)
+	NullGame()
+	;FreeImage(MenuImage)
 	End
 end Function
 
@@ -564,6 +568,7 @@ Function ResetSpeedrunVariables()
 	PracticeMenu = False
 	if Menu3D <> 0 Then FreeEntity(Menu3D)
 	if MenuTexture <> 0 Then FreeTexture(MenuTexture) : MenuTexture = 0
+	;If MenuImage <> 0 Then FreeImage(MenuImage) : MenuImage = 0
 
 	
 End Function
