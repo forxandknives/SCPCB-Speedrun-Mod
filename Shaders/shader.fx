@@ -16,6 +16,11 @@ struct PS_INPUT
 	float2 UV : TEXCOORD0;
 };
 
+float4 JustReturn(PS_INPUT input) : COLOR0 {
+	float4 tc = tex2D(RectSampler, input.UV);
+	return tc;
+}
+
 float4 MainPS_NEW(PS_INPUT input) : COLOR0
 {
 	//A random shader i stole off of shadertoy. https://www.shadertoy.com/view/ctcSRj
@@ -63,7 +68,7 @@ technique UVColorPSOnly
 	pass P0
 	{
 		VertexShader = NULL;
-		PixelShader = compile ps_2_0 MainPS_NEW();
+		PixelShader = compile ps_2_0 JustReturn();
 	}
 }
 
