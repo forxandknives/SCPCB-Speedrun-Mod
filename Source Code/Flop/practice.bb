@@ -14,6 +14,9 @@ Type PracticeMenu
 
 	field activeScreen%
 
+	field menuWidth#
+	field menuHeight#
+
     field headerRect.Rectangle
     field headerText$
     field headerR%
@@ -58,6 +61,9 @@ Function CreatePracticeMenu.PracticeMenu(x%, y%, width%, height%)
     m\b = 30
 
 	m\activeScreen = HOME_SCREEN
+
+	m\menuWidth#  = 2.0
+	m\menuHeight# = 1.0
 
     m\headerRect\x = m\rect\x
     m\headerRect\y = m\rect\y
@@ -106,12 +112,38 @@ end function
 
 Function UpdatePracticeMenu(m.PracticeMenu)
 	
-	if keyhit(25) then
+	if keyhit(25) then ;p
 		PracticeMenu = true
+		
+		;TEMPORARY -> REMOVE
+		For snd.Sound = Each Sound
+			For i = 0 To 31
+				If snd\channels[i]<>0 Then
+					StopChannel snd\channels[i]
+				EndIf
+			Next
+		Next
+		
+		For e.Events = Each Events
+			If e\EventName = "alarm" Then 
+				If e\room\NPC[0] <> Null Then RemoveNPC(e\room\NPC[0])
+				If e\room\NPC[1] <> Null Then RemoveNPC(e\room\NPC[1])
+				If e\room\NPC[2] <> Null Then RemoveNPC(e\room\NPC[2])
+				
+				FreeEntity e\room\Objects[0] : e\room\Objects[0]=0
+				FreeEntity e\room\Objects[1] : e\room\Objects[1]=0
+				PositionEntity Curr173\Collider, 0,0,0
+				ResetEntity Curr173\Collider
+				ShowEntity Curr173\obj
+				RemoveEvent(e)
+				Exit
+			EndIf
+		Next
+		CreateConsoleMsg("Stopped all sounds.")
 		
 		if PracticeMenu Then
 			if Menu3D = 0 Then
-				Menu3D = CreateRectangleMesh(2.0, 1.0)
+				Menu3D = CreateRectangleMesh(m\menuWidth, m\menuHeight)
 				EntityColor(Menu3D, 255, 255, 255)
 				EntityFx(Menu3D, 1 + 8)
 				EntityPickMode(Menu3D, 2)
@@ -119,13 +151,13 @@ Function UpdatePracticeMenu(m.PracticeMenu)
 			
 			if MenuTexture = 0 Then
 				MenuTexture = CreateTexture(m\rect\width, m\rect\height, 1 + 16 + 256 + 1024) ;yea idk
+				;TextureFilter("MenuTexture", 1 + 2 + 1024)
 				TextureBlend(MenuTexture, 1)
 				EntityTexture(Menu3D, MenuTexture)
-			EndIf					
-			
-			;if MenuImage = 0 Then
-			;	MenuImage = CreateImage(m\rect\width, m\rect\height)
-			;EndIf
+				SetEffectTexture(shader\shader, "myRect", MenuTexture)
+				SetEntityEffect(Menu3D, shader\shader)
+				FlopTimerSetStartTimeToNow()
+			EndIf
 		EndIf
 	endif
 	
@@ -155,8 +187,8 @@ Function UpdatePracticeMenu(m.PracticeMenu)
 		Local tWidth = m\rect\width
 		Local tHeight = m\rect\height
 		
-		Local pWidth = 2.0
-		Local pHeight = 1.0
+		Local pWidth = m\menuWidth
+		Local pHeight = m\menuHeight
 		
 		Local pixelX = Int((x + (pWidth / 2.0)) / pWidth * tWidth)
 		Local pixelY = Int(((pHeight / 2.0) - y) / pHeight * tHeight)
@@ -259,6 +291,17 @@ Function DrawPracticeMenu(m.PracticeMenu)
 	
 	if MenuTexture = 0 Then Return
 	
+	;Check if shader file(s) got edited, then re-load them.
+	Local sft% = FileTime(ShaderFolderPath)
+	;DebugLog("EDIT TIME: " + str(sft))
+	If ShaderFolderEditTime <> sft then
+		ShaderFolderEditTime = sft
+		DeleteFlopShader(shader)
+		shader = CreateFlopShader("shader.fx")
+		SetEffectTexture(shader\shader, "myRect", MenuTexture)
+		SetEntityEffect(Menu3D, shader\shader)
+	endif
+	
 	SetBuffer(TextureBuffer(MenuTexture))
 
 	Cls
@@ -273,7 +316,7 @@ Function DrawPracticeMenu(m.PracticeMenu)
 
     ;Header Text
     AASetFont(MenuFont)
-    AAText(m\headerRect\x + (m\headerRect\width/2), m\headerRect\y + (m\headerRect\height / 2), m\headerText, true, true)
+    AAText(int(floor(m\headerRect\x + (m\headerRect\width/2))), int(floor(m\headerRect\y + (m\headerRect\height / 2))), m\headerText, true, true)
 
     ;Buttons
     DrawFlopButtons(m)
@@ -291,9 +334,12 @@ Function DrawPracticeMenu(m.PracticeMenu)
 	Local halfRadius% = radius / 2
 	Oval(m\pixelX - halfRadius, m\pixelY - halfRadius, radius, radius, 1)	
 
+	SetEffectFloat(shader\shader, "Time", float(FlopTimerGetElapsedTime()/1000.0))
+
     ;Reset back to white & buffer
     Color 255, 255, 255
-    SetBuffer(BackBuffer())       
+    SetBuffer(BackBuffer())
+    
     
 End Function
 
@@ -304,7 +350,7 @@ Function DrawFlopButtons(m.PracticeMenu)
         Local bx% = m\rect\x + m\buttons\rect\x;xOffset
         Local by% = m\rect\y + m\buttons\rect\y;yOffset
 
-		debuglog(m\buttons\buttonText)
+		;debuglog(m\buttons\buttonText)
 
         Local hot% = false
         if m\buttons\id = m\hotUIID then 
@@ -372,7 +418,7 @@ Function DrawFlopTexts(m.PracticeMenu)
 			
 		Color(m\texts\r, m\texts\g, m\texts\b)
 		AASetFont(MenuFont)
-		AAText(m\texts\rect\x, m\texts\rect\y, m\texts\s, m\texts\cx, m\texts\cy)
+		AAText(int(floor(m\texts\rect\x)), int(floor(m\texts\rect\y)), m\texts\s, m\texts\cx, m\texts\cy)
 	next
 
 End Function

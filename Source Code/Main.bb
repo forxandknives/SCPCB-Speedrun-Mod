@@ -26,6 +26,7 @@ Include "Source Code/Flop/flop.bb"
 Include "Source Code/Flop/practice.bb"
 Include "Source Code/Flop/practice_menu_screens.bb"
 Include "Source Code/Flop/flopFunctions.bb"
+Include "Source Code/Flop/flopShaders.bb"
 
 Global OptionFile$ = "options.ini"
 
@@ -243,7 +244,10 @@ Font4%    = AALoadFont("GFX\font\DS-DIGI\DS-Digital.ttf", Int(60 * (GraphicHeigh
 Font5%    = AALoadFont("GFX\font\Journal\Journal.ttf", Int(58 * (GraphicHeight / 1024.0)), 0,0,0)
 FontMono% = AALoadFont("GFX\font\mono\mono.ttf", Int(58 * (GraphicHeight / 1024.0)), 0, 0, 0)
 FontMonoSmall% = AALoadFont("GFX\font\mono\mono.ttf", Int(30 * (GraphicHeight / 1024.0)), 0, 0, 0)
-MenuFont% = AALoadFont("GFX\font\mono\mono.ttf", Int(MenuTextureHeight * 0.08), 1, 0, 0)
+
+;Local fh% = int(floor((MenuTextureHeight * 0.08) / 12) * 12)
+
+MenuFont% = AALoadFont("GFX\font\mono\mono.ttf", int(72 * (GraphicHeight / 1024.0)), 0, 0, 0)
  
 Global CreditsFont%,CreditsFont2%
 
@@ -509,6 +513,7 @@ Global MenuTexture = 0;CreateTexture(512, 256, 1024)
 ;EntityTexture(Menu3D, MenuTexture)
 
 ;Global MenuImage = 0
+Global shader.FlopShader = CreateFlopShader("shader.fx")
 
 Function PositionMenu()
 
@@ -536,6 +541,7 @@ Function QuitGame()
 	FreeEntity(Menu3D)
 	FreeTexture(MenuTexture)
 	NullGame()
+	DeleteAllFlopShaders()
 	;FreeImage(MenuImage)
 	End
 end Function
@@ -8174,7 +8180,9 @@ Function DrawMenu()
 	CatchErrors("Uncaught (DrawMenu)")
 	
 	Local x%, y%, width%, height%
-	If api_GetFocus() = 0 Then ;Game is out of focus -> pause the game
+	Local tempFocus% = api_GetFocus()
+	;debuglog("FOCUS: " + str(tempFocus))
+	If tempFocus = 0 Then ;Game is out of focus -> pause the game		
 		If (Not Using294) Then
 			MenuOpen = True
 			PauseSounds()

@@ -1,0 +1,109 @@
+Include "Source Code/Flop/practice.bb"
+Include "Source Code/Flop/flopFunctions.bb"
+
+Function ui_element_is_active(m.PracticeMenu, id%)
+	
+	if m\activeUIID = id then return true	
+	return false
+
+End Function
+
+Function ui_element_is_hot(m.PracticeMenu, id%)
+	if m\hotUIIDLastFrame = id then return true
+	return false
+end function
+
+Function ui_element_set_hot(m.PracticeMenu, id%)
+	m\hotUIID = id
+end function
+
+Function ui_do_button%(m.PracticeMenu, buttonText$, x%, y%, width%, height%, r%=0, g%=0, b%=0)
+    Local f.FlopButton = new FlopButton
+    m\UIID = m\UIID + 1
+    f\id = m\UIID
+    f\rect = CreateRect(x, y, width, height)
+    f\r = r
+    f\g = g
+    f\b = b
+    f\buttonText = buttonText
+
+	if ui_element_is_active(m, f\id) then		
+		if MouseReleased1 and PointInRect(m\pixelX, m\pixelY, f\rect)
+			m\activeUIID = 0
+			MouseReleased1 = false
+			return true
+		endif
+	else if ui_element_is_hot(m, f\id) then
+		if MouseHit1 then
+			m\activeUIID = f\id
+			MouseHit1 = false
+			debuglog("SET BUTTON ACTIVE")
+		endif
+	endif
+
+	If PointInRect(m\pixelX, m\pixelY, f\rect) then
+		ui_element_set_hot(m, f\id)
+	endif
+
+    ;MAKE IT SO MINIMUM BUTTON WIDTH IS NOT LOWER THAN STRING WIDTH
+
+    return false
+End Function
+
+Function ui_do_text(m.PracticeMenu, s$, x%, y%, centerX%=false, centerY%=false, r%=255, g%=255, b%=255)
+
+	local f.FlopText = new FlopText
+	m\UIID = m\UIID + 1
+	f\id = m\UIID
+	
+	f\s = s
+	
+	f\rect = new Rectangle
+	f\rect\x = x
+	f\rect\y = y
+	AASetFont(MenuFont)
+	f\rect\width = AAStringWidth(f\s)
+	f\rect\height = AAStringHeight(f\s)
+	
+	f\cx = centerX
+	f\cy = centerY
+	
+	f\r = r
+	f\g = g
+	f\b = b
+
+	if ui_element_is_active(m, f\id) then		
+		if MouseReleased1 and PointInRect(m\pixelX, m\pixelY, f\rect)
+			m\activeUIID = 0
+			MouseReleased1 = false
+			return true
+		endif
+	else if ui_element_is_hot(m, f\id) then
+		if MouseHit1 then
+			m\activeUIID = f\id
+			MouseHit1 = false
+			debuglog("SET BUTTON ACTIVE")
+		endif
+	endif
+
+	If PointInRect(m\pixelX, m\pixelY, f\rect) then
+		debuglog("we in this biatch")
+		ui_element_set_hot(m, f\id)
+	endif
+
+End Function
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
