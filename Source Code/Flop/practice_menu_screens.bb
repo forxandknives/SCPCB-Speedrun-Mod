@@ -21,6 +21,13 @@ Function CreatePracticeMenuHomeScreen(m.PracticeMenu)
 		m\activeScreen = CHEAT_SCREEN
 	Endif
 
+	startX = startX + m\padding + m\buttonWidth
+	
+	Local toggleButton = ui_do_button(m, "OMNI", startX, startY, m\buttonWidth, m\buttonHeight, GuaranteedOmni)
+	if toggleButton then
+		GuaranteedOmni = not GuaranteedOmni
+	endif
+
 	startX = m\rect\x + m\padding
 	startY = startY + m\padding + m\buttonHeight
 	Local TestText = ui_do_text(m, "TEST TEXT AMONGUS GAY SEX", startX, startY, false, false, 0, 255, 0)

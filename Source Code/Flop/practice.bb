@@ -110,10 +110,12 @@ Function DeletePracticeMenu(m.PracticeMenu)
     delete m
 end function
 
+Global BindToPlayer% = true
+
 Function UpdatePracticeMenu(m.PracticeMenu)
 	
 	if keyhit(25) then ;p
-		PracticeMenu = true
+		PracticeMenu = true		
 		
 		;TEMPORARY -> REMOVE
 		For snd.Sound = Each Sound
@@ -159,6 +161,19 @@ Function UpdatePracticeMenu(m.PracticeMenu)
 				FlopTimerSetStartTimeToNow()
 			EndIf
 		EndIf
+		
+		;BindToPlayer = not BindToPlayer
+		;if BindToPlayer then
+		;	EntityParent(Menu3D, Collider, false)
+		;	PositionEntity(Menu3D, 0.0, -0.15, 1.5)
+		;	RotateEntity(Menu3D, 0, 0, 0)
+		;	ShowEntity(Menu3D)
+		;else
+		;	EntityParent(Menu3D, 0, true)
+		;endif
+		;
+		;Maybe another time...
+		
 	endif
 	
 	if not PracticeMenu then return		
@@ -352,13 +367,32 @@ Function DrawFlopButtons(m.PracticeMenu)
 
 		;debuglog(m\buttons\buttonText)
 
-        Local hot% = false
-        if m\buttons\id = m\hotUIID then 
-            hot = true 
-        endif    
-        Rect(bx, by, m\buttons\rect\width, m\buttons\rect\height, hot)
+        ;Local hot% = false
+        ;if m\buttons\id = m\hotUIID then 
+        ;    hot = true 
+        ;endif    
+        ;Rect(bx, by, m\buttons\rect\width, m\buttons\rect\height, hot)        
+		if m\buttons\toggle <> -1 then
+			Local newWidth% = int(m\buttons\rect\width * 0.90)
+			Local newHeight = int(m\buttons\rect\height * 0.80)
+			
+			Local newX = bx + int(m\buttons\rect\width * 0.10) / 2
+			Local newY = by + int(m\buttons\rect\height* 0.20) / 2			
+			
+			if m\buttons\toggle then 
+				Color(0, 255, 0)
+			else
+				Color(255, 0, 0)
+			endif
+			Rect(bx, by, m\buttons\rect\width, m\buttons\rect\height, true)
+			Color(255, 255, 255)
+			Rect(newX, newY, newWidth, newHeight, true)
+		else
+			;Main button rect body
+			Rect(bx, by, m\buttons\rect\width, m\buttons\rect\height, true)
+		endif
 
-		if m\activeUIID = m\buttons\id then
+		if m\hotUIID = m\buttons\id then
 			Color(0, 255, 0)
 			Rect(bx, by, m\buttons\rect\width, m\buttons\rect\height, false)
 		endif
@@ -379,6 +413,7 @@ Function DrawFlopButtons(m.PracticeMenu)
 			    endif
 	        next
 		endif
+		Color(m\buttons\textR, m\buttons\textG, m\buttons\textG)
         AAText(Int(bmx), Int(bmy), m\buttons\buttonText, true, true)
     Next
 End Function

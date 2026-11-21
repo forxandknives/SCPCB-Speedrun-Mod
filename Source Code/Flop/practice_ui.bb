@@ -17,7 +17,7 @@ Function ui_element_set_hot(m.PracticeMenu, id%)
 	m\hotUIID = id
 end function
 
-Function ui_do_button%(m.PracticeMenu, buttonText$, x%, y%, width%, height%, r%=0, g%=0, b%=0)
+Function ui_do_button%(m.PracticeMenu, buttonText$, x%, y%, width%, height%, toggle%=-1, r%=0, g%=0, b%=0, tr%=255, tg%=255, tb%=255)
     Local f.FlopButton = new FlopButton
     m\UIID = m\UIID + 1
     f\id = m\UIID
@@ -25,7 +25,14 @@ Function ui_do_button%(m.PracticeMenu, buttonText$, x%, y%, width%, height%, r%=
     f\r = r
     f\g = g
     f\b = b
+    
+    f\textR = 0
+    f\textG = 0
+    f\textB = 0
+    
     f\buttonText = buttonText
+    
+    f\toggle = toggle
 
 	if ui_element_is_active(m, f\id) then		
 		if MouseReleased1 and PointInRect(m\pixelX, m\pixelY, f\rect)

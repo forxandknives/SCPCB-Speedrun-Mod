@@ -23,7 +23,13 @@ Type FlopButton
     field g%
     field b%
 
+	field textR%
+	field textG%
+	field textB%
+
     field buttonText$
+    
+    field toggle%
 End Type    
 
 Type FlopText
