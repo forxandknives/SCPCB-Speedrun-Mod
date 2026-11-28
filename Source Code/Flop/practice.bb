@@ -4,6 +4,9 @@ Include "Source Code/Flop/practice_ui.bb"
 
 Type PracticeMenu
 
+	field x%
+	field y%
+
     field rect.Rectangle
     field storedX%
     field storedY%
@@ -51,8 +54,12 @@ Function CreatePracticeMenu.PracticeMenu(x%, y%, width%, height%)
     m\rect = new Rectangle
     m\headerRect = new Rectangle
 
-    m\rect\x = x
-    m\rect\y = y
+	m\x = x
+	m\y = y
+
+	;This is relative to the texture, NOT the position of the menu.
+    m\rect\x = 0
+    m\rect\y = 0
     m\rect\width = width
     m\rect\height = height
 
@@ -311,12 +318,12 @@ Function DrawPracticeMenu(m.PracticeMenu)
 	endif
 	
 	SetBuffer(TextureBuffer(MenuTexture))
-
+	
 	Cls
 
     ;Menu base rectangle
     Color(m\r, m\g, m\b)
-    Rect(m\rect\x, m\rect\y, m\rect\width, m\rect\height)
+    Rect(0, 0, m\rect\width, m\rect\height)
 
     ;Header outlined rectangle
     Color(255, 0, 0)
@@ -344,7 +351,7 @@ Function DrawPracticeMenu(m.PracticeMenu)
 
 	SetEffectFloat(shader\shader, "Time", float(FlopTimerGetElapsedTime()/1000.0))
 
-	CopyRect(0, 0, m\rect\width, m\rect\height, m\rect\x, m\rect\y, TextureBuffer(MenuTexture), BackBuffer())
+	CopyRect(0, 0, m\rect\width, m\rect\height, m\x, m\y, TextureBuffer(MenuTexture), BackBuffer())
 
     ;Reset back to white & buffer
     Color 255, 255, 255

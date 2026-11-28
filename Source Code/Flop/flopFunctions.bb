@@ -3,6 +3,9 @@ Include "Source Code/Flop/practice.bb"
 Global MenuTextureWidth%  = Int(Floor(GraphicsWidth() * 0.60));2048
 Global MenuTextureHeight% = Int(Floor(GraphicsHeight() * 0.50));1024
 
+;Its blurry mf fix it
+MenuFont% = AALoadFont("GFX\font\mono\mono.ttf", int(MenuTextureHeight * 0.08), 0, 0, 0)
+
 Type Rectangle
     field x%
     field y%

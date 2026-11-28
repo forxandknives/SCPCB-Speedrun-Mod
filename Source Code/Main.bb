@@ -240,8 +240,6 @@ FontMono% = AALoadFont("GFX\font\mono\mono.ttf", Int(58 * (GraphicHeight / 1024.
 FontMonoSmall% = AALoadFont("GFX\font\mono\mono.ttf", Int(30 * (GraphicHeight / 1024.0)), 0, 0, 0)
 
 ;Local fh% = int(floor((MenuTextureHeight * 0.08) / 12) * 12)
-
-MenuFont% = AALoadFont("GFX\font\mono\mono.ttf", int(72 * (GraphicHeight / 1024.0)), 0, 0, 0)
  
 Global CreditsFont%,CreditsFont2%
 
