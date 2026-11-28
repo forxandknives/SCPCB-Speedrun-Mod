@@ -5178,7 +5178,7 @@ Function MouseLook()
 			If user_camera_pitch# > 70.0 Then user_camera_pitch# = 70.0
 			If user_camera_pitch# < - 70.0 Then user_camera_pitch# = -70.0
 					
-			;RotateEntity Camera, WrapAngle(user_camera_pitch + Rnd(-CameraShake, CameraShake)), WrapAngle(EntityYaw(Collider) + Rnd(-CameraShake, CameraShake)), roll ; Pitch the user;s camera up And down.
+			RotateEntity Camera, WrapAngle(user_camera_pitch + Rnd(-CameraShake, CameraShake)), WrapAngle(EntityYaw(Collider) + Rnd(-CameraShake, CameraShake)), roll ; Pitch the user;s camera up And down.
 			
 			If PlayerRoom\RoomTemplate\Name = "pocketdimension" Then
 				If EntityY(Collider)<2000*RoomScale Or EntityY(Collider)>2608*RoomScale Then
@@ -5186,6 +5186,7 @@ Function MouseLook()
 				EndIf
 			EndIf
 		else
+			RotateEntity Camera, WrapAngle(user_camera_pitch + Rnd(-CameraShake, CameraShake)), WrapAngle(EntityYaw(Collider) + Rnd(-CameraShake, CameraShake)), roll
 			mouse_x_speed_1 = 0.0
 			mouse_y_speed_1 = 0.0
 			MouseXSpeed()
