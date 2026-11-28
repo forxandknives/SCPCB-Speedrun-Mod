@@ -115,7 +115,7 @@ Global BindToPlayer% = true
 Function UpdatePracticeMenu(m.PracticeMenu)
 	
 	if keyhit(25) then ;p
-		PracticeMenu = true		
+		PracticeMenu = Not PracticeMenu
 		
 		;TEMPORARY -> REMOVE
 		For snd.Sound = Each Sound
@@ -144,7 +144,7 @@ Function UpdatePracticeMenu(m.PracticeMenu)
 		CreateConsoleMsg("Stopped all sounds.")
 		
 		if PracticeMenu Then
-			if Menu3D = 0 Then
+			if 0;Menu3D = 0 Then
 				Menu3D = CreateRectangleMesh(m\menuWidth, m\menuHeight)
 				EntityColor(Menu3D, 255, 255, 255)
 				EntityFx(Menu3D, 1 + 8)
@@ -152,12 +152,13 @@ Function UpdatePracticeMenu(m.PracticeMenu)
 			EndIf
 			
 			if MenuTexture = 0 Then
-				MenuTexture = CreateTexture(m\rect\width, m\rect\height, 1 + 16 + 256 + 1024) ;yea idk
+				;MenuTexture = CreateTexture(m\rect\width, m\rect\height, 1 + 16 + 256 + 1024) ;yea idk
+				MenuTexture = CreateTexture(m\rect\width, m\rect\height)
 				;TextureFilter("MenuTexture", 1 + 2 + 1024)
 				TextureBlend(MenuTexture, 1)
-				EntityTexture(Menu3D, MenuTexture)
+				;EntityTexture(Menu3D, MenuTexture)
 				SetEffectTexture(shader\shader, "myRect", MenuTexture)
-				SetEntityEffect(Menu3D, shader\shader)
+				;SetEntityEffect(Menu3D, shader\shader)				
 				FlopTimerSetStartTimeToNow()
 			EndIf
 		EndIf
@@ -178,7 +179,7 @@ Function UpdatePracticeMenu(m.PracticeMenu)
 	
 	if not PracticeMenu then return		
 	
-	If Keyhit(38) Then ;L		
+	If 0;Keyhit(38) Then ;L		
 		PositionMenu()
 	EndIf
 	
@@ -186,11 +187,11 @@ Function UpdatePracticeMenu(m.PracticeMenu)
 	;PositionEntity(Menu3D, EntityX(Menu3D), EntityY(Menu3D) + (sin(FlopMillisecs()/15)) * floatDistance, EntityZ(Menu3D))
 	;MoveEntity(Menu3D, 0, Sin(MilliSecs2() / 10) * floatDistance, 0)
 	
-	if EntityDistance(Collider, Menu3D) > 2.0 Then Return		
+	;if EntityDistance(Collider, Menu3D) > 2.0 Then Return		
 	
-	Local pick = CameraPick(Camera, MonitorWidth/2, MonitorHeight/2)
+	;Local pick = CameraPick(Camera, MonitorWidth/2, MonitorHeight/2)
 	
-	if pick = Menu3D then
+	if 0;pick = Menu3D then
 		Local hitX# = PickedX()
 		Local hitY# = PickedY()
 		Local hitZ# = PickedZ()
@@ -238,18 +239,7 @@ Function UpdatePracticeMenu(m.PracticeMenu)
 	;m\activeButtonID = 0
 
     m\menuIsHot = MouseInRect(m\rect)
-    m\headerIsHot = PointInRect(m\pixelX, m\pixelY, m\headerRect);MouseInRect(m\headerRect)
-
-    ;REMOVE THIS
-    ; If m\menuIsHot Then
-    ;     m\r = 60
-    ;     m\g = 60
-    ;     m\b = 60
-    ; Else
-    ;     m\r = 30
-    ;     m\g = 30
-    ;     m\b = 30
-    ; EndIf    
+    m\headerIsHot = MouseInRect(m\headerRect);(PointInRect(m\pixelX, m\pixelY, m\headerRect);MouseInRect(m\headerRect) 
 
     If m\headerIsHot and MouseHit1 Then
         ;Click on header
@@ -350,9 +340,11 @@ Function DrawPracticeMenu(m.PracticeMenu)
 	endif
 	Local radius% = 12
 	Local halfRadius% = radius / 2
-	Oval(m\pixelX - halfRadius, m\pixelY - halfRadius, radius, radius, 1)	
+	;Oval(m\pixelX - halfRadius, m\pixelY - halfRadius, radius, radius, 1)	
 
 	SetEffectFloat(shader\shader, "Time", float(FlopTimerGetElapsedTime()/1000.0))
+
+	CopyRect(0, 0, m\rect\width, m\rect\height, m\rect\x, m\rect\y, TextureBuffer(MenuTexture), BackBuffer())
 
     ;Reset back to white & buffer
     Color 255, 255, 255

@@ -22,12 +22,6 @@ Include "Source Code/StrictLoads.bb"
 Include "Source Code/fullscreen_window_fix.bb"
 Include "Source Code/KeyName.bb"
 
-Include "Source Code/Flop/flop.bb"
-Include "Source Code/Flop/practice.bb"
-Include "Source Code/Flop/practice_menu_screens.bb"
-Include "Source Code/Flop/flopFunctions.bb"
-Include "Source Code/Flop/flopShaders.bb"
-
 Global OptionFile$ = "options.ini"
 
 Include "Source Code/Blitz_Basic_Bank.bb"
@@ -376,6 +370,12 @@ Dim OldAiPics%(5)
 Function START_OF_SPEEDRUN_BLOCK()
 End Function
 
+Include "Source Code/Flop/flop.bb"
+Include "Source Code/Flop/practice.bb"
+Include "Source Code/Flop/practice_menu_screens.bb"
+Include "Source Code/Flop/flopFunctions.bb"
+Include "Source Code/Flop/flopShaders.bb"
+
 ;Speedrun stuff
 Global RunStartTime%
 Global LoadStartTime%
@@ -497,7 +497,9 @@ Global RainbowMode% = GetINIInt(OptionFile, "options", "rainbow mode")
 
 Global PracticeMenu = False
 ;Global menu.PracticeMenu = CreatePracticeMenu(MonitorWidth / 5, MonitorHeight / 4, MonitorWidth/3, MonitorHeight/3)
-Global menu.PracticeMenu = CreatePracticeMenu(0, 0, MenuTextureWidth, MenuTextureHeight) 
+Local MenuCenterX = (GraphicWidth/2) - (MenuTextureWidth/2)
+Local MenuCenterY = (GraphicHeight/2) - (MenuTextureHeight/2)
+Global menu.PracticeMenu = CreatePracticeMenu(MenuCenterX, MenuCenterY, MenuTextureWidth, MenuTextureHeight) 
 Global PracticeMenuUIID% = 0 ; 0 Means no ui.
 ;;;;;;;;;;;;;;PRACTICE MODE;;;;;;;;;;;;;;;;;;;;;;
 
@@ -3635,7 +3637,11 @@ Repeat
 			CanSave% = True
 			UpdateDeafPlayer()
 			UpdateEmitters()
+			if Not PracticeMenu Then
+				;MouseLook()
+			endif
 			MouseLook()
+			UpdatePracticeMenu(menu)
 			If PlayerRoom\RoomTemplate\Name = "dimension1499" And QuickLoadPercent > 0 And QuickLoadPercent < 100
 				ShouldEntitiesFall = False
 			EndIf
@@ -3677,7 +3683,7 @@ Repeat
 				UpdateParticles_Devil()
 				UpdateParticles_Time#=0
 			EndIf
-			UpdatePracticeMenu(menu)
+			;UpdatePracticeMenu(menu)
 		EndIf
 		
 		If InfiniteStamina% Then Stamina = Min(100, Stamina + (100.0-Stamina)*0.01*FPSfactor)
@@ -5142,43 +5148,51 @@ Function MouseLook()
 		RotateEntity Camera, 0, EntityYaw(Collider), roll*0.5
 		
 		MoveEntity Camera, side, up + 0.6 + CrouchState * -0.3, 0
-		
-		;RotateEntity Collider, EntityPitch(Collider), EntityYaw(Collider), 0
-		;moveentity player, side, up, 0	
-		; -- Update the smoothing que To smooth the movement of the mouse.
-		mouse_x_speed_1# = CurveValue(MouseXSpeed() * (MouseSens + 0.6) , mouse_x_speed_1, (6.0 / (MouseSens + 1.0))*MouseSmooth) 
-		If Int(mouse_x_speed_1) = Int(Nan1) Then mouse_x_speed_1 = 0
-		If PrevFPSFactor>0 Then
-            If Abs(FPSfactor/PrevFPSFactor-1.0)>1.0 Then
-                ;lag spike detected - stop all camera movement
-                mouse_x_speed_1 = 0.0
-                mouse_y_speed_1 = 0.0
-            EndIf
-        EndIf
-		If InvertMouse Then
-			mouse_y_speed_1# = CurveValue(-MouseYSpeed() * (MouseSens + 0.6), mouse_y_speed_1, (6.0/(MouseSens+1.0))*MouseSmooth) 
-		Else
-			mouse_y_speed_1# = CurveValue(MouseYSpeed () * (MouseSens + 0.6), mouse_y_speed_1, (6.0/(MouseSens+1.0))*MouseSmooth) 
-		EndIf
-		If Int(mouse_y_speed_1) = Int(Nan1) Then mouse_y_speed_1 = 0
-		
-		Local the_yaw# = ((mouse_x_speed_1#)) * mouselook_x_inc# / (1.0+WearingVest)
-		Local the_pitch# = ((mouse_y_speed_1#)) * mouselook_y_inc# / (1.0+WearingVest)
-		
-		TurnEntity Collider, 0.0, -the_yaw#, 0.0 ; Turn the user on the Y (yaw) axis.
-		user_camera_pitch# = user_camera_pitch# + the_pitch#
-		; -- Limit the user;s camera To within 180 degrees of pitch rotation. ;EntityPitch(); returns useless values so we need To use a variable To keep track of the camera pitch.
-		If user_camera_pitch# > 70.0 Then user_camera_pitch# = 70.0
-		If user_camera_pitch# < - 70.0 Then user_camera_pitch# = -70.0
-		
-		RotateEntity Camera, WrapAngle(user_camera_pitch + Rnd(-CameraShake, CameraShake)), WrapAngle(EntityYaw(Collider) + Rnd(-CameraShake, CameraShake)), roll ; Pitch the user;s camera up And down.
-		
-		If PlayerRoom\RoomTemplate\Name = "pocketdimension" Then
-			If EntityY(Collider)<2000*RoomScale Or EntityY(Collider)>2608*RoomScale Then
-				RotateEntity Camera, WrapAngle(EntityPitch(Camera)),WrapAngle(EntityYaw(Camera)), roll+WrapAngle(Sin(MilliSecs2()/150.0)*30.0) ; Pitch the user;s camera up And down.
+	
+		If Not PracticeMenu Then
+			;RotateEntity Collider, EntityPitch(Collider), EntityYaw(Collider), 0
+			;moveentity player, side, up, 0	
+			; -- Update the smoothing que To smooth the movement of the mouse.
+			mouse_x_speed_1# = CurveValue(MouseXSpeed() * (MouseSens + 0.6) , mouse_x_speed_1, (6.0 / (MouseSens + 1.0))*MouseSmooth) 
+			If Int(mouse_x_speed_1) = Int(Nan1) Then mouse_x_speed_1 = 0
+			If PrevFPSFactor>0 Then
+	            If Abs(FPSfactor/PrevFPSFactor-1.0)>1.0 Then
+	                ;lag spike detected - stop all camera movement
+	                mouse_x_speed_1 = 0.0
+	                mouse_y_speed_1 = 0.0
+	            EndIf
+	        EndIf
+			If InvertMouse Then
+				mouse_y_speed_1# = CurveValue(-MouseYSpeed() * (MouseSens + 0.6), mouse_y_speed_1, (6.0/(MouseSens+1.0))*MouseSmooth) 
+			Else
+				mouse_y_speed_1# = CurveValue(MouseYSpeed () * (MouseSens + 0.6), mouse_y_speed_1, (6.0/(MouseSens+1.0))*MouseSmooth) 
 			EndIf
+			If Int(mouse_y_speed_1) = Int(Nan1) Then mouse_y_speed_1 = 0
+			
+			Local the_yaw# = ((mouse_x_speed_1#)) * mouselook_x_inc# / (1.0+WearingVest)
+			Local the_pitch# = ((mouse_y_speed_1#)) * mouselook_y_inc# / (1.0+WearingVest)
+				
+			TurnEntity Collider, 0.0, -the_yaw#, 0.0 ; Turn the user on the Y (yaw) axis.
+			user_camera_pitch# = user_camera_pitch# + the_pitch#
+			; -- Limit the user;s camera To within 180 degrees of pitch rotation. ;EntityPitch(); returns useless values so we need To use a variable To keep track of the camera pitch.
+			If user_camera_pitch# > 70.0 Then user_camera_pitch# = 70.0
+			If user_camera_pitch# < - 70.0 Then user_camera_pitch# = -70.0
+					
+			;RotateEntity Camera, WrapAngle(user_camera_pitch + Rnd(-CameraShake, CameraShake)), WrapAngle(EntityYaw(Collider) + Rnd(-CameraShake, CameraShake)), roll ; Pitch the user;s camera up And down.
+			
+			If PlayerRoom\RoomTemplate\Name = "pocketdimension" Then
+				If EntityY(Collider)<2000*RoomScale Or EntityY(Collider)>2608*RoomScale Then
+					RotateEntity Camera, WrapAngle(EntityPitch(Camera)),WrapAngle(EntityYaw(Camera)), roll+WrapAngle(Sin(MilliSecs2()/150.0)*30.0) ; Pitch the user;s camera up And down.
+				EndIf
+			EndIf
+		else
+			mouse_x_speed_1 = 0.0
+			mouse_y_speed_1 = 0.0
+			MouseXSpeed()
+			MouseYSpeed()
 		EndIf
-		
+		;Debuglog("CAMERA-> PITCH: " + str(EntityPitch(Camera)) + " YAW: " + Str(EntityYaw(Camera)) + " ROLL: " + Str(EntityRoll(Camera)))
+		Debuglog(MouseXSpeed() + " : " + MouseYSpeed())
 	Else
 		HideEntity Collider
 		PositionEntity Camera, EntityX(Head), EntityY(Head), EntityZ(Head)
@@ -5205,11 +5219,13 @@ Function MouseLook()
 			HeadDropSpeed# = HeadDropSpeed - 0.002 * FPSfactor
 		EndIf
 		
-		If InvertMouse Then
-			TurnEntity (Camera, -MouseYSpeed() * 0.05 * FPSfactor, -MouseXSpeed() * 0.15 * FPSfactor, 0)
-		Else
-			TurnEntity (Camera, MouseYSpeed() * 0.05 * FPSfactor, -MouseXSpeed() * 0.15 * FPSfactor, 0)
-		End If
+		If Not PracticeMenu Then
+			If InvertMouse Then
+				TurnEntity (Camera, -MouseYSpeed() * 0.05 * FPSfactor, -MouseXSpeed() * 0.15 * FPSfactor, 0)
+			Else
+				TurnEntity (Camera, MouseYSpeed() * 0.05 * FPSfactor, -MouseXSpeed() * 0.15 * FPSfactor, 0)
+			EndIf
+		EndIf
 		
 	EndIf
 	
@@ -5235,9 +5251,11 @@ Function MouseLook()
 		End If
 	EndIf
 	
-	; -- Limit the mouse;s movement. Using this method produces smoother mouselook movement than centering the mouse Each loop.
-	If (MouseX() > mouse_right_limit) Or (MouseX() < mouse_left_limit) Or (MouseY() > mouse_bottom_limit) Or (MouseY() < mouse_top_limit)
-		MoveMouse viewport_center_x, viewport_center_y
+	if Not PracticeMenu Then
+		; -- Limit the mouse;s movement. Using this method produces smoother mouselook movement than centering the mouse Each loop.
+		If (MouseX() > mouse_right_limit) Or (MouseX() < mouse_left_limit) Or (MouseY() > mouse_bottom_limit) Or (MouseY() < mouse_top_limit)
+			MoveMouse viewport_center_x, viewport_center_y
+		EndIf
 	EndIf
 	
 	If WearingGasMask Or WearingHazmat Or Wearing1499 Then
@@ -5361,7 +5379,7 @@ Function DrawGUI()
 	
 	Local e.Events, it.Items
 	
-	If MenuOpen Or ConsoleOpen Or SelectedDoor <> Null Or InvOpen Or OtherOpen<>Null Or EndingTimer < 0 Then
+	If PracticeMenu Or MenuOpen Or ConsoleOpen Or SelectedDoor <> Null Or InvOpen Or OtherOpen<>Null Or EndingTimer < 0 Then
 		ShowPointer()
 	Else
 		HidePointer()

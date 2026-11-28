@@ -1,7 +1,7 @@
 Include "Source Code/Flop/practice.bb"
 
-Global MenuTextureWidth%  = 2048
-Global MenuTextureHeight% = 1024
+Global MenuTextureWidth%  = Int(Floor(GraphicsWidth() * 0.60));2048
+Global MenuTextureHeight% = Int(Floor(GraphicsHeight() * 0.50));1024
 
 Type Rectangle
     field x%
