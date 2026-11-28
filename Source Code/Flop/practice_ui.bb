@@ -26,9 +26,9 @@ Function ui_do_button%(m.PracticeMenu, buttonText$, x%, y%, width%, height%, tog
     f\g = g
     f\b = b
     
-    f\textR = 0
-    f\textG = 0
-    f\textB = 0
+    f\textR = tr
+    f\textG = tg
+    f\textB = tb
     
     f\buttonText = buttonText
     

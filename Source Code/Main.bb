@@ -1290,7 +1290,7 @@ Function UpdateConsole()
 							Else 
 								CreateConsoleMsg("Showmap enabled. Type help showmap for the colors.")
 							EndIf
-							ShowMap = Not(ShowMap)				
+							ShowMap = Not(ShowMap)
 					End Select
 					
 					;[End Block]

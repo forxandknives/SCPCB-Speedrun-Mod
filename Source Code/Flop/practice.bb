@@ -292,7 +292,10 @@ Function UpdatePracticeMenu(m.PracticeMenu)
 			CreatePracticeMenuSecondScreen(m)
 		case CHEAT_SCREEN:
 			CreatePracticeMenuCheatScreen(m)
+		case TELEPORT_SCREEN:
+			CreatePracticeMenuTeleportScreen(m)
 		default
+			CreateConsoleMsg("UNKNOWN ACTIVE SCREEN -> ID: " + str(m\activeScreen))
 			Debuglog("UNKNOWN ACTIVE SCREEN -> ID: " + str(m\activeScreen))
 	end select
 

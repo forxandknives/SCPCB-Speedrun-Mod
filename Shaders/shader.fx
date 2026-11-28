@@ -48,9 +48,9 @@ float4 MainPS(PS_INPUT input) : COLOR0
 	
 	float4 mango = float4(input.UV.x, input.UV.y, 0.0f, 1.0f);
 	
-	float3 finalColor = tc.rgb;// + mango.rgb;
+	float3 finalColor = tc.rgb + mango.rgb;
 	
-	//return float4(finalColor, 1.0f);
+	return float4(finalColor, 1.0f);
 	
 	if (any(tc.rgb != float3(1.0f, 1.0f, 1.0f))) {
 		finalColor = float3(1.0f, 0.0f, 0.0f);
@@ -71,21 +71,3 @@ technique UVColorPSOnly
 		PixelShader = compile ps_2_0 JustReturn();
 	}
 }
-
-/*
-float4 TintColor = float4(0.0f, 0.3f, 0.2f, 1.0f); // Red-orange
-
-float4 PS_Main() : COLOR
-{
-    return TintColor;
-}
-
-technique PixelOnly
-{
-    pass P0
-    {
-        VertexShader = NULL;
-        PixelShader  = compile ps_2_0 PS_Main();
-    }
-}
-*/
