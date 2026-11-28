@@ -4,9 +4,6 @@ Include "Source Code/Flop/practice_ui.bb"
 
 Type PracticeMenu
 
-	field x%
-	field y%
-
     field rect.Rectangle
     field storedX%
     field storedY%
@@ -54,12 +51,9 @@ Function CreatePracticeMenu.PracticeMenu(x%, y%, width%, height%)
     m\rect = new Rectangle
     m\headerRect = new Rectangle
 
-	m\x = x
-	m\y = y
-
 	;This is relative to the texture, NOT the position of the menu.
-    m\rect\x = 0
-    m\rect\y = 0
+    m\rect\x = x
+    m\rect\y = y
     m\rect\width = width
     m\rect\height = height
 
@@ -80,8 +74,6 @@ Function CreatePracticeMenu.PracticeMenu(x%, y%, width%, height%)
 
     ;Local buttonWidth% = m\rect\width / 4
     ;Local buttonHeight% = m\rect\height / 10
-
-    Local startY% = m\rect\y + m\headerRect\height
 
     ;m\buttons = CreateFlopButton("Amongus", m\rect\x, startY, buttonWidth, buttonHeight)
     ;m\buttons\xOffset = m\buttons\rect\x - m\rect\x
@@ -119,7 +111,7 @@ end function
 
 Global BindToPlayer% = true
 
-Function UpdatePracticeMenu(m.PracticeMenu)
+Function UpdatePracticeMenu(m.PracticeMenu)	
 	
 	if keyhit(25) then ;p
 		PracticeMenu = Not PracticeMenu
@@ -221,7 +213,7 @@ Function UpdatePracticeMenu(m.PracticeMenu)
 		
 		;Debuglog("HIT AT: " + str(pixelX) + " : " + str(pixelY))
 	Else
-		return ; We picked something that isn't the menu.
+		;return ; We picked something that isn't the menu.
 	endif
 
 	;Clear the buttons because we are doing immediate ui.
@@ -303,6 +295,14 @@ End Function
 
 Function DrawPracticeMenu(m.PracticeMenu)
 
+	;AN IMPORTANT NOTE WHEN DRAWING TO THE MENU
+	;
+	;EVERYTHING WE DRAW DEPENDS ON THE MENU BEING OUR ENTIRE CANVAS
+	;MEANING THAT 0,0 WOULD BE THE TOP LEFT OF THE CANVAS
+	;WE MUST DRAW EVERYTHING RELATIVE TO THAT,
+	;AND NOT TO THE POSITION OF THE MENU ON SCREEN + WHATEVER COORDINATES.
+	;WE SHOULD NEVER HAVE TO DO x = m\rect\x + (coordinate of ui element) TO POSITION OUR UI ELEMENTS.
+	;IT SHOULD JUST BE x = (coordinate of ui element)!!!!!!!!!!!!!!!!!!
 	
 	if MenuTexture = 0 Then Return
 	
@@ -327,11 +327,11 @@ Function DrawPracticeMenu(m.PracticeMenu)
 
     ;Header outlined rectangle
     Color(255, 0, 0)
-    Rect(m\headerRect\x, m\headerRect\y, m\headerRect\width, m\headerRect\height, m\headerIsHot)
+    Rect(0, 0, m\headerRect\width, m\headerRect\height)
 
     ;Header Text
     AASetFont(MenuFont)
-    AAText(int(floor(m\headerRect\x + (m\headerRect\width/2))), int(floor(m\headerRect\y + (m\headerRect\height / 2))), m\headerText, true, true)
+    AAText(int(floor(m\headerRect\width/2)), int(floor(m\headerRect\height / 2)), m\headerText, true, true)
 
     ;Buttons
     DrawFlopButtons(m)
@@ -351,7 +351,7 @@ Function DrawPracticeMenu(m.PracticeMenu)
 
 	SetEffectFloat(shader\shader, "Time", float(FlopTimerGetElapsedTime()/1000.0))
 
-	CopyRect(0, 0, m\rect\width, m\rect\height, m\x, m\y, TextureBuffer(MenuTexture), BackBuffer())
+	CopyRect(0, 0, m\rect\width, m\rect\height, m\rect\x, m\rect\y, TextureBuffer(MenuTexture), BackBuffer())
 
     ;Reset back to white & buffer
     Color 255, 255, 255
@@ -364,8 +364,8 @@ End Function
 Function DrawFlopButtons(m.PracticeMenu)
     For m\buttons = each FlopButton
         Color(m\buttons\r, m\buttons\g, m\buttons\b)
-        Local bx% = m\rect\x + m\buttons\rect\x;xOffset
-        Local by% = m\rect\y + m\buttons\rect\y;yOffset
+        Local bx% = m\buttons\rect\x;xOffset
+        Local by% = m\buttons\rect\y;yOffset
 
 		;debuglog(m\buttons\buttonText)
 

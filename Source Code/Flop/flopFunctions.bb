@@ -88,6 +88,21 @@ Function MouseInRect%(r.Rectangle)
     Return True
 End Function
 
+Function MouseInMenuRectTranslated%(m.PracticeMenu, r.Rectangle)
+	;This function takes the position of a rectangle in the practice menu,
+	;which is always from x=0->menuwidth and y=0->menuheight
+	;We must translate the coordinates to the actual position on the screen.
+	Local newR.Rectangle = New Rectangle
+	newR\x = r\x + m\rect\x
+	newR\y = r\y + m\rect\y
+	newR\width = r\width
+	newR\height = r\height
+	Local y = MouseInRect(newR)
+	Delete(newR)
+	return y
+
+End Function
+
 Function PointInRect%(x#, y#, r.Rectangle)
 	if x < r\x Then Return False
 	if x > r\x + r\width Then Return False

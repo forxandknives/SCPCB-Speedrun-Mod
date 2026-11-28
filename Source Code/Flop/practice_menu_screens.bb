@@ -7,8 +7,10 @@ const TELEPORT_SCREEN = 3
 
 Function CreatePracticeMenuHomeScreen(m.PracticeMenu)
 
-	Local startX = m\rect\x + m\padding
-	Local startY% = m\rect\y + m\headerRect\height + m\padding
+	;REMEMBER, WE DO NOT DRAW FROM THE (X,Y) POSITION OF THE MENU	
+
+	Local startX = m\padding
+	Local startY% = m\headerRect\height + m\padding
 
 	Local FirstButton = ui_do_button%(m, "Teleport", startX, startY, m\buttonWidth, m\buttonHeight)
 	If FirstButton Then
@@ -29,7 +31,7 @@ Function CreatePracticeMenuHomeScreen(m.PracticeMenu)
 		m\activeScreen = TELEPORT_SCREEN
 	endif
 
-	startX = m\rect\x + m\padding
+	startX = m\padding
 	startY = startY + m\padding + m\buttonHeight
 	Local TestText = ui_do_text(m, "TEST TEXT AMONGUS GAY SEX", startX, startY, false, false, 0, 255, 0)
 
@@ -47,8 +49,8 @@ Function CreatePracticeMenuSecondScreen(m.PracticeMenu)
 	;If text is wider than the button.
 	;Local modifiedButtonWidth% = 0		
 	
-	Local startX = m\rect\x + m\padding
-	Local startY% = m\rect\y + m\headerRect\height + m\padding
+	Local startX = m\padding
+	Local startY% = m\headerRect\height + m\padding
 	
 	Local backButton = ui_do_button%(m, "Back", startX, startY, m\buttonWidth, m\buttonHeight)
 	if backButton then
@@ -58,8 +60,8 @@ End Function
 	
 Function CreatePracticeMenuCheatScreen(m.PracticeMenu)
 	
-	Local startX% = m\rect\x + m\padding
-	Local startY% = m\rect\y + m\rect\height - m\padding - m\buttonHeight
+	Local startX% = m\padding
+	Local startY% = m\rect\height - m\padding - m\buttonHeight
 	
 	Local backButton = ui_do_button%(m, "<--", startX, startY, m\buttonWidth/2, m\buttonHeight)
 	if backButton Then

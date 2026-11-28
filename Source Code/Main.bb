@@ -3635,11 +3635,8 @@ Repeat
 			CanSave% = True
 			UpdateDeafPlayer()
 			UpdateEmitters()
-			if Not PracticeMenu Then
-				;MouseLook()
-			endif
 			MouseLook()
-			UpdatePracticeMenu(menu)
+			;UpdatePracticeMenu(menu)
 			If PlayerRoom\RoomTemplate\Name = "dimension1499" And QuickLoadPercent > 0 And QuickLoadPercent < 100
 				ShouldEntitiesFall = False
 			EndIf
@@ -3681,7 +3678,7 @@ Repeat
 				UpdateParticles_Devil()
 				UpdateParticles_Time#=0
 			EndIf
-			;UpdatePracticeMenu(menu)
+			UpdatePracticeMenu(menu)
 		EndIf
 		
 		If InfiniteStamina% Then Stamina = Min(100, Stamina + (100.0-Stamina)*0.01*FPSfactor)
@@ -5191,7 +5188,7 @@ Function MouseLook()
 			MouseYSpeed()
 		EndIf
 		;Debuglog("CAMERA-> PITCH: " + str(EntityPitch(Camera)) + " YAW: " + Str(EntityYaw(Camera)) + " ROLL: " + Str(EntityRoll(Camera)))
-		Debuglog(MouseXSpeed() + " : " + MouseYSpeed())
+		;Debuglog(MouseXSpeed() + " : " + MouseYSpeed())
 	Else
 		HideEntity Collider
 		PositionEntity Camera, EntityX(Head), EntityY(Head), EntityZ(Head)

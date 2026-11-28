@@ -35,7 +35,7 @@ Function ui_do_button%(m.PracticeMenu, buttonText$, x%, y%, width%, height%, tog
     f\toggle = toggle
 
 	if ui_element_is_active(m, f\id) then		
-		if MouseReleased1 and PointInRect(m\pixelX, m\pixelY, f\rect)
+		if MouseReleased1 and MouseInMenuRectTranslated(m, f\rect);PointInRect(m\pixelX, m\pixelY, f\rect)
 			m\activeUIID = 0
 			MouseReleased1 = false
 			return true
@@ -48,7 +48,7 @@ Function ui_do_button%(m.PracticeMenu, buttonText$, x%, y%, width%, height%, tog
 		endif
 	endif
 
-	If PointInRect(m\pixelX, m\pixelY, f\rect) then
+	If MouseInMenuRectTranslated(m, f\rect) Then ;PointInRect(m\pixelX, m\pixelY, f\rect) then
 		ui_element_set_hot(m, f\id)
 	endif
 
