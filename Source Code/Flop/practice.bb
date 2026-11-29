@@ -160,6 +160,10 @@ Function UpdatePracticeMenu(m.PracticeMenu)
 				;SetEntityEffect(Menu3D, shader\shader)
 				FlopTimerSetStartTimeToNow()
 			EndIf		
+			
+			If MenuImage = 0 Then
+				MenuImage = CreateImage(m\rect\width, m\rect\height)
+			endif
 		EndIf
 		
 		;BindToPlayer = not BindToPlayer
@@ -317,13 +321,46 @@ Function DrawPracticeMenu(m.PracticeMenu)
 		;SetEntityEffect(Menu3D, shader\shader)
 	endif
 	
-	SetBuffer(TextureBuffer(MenuTexture))
+	;This kinda look stupid and it is.
+	;We can't trigger the graphics to draw with the pixel shader
+	;using only the texture, unless we bind it to an entity
+	;and a bunch of other crap.
+	;DrawImage() however does bind to a pixel shader.
+	;For now we are drawing the Menu background onto an image buffer,
+	;then switching to the texture buffer and calling DrawImage
+	;to draw just that rectangle to the texture buffer, with the pixel shader effects.
+	;Passing text through the image buffer seems to slow it down a lot so let's not do that.
+	;
+	;If we want to use a pixel shader on inidividual elements of the menu,
+	;we will probably have to clear the image buffer, draw whatever,
+	;and then mask all the undesireable background color with MaskImage,
+	;and then call DrawImage onto the texture buffer.
 	
+	SetBuffer(TextureBuffer(MenuTexture))
 	Cls
-
-    ;Menu base rectangle
+	
+	SetBuffer(ImageBuffer(MenuImage))
+	Cls
+	;Menu base rectangle
     Color(m\r, m\g, m\b)
     Rect(0, 0, m\rect\width, m\rect\height)
+    ;
+
+    SetBuffer(TextureBuffer(MenuTexture))
+   	;SetEffectFloat(shader\shader, "Time", float(FlopTimerGetElapsedTime()/1000.0))
+    Set2DEffect(shader\shader)
+    DrawImage(MenuImage, 0, 0)
+    Clear2DEffect()
+	
+	SetBuffer(TextureBuffer(MenuTexture))
+	
+	;SetBuffer(ImageBuffer(MenuImage))
+	
+	;Cls
+
+    ;Menu base rectangle
+    ;Color(m\r, m\g, m\b)
+    ;Rect(0, 0, m\rect\width, m\rect\height)
 
     ;Header outlined rectangle
     Color(255, 0, 0)
@@ -356,6 +393,10 @@ Function DrawPracticeMenu(m.PracticeMenu)
     ;Reset back to white & buffer
     Color 255, 255, 255
     SetBuffer(BackBuffer())
+    
+    ;Set2DEffect(shader\shader)
+    ;DrawImage(MenuImage, m\rect\x, m\rect\y)
+    ;Clear2DEffect()
     
 End Function
 

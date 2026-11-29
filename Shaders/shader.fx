@@ -46,8 +46,6 @@ float4 MainPS(PS_INPUT input) : COLOR0
 	
 	float4 tc = tex2D(RectSampler, input.UV);
 	
-	return float4(0.0, 1.0, 0.0, 1.0);
-	
 	float4 mango = float4(input.UV.x, input.UV.y, 0.0f, 1.0f);
 	
 	float3 finalColor = tc.rgb + mango.rgb;
@@ -70,6 +68,6 @@ technique UVColorPSOnly
 	pass P0
 	{
 		VertexShader = NULL;
-		PixelShader = compile ps_2_0 MainPS();
+		PixelShader = compile ps_2_0 JustReturn();
 	}
 }

@@ -512,6 +512,7 @@ Global Menu3D = 0;CreateRectangleMesh(2.0, 1.0)
 Global MenuTexture = 0;CreateTexture(512, 256, 1024)
 ;TextureBlend(MenuTexture, 1)
 ;EntityTexture(Menu3D, MenuTexture)
+Global MenuImage = 0
 
 ;Global MenuImage = 0
 Global shader.FlopShader = CreateFlopShader("shader.fx")
