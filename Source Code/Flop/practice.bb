@@ -149,7 +149,7 @@ Function UpdatePracticeMenu(m.PracticeMenu)
 				EntityFx(Menu3D, 1 + 8)
 				EntityPickMode(Menu3D, 2)
 			EndIf
-			
+
 			if MenuTexture = 0 Then
 				;MenuTexture = CreateTexture(m\rect\width, m\rect\height, 1 + 16 + 256 + 1024) ;yea idk
 				MenuTexture = CreateTexture(m\rect\width, m\rect\height)
@@ -157,9 +157,9 @@ Function UpdatePracticeMenu(m.PracticeMenu)
 				TextureBlend(MenuTexture, 1)
 				;EntityTexture(Menu3D, MenuTexture)
 				SetEffectTexture(shader\shader, "myRect", MenuTexture)
-				;SetEntityEffect(Menu3D, shader\shader)				
+				;SetEntityEffect(Menu3D, shader\shader)
 				FlopTimerSetStartTimeToNow()
-			EndIf
+			EndIf		
 		EndIf
 		
 		;BindToPlayer = not BindToPlayer
@@ -314,7 +314,7 @@ Function DrawPracticeMenu(m.PracticeMenu)
 		DeleteFlopShader(shader)
 		shader = CreateFlopShader("shader.fx")
 		SetEffectTexture(shader\shader, "myRect", MenuTexture)
-		SetEntityEffect(Menu3D, shader\shader)
+		;SetEntityEffect(Menu3D, shader\shader)
 	endif
 	
 	SetBuffer(TextureBuffer(MenuTexture))
@@ -351,13 +351,11 @@ Function DrawPracticeMenu(m.PracticeMenu)
 	;Oval(m\pixelX - halfRadius, m\pixelY - halfRadius, radius, radius, 1)	
 
 	SetEffectFloat(shader\shader, "Time", float(FlopTimerGetElapsedTime()/1000.0))
-
 	CopyRect(0, 0, m\rect\width, m\rect\height, m\rect\x, m\rect\y, TextureBuffer(MenuTexture), BackBuffer())
 
     ;Reset back to white & buffer
     Color 255, 255, 255
     SetBuffer(BackBuffer())
-    
     
 End Function
 

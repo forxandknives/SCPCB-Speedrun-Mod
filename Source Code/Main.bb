@@ -499,6 +499,7 @@ Local MenuCenterX = (GraphicWidth/2) - (MenuTextureWidth/2)
 Local MenuCenterY = (GraphicHeight/2) - (MenuTextureHeight/2)
 Global menu.PracticeMenu = CreatePracticeMenu(MenuCenterX, MenuCenterY, MenuTextureWidth, MenuTextureHeight) 
 Global PracticeMenuUIID% = 0 ; 0 Means no ui.
+Global PracticeMenuSprite = 0
 ;;;;;;;;;;;;;;PRACTICE MODE;;;;;;;;;;;;;;;;;;;;;;
 
 ;;;;;;;;;;In-Game (3D) Menu Testing;;;;;;;;;;;;;;
