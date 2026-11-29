@@ -113,7 +113,7 @@ Global BindToPlayer% = true
 
 Function UpdatePracticeMenu(m.PracticeMenu)	
 	
-	if keyhit(25) then ;p
+	if keyhit(56) then ;left alt
 		PracticeMenu = Not PracticeMenu
 		
 		;TEMPORARY -> REMOVE
@@ -327,10 +327,11 @@ Function DrawPracticeMenu(m.PracticeMenu)
 
     ;Header outlined rectangle
     Color(255, 0, 0)
-    Rect(0, 0, m\headerRect\width, m\headerRect\height)
+    Rect(0, 0, m\headerRect\width, m\headerRect\height, m\headerIsActive)
 
     ;Header Text
     AASetFont(MenuFont)
+    Color(0, 0, 255)
     AAText(int(floor(m\headerRect\width/2)), int(floor(m\headerRect\height / 2)), m\headerText, true, true)
 
     ;Buttons
