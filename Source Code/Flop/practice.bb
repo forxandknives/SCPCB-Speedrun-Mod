@@ -8,6 +8,9 @@ Type PracticeMenu
     field storedX%
     field storedY%
 
+	field savedMouseX%
+	field savedMouseY%
+
     field r%
     field g%
     field b%
@@ -57,6 +60,9 @@ Function CreatePracticeMenu.PracticeMenu(x%, y%, width%, height%)
     m\rect\y = y
     m\rect\width = width
     m\rect\height = height
+
+	m\savedMouseX = 0
+	m\savedMouseY = 0
 
     m\r = 30
     m\g = 30
@@ -187,6 +193,14 @@ Function UpdatePracticeMenu(m.PracticeMenu)
 			If MenuImage = 0 Then
 				MenuImage = CreateImage(m\rect\width, m\rect\height)
 			endif
+			;Restore mouse position when the open the menu.
+			if (m\savedMouseX <> 0 and m\savedMouseY <> 0) then
+				MoveMouse(m\savedMouseX, m\savedMouseY)
+			endif
+		else
+			;Save mouse position when we close the menu.
+			m\savedMouseX = MouseX()
+			m\savedMouseY = MouseY()
 		EndIf
 		
 		;BindToPlayer = not BindToPlayer
