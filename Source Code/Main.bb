@@ -493,8 +493,7 @@ Global RainbowMode% = GetINIInt(OptionFile, "options", "rainbow mode")
 
 ;;;;;;;;;;;;;;PRACTICE MODE;;;;;;;;;;;;;;;;;;;;;;
 
-;Global FlopWatermark% = LoadImage_Strict("pic3.jpg")
-;ResizeImage(FlopWatermark, MenuTextureWidth * 0.075, MenuTextureWidth * 0.075)
+Global FlopWatermark% = LoadImage_Strict("pic3.jpg")
 ;MaskImage(FlopWatermark, 255, 255, 255)
 
 Global PracticeMenu = False
@@ -504,6 +503,7 @@ Local MenuCenterY = (GraphicHeight/2) - (MenuTextureHeight/2)
 Global menu.PracticeMenu = CreatePracticeMenu(MenuCenterX, MenuCenterY, MenuTextureWidth, MenuTextureHeight) 
 Global PracticeMenuUIID% = 0 ; 0 Means no ui.
 Global PracticeMenuSprite = 0
+ResizeImage(FlopWatermark, menu\headerRect\height, menu\headerRect\height)
 ;;;;;;;;;;;;;;PRACTICE MODE;;;;;;;;;;;;;;;;;;;;;;
 
 ;;;;;;;;;;In-Game (3D) Menu Testing;;;;;;;;;;;;;;

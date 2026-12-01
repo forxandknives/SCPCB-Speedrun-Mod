@@ -392,12 +392,6 @@ Function DrawPracticeMenu(m.PracticeMenu)
     ;Set2DEffect(shader\shader)
     DrawImage(MenuImage, 0, 0)
     ;Clear2DEffect()
-	
-	;SetBuffer(TextureBuffer(MenuTexture))
-	
-	;SetBuffer(ImageBuffer(MenuImage))
-	
-	;Cls
 
     ;Menu base rectangle
     ;Color(m\r, m\g, m\b)
@@ -428,7 +422,9 @@ Function DrawPracticeMenu(m.PracticeMenu)
 	Local halfRadius% = radius / 2
 	;Oval(m\pixelX - halfRadius, m\pixelY - halfRadius, radius, radius, 1)	
 	
-	;DrawImage(FlopWatermark, 0, 0)
+	Set2DEffect(shader\shader)	
+	DrawImage(FlopWatermark, 0, 0)
+	Clear2DEffect()
 	
 	SetEffectFloat(shader\shader, "Time", float(FlopTimerGetElapsedTime()/1000.0))
 	CopyRect(0, 0, m\rect\width, m\rect\height, m\rect\x, m\rect\y, TextureBuffer(MenuTexture), BackBuffer())
