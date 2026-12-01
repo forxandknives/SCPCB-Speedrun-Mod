@@ -17,21 +17,20 @@ Function CreatePracticeMenuHomeScreen(m.PracticeMenu)
 		TeleportPlayer("room2ccont")
 	Endif
 
-	startX = startX + m\padding + m\buttonWidth
+	startY = startY + m\padding + m\buttonHeight
 	
 	Local SecondButton = ui_do_button%(m, "Second Screen", startX, startY, m\buttonWidth, m\buttonHeight)
 	if SecondButton Then
 		m\activeScreen = CHEAT_SCREEN
 	Endif
 
-	startX = startX + m\padding + m\buttonWidth
+	startY = startY + m\padding + m\buttonHeight
 	
 	Local TeleportScreen = ui_do_button(m, "Teleport", startX, startY, m\buttonWidth, m\buttonHeight)
 	if TeleportScreen then
 		m\activeScreen = TELEPORT_SCREEN
 	endif
 
-	startX = m\padding
 	startY = startY + m\padding + m\buttonHeight
 	Local TestText = ui_do_text(m, "TEST TEXT AMONGUS GAY SEX", startX, startY, false, false, 0, 255, 0)
 
@@ -49,7 +48,7 @@ Function CreatePracticeMenuSecondScreen(m.PracticeMenu)
 	;If text is wider than the button.
 	;Local modifiedButtonWidth% = 0		
 	
-	Local startX = m\padding
+	Local startX = m\activeRect\x + m\padding
 	Local startY% = m\headerRect\height + m\padding
 	
 	Local backButton = ui_do_button%(m, "Back", startX, startY, m\buttonWidth, m\buttonHeight)
@@ -60,13 +59,18 @@ End Function
 	
 Function CreatePracticeMenuCheatScreen(m.PracticeMenu)
 	
-	Local startX% = m\padding
-	Local startY% = m\rect\height - m\padding - m\buttonHeight
+	Local startX% = m\activeRect\x + m\padding
+	Local startY% = m\activeRect\y + m\padding
 	
-	Local backButton = ui_do_button%(m, "<--", startX, startY, m\buttonWidth/2, m\buttonHeight)
-	if backButton Then
-		m\activeScreen = HOME_SCREEN
-	endif
+	GodMode = ui_do_button(m, "Godmode", startX, startY, m\buttonWidth, m\buttonHeight, GodMode)
+	
+	startX = startX + m\buttonWidth + m\padding
+	
+	NoClip = ui_do_button(m, "Noclip", startX, startY, m\buttonWidth, m\buttonHeight, NoClip)
+	;Local backButton = ui_do_button%(m, "<--", startX, startY, m\buttonWidth/2, m\buttonHeight)
+	;if backButton Then
+		;m\activeScreen = HOME_SCREEN
+	;endif
 	
 
 End Function

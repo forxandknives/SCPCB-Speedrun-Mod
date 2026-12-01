@@ -493,6 +493,10 @@ Global RainbowMode% = GetINIInt(OptionFile, "options", "rainbow mode")
 
 ;;;;;;;;;;;;;;PRACTICE MODE;;;;;;;;;;;;;;;;;;;;;;
 
+;Global FlopWatermark% = LoadImage_Strict("pic3.jpg")
+;ResizeImage(FlopWatermark, MenuTextureWidth * 0.075, MenuTextureWidth * 0.075)
+;MaskImage(FlopWatermark, 255, 255, 255)
+
 Global PracticeMenu = False
 ;Global menu.PracticeMenu = CreatePracticeMenu(MonitorWidth / 5, MonitorHeight / 4, MonitorWidth/3, MonitorHeight/3)
 Local MenuCenterX = (GraphicWidth/2) - (MenuTextureWidth/2)
@@ -539,12 +543,13 @@ EndIf
 ;FlopFunction()
 Function QuitGame()
 	FSOUND_Stream_Stop(CurrMusicStream)
-	;DeletePracticeMenu(menu)
+	DeletePracticeMenu(menu)
 	FreeEntity(Menu3D)
 	FreeTexture(MenuTexture)
 	NullGame()
 	DeleteAllFlopShaders()
 	;FreeImage(MenuImage)
+	FreeImage(FlopWatermark)
 	End
 end Function
 

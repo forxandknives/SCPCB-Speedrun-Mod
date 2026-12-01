@@ -13,6 +13,7 @@ Type PracticeMenu
     field b%
 
 	field activeScreen%
+	field activeRect.Rectangle
 
 	field menuWidth#
 	field menuHeight#
@@ -90,9 +91,15 @@ Function CreatePracticeMenu.PracticeMenu(x%, y%, width%, height%)
     m\activeUIID = 0
     ;m\activeButtonIDLastFrame = 0
 
-	m\buttonWidth = m\rect\width / 4
-	m\buttonHeight = m\rect\height / 10
-	m\padding = Int(Floor(m\rect\height / 25))
+	m\buttonWidth = m\rect\width / 10
+	m\buttonHeight = m\rect\height / 20
+	m\padding = Int(Floor(m\rect\height * 0.02))
+
+	m\activeRect = New Rectangle
+	m\activeRect\x = m\padding * 2 + m\buttonWidth
+	m\activeRect\y = m\headerRect\height + m\padding
+	m\activeRect\width = m\rect\width - m\activeRect\x
+	m\activeRect\height = m\rect\height - m\activeRect\y
 
     return m
 end function
@@ -101,6 +108,7 @@ end function
 Function DeletePracticeMenu(m.PracticeMenu)
     delete m\rect
     delete m\headerRect
+    delete m\activeRect
     For m\buttons = Each FlopButton
         delete m\buttons\rect
         delete m\buttons
@@ -112,6 +120,21 @@ end function
 Global BindToPlayer% = true
 
 Function UpdatePracticeMenu(m.PracticeMenu)	
+	
+	if keyhit(203) then ;left arrow
+		FreeFont(MenuFont)
+		FontMultiplier = FontMultiplier - 0.01
+		if FontMultiplier <= 0.0 then
+			FontMultiplier = 0.01
+		endif
+		MenuFont% = AALoadFont("GFX\font\mono\mono.ttf", int(MenuTextureHeight * FontMultiplier), 0, 0, 0)
+		CreateConsoleMsg("FontMultiplier-: " + str(FontMultiplier))		
+	else if keyhit(205)
+		FreeFont(MenuFont)
+		FontMultiplier = FontMultiplier + 0.01
+		MenuFont% = AALoadFont("GFX\font\mono\mono.ttf", int(MenuTextureHeight * FontMultiplier), 0, 0, 0)
+		CreateConsoleMsg("FontMultiplier+: " + str(FontMultiplier))
+	endif
 	
 	if keyhit(56) then ;left alt
 		PracticeMenu = Not PracticeMenu
@@ -276,11 +299,12 @@ Function UpdatePracticeMenu(m.PracticeMenu)
         ;Released header    
         m\headerIsActive = false        
     endif
-
+	
+	;This draws the parts of the menu that never change.
+	CreatePracticeMenuHomeScreen(m)
+	
 	;Here we should choose which screen to draw.
 	Select(m\activeScreen)
-		case HOME_SCREEN:
-			CreatePracticeMenuHomeScreen(m)
 		case SECOND_SCREEN:
 			CreatePracticeMenuSecondScreen(m)
 		case CHEAT_SCREEN:
@@ -288,8 +312,8 @@ Function UpdatePracticeMenu(m.PracticeMenu)
 		case TELEPORT_SCREEN:
 			CreatePracticeMenuTeleportScreen(m)
 		default
-			CreateConsoleMsg("UNKNOWN ACTIVE SCREEN -> ID: " + str(m\activeScreen))
-			Debuglog("UNKNOWN ACTIVE SCREEN -> ID: " + str(m\activeScreen))
+			;CreateConsoleMsg("UNKNOWN ACTIVE SCREEN -> ID: " + str(m\activeScreen))
+			;Debuglog("UNKNOWN ACTIVE SCREEN -> ID: " + str(m\activeScreen))
 	end select
 
     ;UpdateButtons(m)
@@ -340,19 +364,22 @@ Function DrawPracticeMenu(m.PracticeMenu)
 	Cls
 	
 	SetBuffer(ImageBuffer(MenuImage))
+	ClsColor(30, 30, 30)
 	Cls
+	Color(70, 70, 70)
+	Rect(m\activeRect\x, m\activeRect\y, m\activeRect\width, m\activeRect\height)
 	;Menu base rectangle
-    Color(m\r, m\g, m\b)
-    Rect(0, 0, m\rect\width, m\rect\height)
+    ;Color(255, 255, 255)
+    ;Rect(0, 0, m\rect\width, m\rect\height)
     ;
 
     SetBuffer(TextureBuffer(MenuTexture))
    	;SetEffectFloat(shader\shader, "Time", float(FlopTimerGetElapsedTime()/1000.0))
-    Set2DEffect(shader\shader)
+    ;Set2DEffect(shader\shader)
     DrawImage(MenuImage, 0, 0)
-    Clear2DEffect()
+    ;Clear2DEffect()
 	
-	SetBuffer(TextureBuffer(MenuTexture))
+	;SetBuffer(TextureBuffer(MenuTexture))
 	
 	;SetBuffer(ImageBuffer(MenuImage))
 	
@@ -386,9 +413,12 @@ Function DrawPracticeMenu(m.PracticeMenu)
 	Local radius% = 12
 	Local halfRadius% = radius / 2
 	;Oval(m\pixelX - halfRadius, m\pixelY - halfRadius, radius, radius, 1)	
-
+	
+	;DrawImage(FlopWatermark, 0, 0)
+	
 	SetEffectFloat(shader\shader, "Time", float(FlopTimerGetElapsedTime()/1000.0))
 	CopyRect(0, 0, m\rect\width, m\rect\height, m\rect\x, m\rect\y, TextureBuffer(MenuTexture), BackBuffer())
+
 
     ;Reset back to white & buffer
     Color 255, 255, 255
@@ -427,7 +457,7 @@ Function DrawFlopButtons(m.PracticeMenu)
 				Color(255, 0, 0)
 			endif
 			Rect(bx, by, m\buttons\rect\width, m\buttons\rect\height, true)
-			Color(255, 255, 255)
+			Color(m\buttons\r, m\buttons\g, m\buttons\b)
 			Rect(newX, newY, newWidth, newHeight, true)
 		else
 			;Main button rect body
