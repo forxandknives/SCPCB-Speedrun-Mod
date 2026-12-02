@@ -12,12 +12,12 @@ Function CreatePracticeMenuHomeScreen(m.PracticeMenu)
 	Local startX = m\padding
 	Local startY% = m\headerRect\height + m\padding
 
-	Local FirstButton = ui_do_button%(m, "Teleport", startX, startY, m\buttonWidth, m\buttonHeight)
-	If FirstButton Then
-		TeleportPlayer("room2ccont")
-	Endif
+	;Local FirstButton = ui_do_button%(m, "Teleport", startX, startY, m\buttonWidth, m\buttonHeight)
+	;If FirstButton Then
+	;	TeleportPlayer("room2ccont")
+	;Endif
 
-	startY = startY + m\padding + m\buttonHeight
+	;startY = startY + m\padding + m\buttonHeight
 	
 	Local SecondButton = ui_do_button%(m, "Second Screen", startX, startY, m\buttonWidth, m\buttonHeight)
 	if SecondButton Then

@@ -1,8 +1,21 @@
+//For textures
 texture myRect;
 sampler2D RectSampler = sampler_state
 {
     Texture   = <myRect>;
     MinFilter = Point;
+    MagFilter = Point;
+    MipFilter = None;
+    AddressU  = Clamp;
+    AddressV  = Clamp;
+};
+
+//For images
+texture tex0;
+sampler2D tex0Sampler : register(s0) = sampler_state
+{
+	Texture   = <tex0>;
+	MinFilter = Point;
     MagFilter = Point;
     MipFilter = None;
     AddressU  = Clamp;
@@ -17,8 +30,10 @@ struct PS_INPUT
 };
 
 float4 JustReturn(PS_INPUT input) : COLOR0 {
-	return float4(1.0, 1.0, 1.0, 1.0);
-	float4 tc = tex2D(RectSampler, input.UV);	
+	//return float4(1.0, 1.0, 1.0, 1.0);
+	//float4 tc = tex2D(RectSampler, input.UV);
+	float4 tc = tex2D(tex0Sampler, input.UV);
+	tc.g = saturate(tc.g + 0.5f);
 	return tc;
 }
 
@@ -65,13 +80,15 @@ float4 MainPS(PS_INPUT input) : COLOR0
 }
 
 float4 SimpleAnimated(PS_INPUT input) : COLOR0 {
+	float4 tc = tex2D(tex0Sampler, input.UV);
+	
 	float wave = 0.5 + 0.5 * sin(Time * 2.0 + input.UV.x * 6.0 + input.UV.y * 4.0);
 	
 	float3 c1 = float3(0.1, 0.4, 0.9);
 	float3 c2 = float3(0.9, 0.3, 0.6);
 	float3 col = lerp(c1, c2, wave);
 	
-	return float4(col, 1.0);
+	return float4(tc.rgb * col, tc.a);
 }
 
 technique UVColorPSOnly
