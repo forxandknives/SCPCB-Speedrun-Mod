@@ -79,13 +79,14 @@ Function CreatePracticeMenuTeleportScreen(m.PracticeMenu)
 
 	;I envision a 2d layout of the map (like the 'showmap' command does), and we can click
 	;on each room to teleport to it.
-	DrawMapForMenu(m)
+	;DrawMapForMenu(m)
 
 End Function
 
 Function DrawMapForMenu(m.PracticeMenu)
 
-	Local cellHeight% = int(floor(m\rect\width * 0.1))
+	Local cellHeight% = float(Round((float(m\activeRect\width) / 2.0) / 19.0))
+	;debuglog((m\activeRect\width/2)/18) + " : " + (float(m\activeRect\width)/2)/18
 
 	For r.Rooms = Each Rooms
 		If PlayerRoom\x = r\x And PlayerRoom\z = r\z Then
@@ -146,7 +147,28 @@ Function DrawMapForMenu(m.PracticeMenu)
 			End Select
 		EndIf
 		
-		Rect(((18 - (r\x / 8)) * cellHeight), ((r\z / 8) * cellHeight), cellHeight, cellHeight, 1)
+		;Local cellHeight% = int(floor((m\activeRect\width / 2) / 19))
+		Local cellX% = Round(float(m\padding)/2.0 + float(m\activeRect\x) + ((18 - Float(r\x / 8.0)) * cellHeight))
+		Local cellY% = Round(float(m\padding)/2.0 + float(m\activeRect\y) + ((r\z / 8.0) * cellHeight))				
+		
+		if MouseInMenuTranslated(m, cellX, cellY, int(cellHeight), int(cellHeight)) then
+			SetBuffer(ImageBuffer(MenuImage))
+			ClsColor(0, 0, 0)
+			cls
+			MaskImage(MenuImage, 0, 0, 0)
+			Rect(cellX, cellY, cellHeight, cellHeight, 1)
+			
+			SetBuffer(TextureBuffer(MenuTexture))
+			Set2DEffect(shader\shader)
+			DrawImage(MenuImage, 0, 0)
+			Clear2DEffect()
+			
+			;debuglog("MOUSE IN: " + r\x/8.0 + " " + r\z/8.0 + " " + cellX + " " + cellY + " " + cellHeight)
+			
+		else
+			Rect(cellX, cellY, cellHeight, cellHeight, 1)
+			;debuglog(str(cellX) + " : " + str(cellY))
+		endif
 	Next
 
 End Function

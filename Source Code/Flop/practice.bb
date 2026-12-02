@@ -76,7 +76,7 @@ Function CreatePracticeMenu.PracticeMenu(x%, y%, width%, height%)
     m\headerRect\x = m\rect\x
     m\headerRect\y = m\rect\y
     m\headerRect\width = m\rect\width
-    m\headerRect\height = m\rect\height / 10
+    m\headerRect\height = int(m\rect\height / 10)
     m\headerText = "Here is the header text yippee!"
 
     ;Local buttonWidth% = m\rect\width / 4
@@ -97,8 +97,8 @@ Function CreatePracticeMenu.PracticeMenu(x%, y%, width%, height%)
     m\activeUIID = 0
     ;m\activeButtonIDLastFrame = 0
 
-	m\buttonWidth = m\rect\width / 10
-	m\buttonHeight = m\rect\height / 20
+	m\buttonWidth = int(m\rect\width / 10)
+	m\buttonHeight = int(m\rect\height / 20)
 	m\padding = Int(Floor(m\rect\height * 0.02))
 
 	m\activeRect = New Rectangle
@@ -411,6 +411,10 @@ Function DrawPracticeMenu(m.PracticeMenu)
 
 	;Text
 	DrawFlopTexts(m)
+
+	if m\activeScreen = TELEPORT_SCREEN then
+		DrawMapForMenu(m)
+	endif
 
 	;Cursor
 	if MouseDown1 Then

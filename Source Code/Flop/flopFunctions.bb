@@ -78,15 +78,33 @@ end function
 Function MouseInRect%(r.Rectangle)
 
     Local mx% = MouseX()
-    local my% = MouseY()
+    Local my% = MouseY()
 
-    If mx < r\x Then Return False
-    If mx > r\x + r\width Then Return False
+	local x% = r\x + 1
+	local y% = r\y + 1
+	local w% = r\width - 2
+	local h% = r\height - 2
 
-    If my < r\y Then Return False
-    If my > r\y + r\height Then Return false
+	Local ret = (mx >= x And mx < x + w And my >= y and my < y + h)
+	
+    ;If mx < r2\x Then Return False
+    ;If mx > r2\x + r2\width Then Return False
+;
+    ;If my < r2\y Then Return False
+    ;If my > r2\y + r2\height Then Return false
 
-    Return True
+    Return ret
+End Function
+
+Function MouseInMenuTranslated%(m.PracticeMenu, x%, y%, width%, height%)
+	Local t.Rectangle = new Rectangle
+	t\x = x + m\rect\x
+	t\y = y + m\rect\y
+	t\width = width
+	t\height = height
+	Local ret% = MouseInRect(t)
+	Delete(t)
+	return ret
 End Function
 
 Function MouseInMenuRectTranslated%(m.PracticeMenu, r.Rectangle)
@@ -141,9 +159,18 @@ Function TeleportPlayer(StrTemp$)
 	Next
 	
 	If PlayerRoom\RoomTemplate\Name <> StrTemp Then CreateConsoleMsg("Room not found.",255,150,0)
-	
 
 End Function
+
+Function Round%(x#)
+	Local d# = x - Floor(x)
+	
+	if d >= 0.5 then
+		Return int(ceil(x))
+	else
+		return int(floor(x))
+	endif
+end function
 
 
 
