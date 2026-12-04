@@ -550,6 +550,10 @@ Function QuitGame()
 	DeleteAllFlopShaders()
 	;FreeImage(MenuImage)
 	FreeImage(FlopWatermark)
+	Local memLeak$ = CheckForMemoryLeaksPracticeMenu()
+	if memLeak <> "" then
+		RuntimeError("MEMORY LEAK " + memLeak)
+	endif
 	End
 end Function
 

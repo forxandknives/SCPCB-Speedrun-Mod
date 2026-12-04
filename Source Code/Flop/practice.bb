@@ -48,6 +48,8 @@ Type PracticeMenu
     field padding%
 
 	field texts.FlopText
+	
+	field drawings.FlopDrawing
 end type
 
 Function CreatePracticeMenu.PracticeMenu(x%, y%, width%, height%)
@@ -116,10 +118,17 @@ Function DeletePracticeMenu(m.PracticeMenu)
     delete m\headerRect
     delete m\activeRect
     For m\buttons = Each FlopButton
-        delete m\buttons\rect
-        delete m\buttons
-    Next    
-	    
+        DeleteFlopButton(m\buttons)
+	Next
+	
+	For m\texts = each FlopText
+		DeleteFlopText(m\texts)
+	next
+	
+	For m\drawings = each FlopDrawing
+		DeleteFlopDrawing(m\drawings)
+	next
+	
     delete m
 end function
 
@@ -264,6 +273,10 @@ Function UpdatePracticeMenu(m.PracticeMenu)
 	For m\texts = Each FlopText
 		DeleteFlopText(m\texts)
 	next
+	For m\drawings = Each FlopDrawing
+		DeleteFlopDrawing(m\drawings)
+	next
+	
 	
 	m\buttons = null
 	m\texts = null
@@ -412,9 +425,7 @@ Function DrawPracticeMenu(m.PracticeMenu)
 	;Text
 	DrawFlopTexts(m)
 
-	if m\activeScreen = TELEPORT_SCREEN then
-		DrawMapForMenu(m)
-	endif
+	DrawFlopDrawings(m)
 
 	;Cursor
 	if MouseDown1 Then
@@ -544,7 +555,11 @@ Function DrawFlopTexts(m.PracticeMenu)
 
 End Function
 
-
+Function DrawFlopDrawings(m.PracticeMenu)
+	for m\drawings = each FlopDrawing
+		m\drawings\func(m)
+	next
+end function
 
 
 

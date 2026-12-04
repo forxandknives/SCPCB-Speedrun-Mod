@@ -36,6 +36,15 @@ Type FlopButton
     field toggle%
 End Type    
 
+Function CreateRect.Rectangle(x%, y%, width%, height%) 
+    Local r.Rectangle = new Rectangle
+    r\x = x
+    r\y = y
+    r\width = width
+    r\height = height
+    return r
+End Function
+
 Type FlopText
 	field id%
 	
@@ -55,15 +64,10 @@ Type FlopText
 	field rect.Rectangle
 end type
 
-Function CreateRect.Rectangle(x%, y%, width%, height%) 
-    Local r.Rectangle = new Rectangle
-    r\x = x
-    r\y = y
-    r\width = width
-    r\height = height
-    return r
-End Function
-
+Type FlopDrawing
+	field id%
+	field func%(PracticeMenu)
+End Type
 
 Function DeleteFlopButton(f.FlopButton)
 	Delete(f\rect)
@@ -74,6 +78,66 @@ Function DeleteFlopText(f.FlopText)
 	Delete(f\rect)
 	delete(f)
 end function
+
+Function DeleteFlopDrawing(fd.FlopDrawing)
+	delete(fd)
+End Function
+
+Function CheckForMemoryLeaksPracticeMenu$()
+	
+	;Practice Menu (should just be a singleton but just in case.)
+	Local s$ = ""
+	Local counter% = 0
+	Local m.PracticeMenu
+	Local r.Rectangle
+	Local t.FlopText
+	Local d.FlopDrawing
+	
+	for m.PracticeMenu = each PracticeMenu
+		if m <> null then
+			counter = counter + 1
+			s = s + "MEMORY LEAK: PracticeMenu. Count: " + str(counter) + " | "
+		endif
+	next
+	
+	;Rectangles
+	counter = 0
+	for r.Rectangle = each Rectangle
+		if r <> null then
+			counter = counter + 1
+			s = s +"MEMORY LEAK: (Rectangle) Count: " + str(counter) + " | "
+		endif
+	next
+	
+	;Buttons
+	counter = 0
+	For b.FlopButton = each FlopButton
+		if b <> null then
+			counter = counter + 1
+			s = s + "MEMORY LEAK: (FlopButton) Count: " + str(counter) + " | "
+		endif
+	next
+	
+	;Text
+	counter = 0
+	for t.FlopText = each FlopText
+		if t <> null then
+			counter = counter + 1
+			s = s + "MEMORY LEAK: (FlopText) Count: " + str(counter) + " | "
+		endif
+	next
+	
+	;Drawing
+	counter = 0
+	for d.FlopDrawing = each FlopDrawing
+		if d <> null then
+			counter = counter + 1
+			s = s + "MEMORY LEAK: (FlopDrawing) Count: " + str(counter) + " | "
+		endif
+	next
+	
+	return s
+End Function
 
 Function MouseInRect%(r.Rectangle)
 

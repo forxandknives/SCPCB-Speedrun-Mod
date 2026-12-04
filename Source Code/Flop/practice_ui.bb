@@ -3,7 +3,7 @@ Include "Source Code/Flop/flopFunctions.bb"
 
 Function ui_element_is_active(m.PracticeMenu, id%)
 	
-	if m\activeUIID = id then return true	
+	if m\activeUIID = id then return true
 	return false
 
 End Function
@@ -107,6 +107,15 @@ Function ui_do_text(m.PracticeMenu, s$, x%, y%, centerX%=false, centerY%=false, 
 	endif
 
 End Function
+
+Function ui_do_drawing(m.PracticeMenu, f%(PracticeMenu))
+	Local fd.FlopDrawing = new FlopDrawing
+	m\UIID = m\UIID + 1
+	fd\id = m\UIID
+	fd\func = f
+	return false
+End Function
+
 
 
 
