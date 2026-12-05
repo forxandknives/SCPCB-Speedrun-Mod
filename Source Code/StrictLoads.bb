@@ -183,6 +183,11 @@ Function StreamSound_Strict(file$,volume#=1.0,custommode=Mode)
 	FSOUND_SetVolume(st\chn,volume*255)
 	FSOUND_SetPaused(st\chn,False)
 	
+	;CreateConsoleMsg("Handle: " + Handle(st))
+	Local thisgameisfuckingstupid$ = Handle(st)
+	;Handle just returns some random shit value if I don't do this idk
+	;fuck this shit ass game sub to forx on yt
+	
 	Return Handle(st)
 End Function
 
