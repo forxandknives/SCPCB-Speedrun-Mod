@@ -129,6 +129,8 @@ Function DeletePracticeMenu(m.PracticeMenu)
 		DeleteFlopDrawing(m\drawings)
 	next
 	
+	DeleteAllFlopFonts()
+	
     delete m
 end function
 
@@ -136,18 +138,16 @@ Global BindToPlayer% = true
 
 Function UpdatePracticeMenu(m.PracticeMenu)	
 	
-	if keyhit(203) then ;left arrow
-		FreeFont(MenuFont)
+	if keyhit(203) then ;left arrow		
 		FontMultiplier = FontMultiplier - 0.01
 		if FontMultiplier <= 0.0 then
 			FontMultiplier = 0.01
 		endif
-		MenuFont% = AALoadFont("GFX\font\mono\mono.ttf", int(MenuTextureHeight * FontMultiplier), 0, 0, 0)
+		ReloadFlopFont(MenuFont)
 		CreateConsoleMsg("FontMultiplier-: " + str(FontMultiplier))		
-	else if keyhit(205)
-		FreeFont(MenuFont)
+	else if keyhit(205)		
 		FontMultiplier = FontMultiplier + 0.01
-		MenuFont% = AALoadFont("GFX\font\mono\mono.ttf", int(MenuTextureHeight * FontMultiplier), 0, 0, 0)
+		ReloadFlopFont(MenuFont)
 		CreateConsoleMsg("FontMultiplier+: " + str(FontMultiplier))
 	endif
 	
@@ -415,7 +415,7 @@ Function DrawPracticeMenu(m.PracticeMenu)
     Rect(0, 0, m\headerRect\width, m\headerRect\height, m\headerIsActive)
 
     ;Header Text
-    AASetFont(MenuFont)
+    AASetFont(MenuFont\font)
     Color(0, 0, 255)
     AAText(int(floor(m\headerRect\width/2)), int(floor(m\headerRect\height / 2)), m\headerText, true, true)
 
@@ -499,7 +499,7 @@ Function DrawFlopButtons(m.PracticeMenu)
         Color(255, 255, 255)
         
         ;This will cut off the button text if it is wider than the button itself.
-        AASetFont(MenuFont)              
+        AASetFont(MenuFont\font)
         Local textLength% = AAStringWidth(m\buttons\buttonText)
         if textLength > m\buttons\rect\width then
 	        for i = len(m\buttons\buttonText) to 1 Step -1
@@ -549,7 +549,7 @@ Function DrawFlopTexts(m.PracticeMenu)
 		endif
 			
 		Color(m\texts\r, m\texts\g, m\texts\b)
-		AASetFont(MenuFont)
+		AASetFont(MenuFont\font)
 		AAText(int(floor(m\texts\rect\x)), int(floor(m\texts\rect\y)), m\texts\s, m\texts\cx, m\texts\cy)
 	next
 

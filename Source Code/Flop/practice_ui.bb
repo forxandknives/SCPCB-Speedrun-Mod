@@ -76,7 +76,7 @@ Function ui_do_text(m.PracticeMenu, s$, x%, y%, centerX%=false, centerY%=false, 
 	f\rect = new Rectangle
 	f\rect\x = x
 	f\rect\y = y
-	AASetFont(MenuFont)
+	AASetFont(MenuFont\font)
 	f\rect\width = AAStringWidth(f\s)
 	f\rect\height = AAStringHeight(f\s)
 	

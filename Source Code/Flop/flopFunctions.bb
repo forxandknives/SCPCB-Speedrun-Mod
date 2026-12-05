@@ -3,9 +3,7 @@ Include "Source Code/Flop/practice.bb"
 Global MenuTextureWidth%  = Int(Floor(GraphicsWidth() * 0.80));2048
 Global MenuTextureHeight% = Int(Floor(GraphicsHeight() * 0.70));1024
 
-Global FontMultiplier# = 0.03
-;Its blurry mf fix it
-MenuFont% = AALoadFont("GFX\font\mono\mono.ttf", int(MenuTextureHeight * FontMultiplier), 0, 0, 0)
+Include "Source Code/Flop/flopFonts.bb"
 
 Type Rectangle
     field x%
@@ -133,6 +131,15 @@ Function CheckForMemoryLeaksPracticeMenu$()
 		if d <> null then
 			counter = counter + 1
 			s = s + "MEMORY LEAK: (FlopDrawing) Count: " + str(counter) + " | "
+		endif
+	next
+	
+	;Font
+	counter = 0
+	For f.FlopFont = each FlopFont
+		if f <> null then
+			counter = counter + 1
+			s = s + "MEMORY LEAK: (FlopFont) Count: " + str(counter) + " | "
 		endif
 	next
 	
