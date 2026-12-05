@@ -1,6 +1,7 @@
 Include "Source Code/Flop/flopFunctions.bb"
 Include "Source Code/Flop/practice_menu_screens.bb"
 Include "Source Code/Flop/practice_ui.bb"
+Include "Source Code/Flop/flopFonts.bb"
 
 Type PracticeMenu
 
@@ -139,16 +140,16 @@ Global BindToPlayer% = true
 Function UpdatePracticeMenu(m.PracticeMenu)	
 	
 	if keyhit(203) then ;left arrow		
-		FontMultiplier = FontMultiplier - 0.01
-		if FontMultiplier <= 0.0 then
-			FontMultiplier = 0.01
+		FlopFontMultiplier = FlopFontMultiplier - 0.01
+		if FlopFontMultiplier <= 0.0 then
+			FlopFontMultiplier = 0.01
 		endif
-		ReloadFlopFont(MenuFont)
-		CreateConsoleMsg("FontMultiplier-: " + str(FontMultiplier))		
+		ReloadFlopFont(MenuFont, int(MenuTextureHeight * FlopFontMultiplier))
+		CreateConsoleMsg("FontMultiplier-: " + str(FlopFontMultiplier))		
 	else if keyhit(205)		
-		FontMultiplier = FontMultiplier + 0.01
-		ReloadFlopFont(MenuFont)
-		CreateConsoleMsg("FontMultiplier+: " + str(FontMultiplier))
+		FlopFontMultiplier = FlopFontMultiplier + 0.01
+		ReloadFlopFont(MenuFont, int(MenuTextureHeight * FlopFontMultiplier))
+		CreateConsoleMsg("FontMultiplier+: " + str(FlopFontMultiplier))
 	endif
 	
 	if keyhit(56) then ;left alt
@@ -415,7 +416,7 @@ Function DrawPracticeMenu(m.PracticeMenu)
     Rect(0, 0, m\headerRect\width, m\headerRect\height, m\headerIsActive)
 
     ;Header Text
-    AASetFont(MenuFont\font)
+    AASetFont(MenuHeaderFont\font)
     Color(0, 0, 255)
     AAText(int(floor(m\headerRect\width/2)), int(floor(m\headerRect\height / 2)), m\headerText, true, true)
 
@@ -545,12 +546,27 @@ Function DrawFlopTexts(m.PracticeMenu)
 	For m\texts = Each FlopText		
 		if ui_element_is_hot(m, m\texts\id) then
 			Color(0, 0, 255)
-			Rect(m\texts\rect\x, m\texts\rect\y, m\texts\rect\width, m\texts\rect\height, true)
+			Local xPos = m\texts\rect\x
+			Local yPos = m\texts\rect\y
+			;if m\texts\cx then
+				;Local halfWidth% = m\texts\rect\width/2
+				;xPos = xPos - halfWidth
+			;endif
+			;if m\texts\cy then
+				;Local halfHeight% = m\texts\rect\height/2
+				;yPos = yPos - halfHeight
+			;endif
+			Rect(xPos, yPos, m\texts\rect\width, m\texts\rect\height, true)
 		endif
-			
+		
 		Color(m\texts\r, m\texts\g, m\texts\b)
-		AASetFont(MenuFont\font)
-		AAText(int(floor(m\texts\rect\x)), int(floor(m\texts\rect\y)), m\texts\s, m\texts\cx, m\texts\cy)
+		if m\texts\font <> null then
+			AASetFont(m\texts\font\font)
+		else 
+			AASetFont(MenuFont\font)
+		endif
+		;Centering of text is done in ui_do_text.
+		AAText(int(floor(m\texts\rect\x)), int(floor(m\texts\rect\y)), m\texts\s)
 	next
 
 End Function

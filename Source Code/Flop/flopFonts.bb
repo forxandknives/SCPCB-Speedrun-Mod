@@ -22,9 +22,12 @@ Function FlopFont.FlopFont(path$, size%, bold%=false, underline%=false, italiciz
 	return f
 End Function
 
-Function ReloadFlopFont(f.FlopFont)
+Function ReloadFlopFont(f.FlopFont, size%=0)
 	if f\font <> 0
 		FreeFont(f\font)
+		if size <> 0 then
+			f\size = size
+		endif
 		f\font = AALoadFont(f\path, f\size, f\bold, f\italicize, f\underline)
 	endif
 End Function

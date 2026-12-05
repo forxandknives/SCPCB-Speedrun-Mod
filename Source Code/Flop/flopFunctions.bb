@@ -58,6 +58,8 @@ Type FlopText
 	field g%
 	field b%
 	
+	field font.FlopFont
+	
 	;Giving it a rect incase we want some hover events or whatever.
 	field rect.Rectangle
 end type

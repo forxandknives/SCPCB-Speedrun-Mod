@@ -81,6 +81,11 @@ Function CreatePracticeMenuTeleportScreen(m.PracticeMenu)
 	;on each room to teleport to it.
 	;DrawMapForMenu(m)
 	ui_do_drawing(m, @DrawMapForMenu)
+	
+	Local startX = Round(m\activeRect\x + (m\activeRect\width * 0.75))
+	Local startY = m\activeRect\y + m\padding*4
+	
+	Local HeaderText = ui_do_text(m, "Click on a room to teleport.", startX, startY, true, true, 255, 255, 255, MenuHeaderFont)
 
 End Function
 

@@ -65,7 +65,7 @@ Function ui_do_button%(m.PracticeMenu, buttonText$, x%, y%, width%, height%, tog
     return false
 End Function
 
-Function ui_do_text(m.PracticeMenu, s$, x%, y%, centerX%=false, centerY%=false, r%=255, g%=255, b%=255)
+Function ui_do_text(m.PracticeMenu, s$, x%, y%, centerX%=false, centerY%=false, r%=255, g%=255, b%=255, font.FlopFont=null)
 
 	local f.FlopText = new FlopText
 	m\UIID = m\UIID + 1
@@ -73,15 +73,31 @@ Function ui_do_text(m.PracticeMenu, s$, x%, y%, centerX%=false, centerY%=false, 
 	
 	f\s = s
 	
+	f\cx = centerX
+	f\cy = centerY
+	
+	if font <> null then
+		f\font = font
+		AASetFont(f\font\font)
+	else
+		AASetFont(MenuFont\font)
+	endif
 	f\rect = new Rectangle
-	f\rect\x = x
-	f\rect\y = y
-	AASetFont(MenuFont\font)
 	f\rect\width = AAStringWidth(f\s)
 	f\rect\height = AAStringHeight(f\s)
 	
-	f\cx = centerX
-	f\cy = centerY
+	if f\cx then
+		Local halfWidth% = f\rect\width / 2
+		f\rect\x = x - halfWidth
+	else
+		f\rect\x = x
+	endif
+	if f\cy then
+		Local halfHeight% = f\rect\height / 2
+		f\rect\y = y - halfHeight
+	else
+		f\rect\y = y
+	endif
 	
 	f\r = r
 	f\g = g
