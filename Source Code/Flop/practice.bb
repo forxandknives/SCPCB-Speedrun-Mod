@@ -51,6 +51,8 @@ Type PracticeMenu
 	field texts.FlopText
 	
 	field drawings.FlopDrawing
+	
+	field selectedRoom.Rooms
 end type
 
 Function CreatePracticeMenu.PracticeMenu(x%, y%, width%, height%)
@@ -179,7 +181,6 @@ Function UpdatePracticeMenu(m.PracticeMenu)
 				Exit
 			EndIf
 		Next
-		CreateConsoleMsg("Stopped all sounds.")
 		
 		if PracticeMenu Then
 			if 0;Menu3D = 0 Then
@@ -573,7 +574,7 @@ End Function
 
 Function DrawFlopDrawings(m.PracticeMenu)
 	for m\drawings = each FlopDrawing
-		m\drawings\func(m)
+		m\drawings\renderFunc(m)
 	next
 end function
 

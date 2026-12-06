@@ -66,7 +66,8 @@ end type
 
 Type FlopDrawing
 	field id%
-	field func%(PracticeMenu)
+	field updateFunc%(PracticeMenu)
+	field renderFunc%(PracticeMenu)
 End Type
 
 Function DeleteFlopButton(f.FlopButton)

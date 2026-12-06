@@ -31,9 +31,6 @@ Function CreatePracticeMenuHomeScreen(m.PracticeMenu)
 		m\activeScreen = TELEPORT_SCREEN
 	endif
 
-	startY = startY + m\padding + m\buttonHeight
-	Local TestText = ui_do_text(m, "TEST TEXT AMONGUS GAY SEX", startX, startY, false, false, 0, 255, 0)
-
 	startX = m\rect\width - m\buttonWidth/2
 	startY = m\rect\height - m\buttonHeight
 	Local QuitButton = ui_do_button%(m, "QUIT", startX, startY, m\buttonWidth/2, m\buttonHeight)
@@ -80,13 +77,43 @@ Function CreatePracticeMenuTeleportScreen(m.PracticeMenu)
 	;I envision a 2d layout of the map (like the 'showmap' command does), and we can click
 	;on each room to teleport to it.
 	;DrawMapForMenu(m)
-	ui_do_drawing(m, @DrawMapForMenu)
-	
 	Local startX = Round(m\activeRect\x + (m\activeRect\width * 0.75))
-	Local startY = m\activeRect\y + m\padding*4
+	Local startY = m\activeRect\y + (m\activeRect\height * 0.05)
 	
 	Local HeaderText = ui_do_text(m, "Click on a room to teleport.", startX, startY, true, true, 255, 255, 255, MenuHeaderFont)
+	
+	startY = m\activeRect\y + (m\activeRect\height * 0.15)
+	
+	Local drawingReturn% = ui_do_drawing(m, @UpdateMapForMenu, @DrawMapForMenu)
+	if m\selectedRoom <> null then
+		ui_do_text(m, m\selectedRoom\RoomTemplate\Name, startX, startY, true, true, 255, 255, 255, MenuHeaderFont)
+	endif
 
+End Function
+
+Function UpdateMapForMenu(m.PracticeMenu)
+	Local cellHeight% = float(Round((float(m\activeRect\width) / 2.0) / 19.0))
+	
+	Local selectedRoom.Rooms
+	
+	For r.Rooms = Each Rooms
+		If PlayerRoom\x = r\x And PlayerRoom\z = r\z Then
+			Color 0, 255, 0
+		endif
+		
+		;Local cellHeight% = int(floor((m\activeRect\width / 2) / 19))
+		Local cellX% = Round(float(m\padding)/2.0 + float(m\activeRect\x) + ((18 - Float(r\x / 8.0)) * cellHeight))
+		Local cellY% = Round(float(m\padding)/2.0 + float(m\activeRect\y) + ((r\z / 8.0) * cellHeight))				
+		
+		if MouseInMenuTranslated(m, cellX, cellY, int(cellHeight), int(cellHeight)) then
+			if MouseHit1 then
+				m\selectedRoom = r
+			endif
+		else
+			;Rect(cellX, cellY, cellHeight, cellHeight, 1)
+		endif
+	Next
+	
 End Function
 
 Function DrawMapForMenu(m.PracticeMenu)
