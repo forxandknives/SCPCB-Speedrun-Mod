@@ -520,6 +520,9 @@ Global MenuImage = 0
 
 ;Global MenuImage = 0
 Global shader.FlopShader = CreateFlopShader("shader.fx")
+Global shader2.FlopShader = CreateFlopShader("map_display_shader.fx")
+SetEffectFloat(shader2\shader, "MenuWidth", float(MenuTextureWidth))
+SetEffectFloat(shader2\shader, "MenuHeight", float(MenuTextureHeight))
 
 Function PositionMenu()
 
@@ -547,7 +550,6 @@ Function QuitGame()
 	FreeEntity(Menu3D)
 	FreeTexture(MenuTexture)
 	NullGame()
-	DeleteAllFlopShaders()
 	;FreeImage(MenuImage)
 	FreeImage(FlopWatermark)
 	Local memLeak$ = CheckForMemoryLeaksPracticeMenu()

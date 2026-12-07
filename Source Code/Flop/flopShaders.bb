@@ -3,30 +3,48 @@ Global ShaderFolderPath$ = "Shaders/"
 Global ShaderFolderEditTime% = FileTime(ShaderFolderPath)
 
 Type FlopShader
-	field file
+	field file$
 	field shader
 End Type
 
 Function CreateFlopShader.FlopShader(file$)
 
-	Local shader.FlopShader = new FlopShader
-	shader\file = file
-	shader\shader = LoadEffect(ShaderFolderPath + file)
+	Local s.FlopShader = new FlopShader
+	s\file = file
+	s\shader = LoadEffect(ShaderFolderPath + file)
 	
-	Local shaderError% = GetEffectError()
-	if (shader\shader = 0 or shaderError <> 0)
-		DebugLog("SHADER: " + ShaderFolderPath + shader\file + " FAILED TO LOAD. (" + shaderError + ")")
-		delete(shader)
-		return
+	Local shaderError$ = GetEffectError()
+	if (s\shader = 0 or shaderError <> "")
+		DebugLog("SHADER: " + ShaderFolderPath + s\file + " FAILED TO LOAD. (" + shaderError + ")")
 	endif
 	
-	return shader
+	return s
 
 End Function
 
-Function DeleteFlopShader(shader.FlopShader)
-	FreeEffect(shader\shader)
-	Delete(shader)
+Function ReloadFlopShader.FlopShader(s.FlopShader)
+	if s <> null then
+		FreeEffect(s\shader)
+		s\shader = 0
+		s\shader = LoadEffect(ShaderFolderPath + s\file)
+		Local shaderError$ = GetEffectError()
+		if s\shader = 0 or shaderError <> "" then
+			DebugLog("SHADER RELOAD: " + ShaderFolderPath + s\file + " FAILED TO RELOAD. (" + shaderError + ")")			
+		endif
+		;Debuglog("Successfully reloaded shader: " + s\file)
+	endif
+	return s
+End Function
+
+Function ReloadAllFlopShaders()
+	for s.FlopShader = each FlopShader
+		ReloadFlopShader(s)
+	next
+End Function
+
+Function DeleteFlopShader(s.FlopShader)
+	FreeEffect(s\shader)
+	Delete(s)
 End Function
 
 Function DeleteAllFlopShaders()

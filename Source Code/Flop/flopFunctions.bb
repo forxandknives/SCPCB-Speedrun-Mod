@@ -146,6 +146,15 @@ Function CheckForMemoryLeaksPracticeMenu$()
 		endif
 	next
 	
+	;Shaders
+	counter = 0
+	For shader.FlopShader = each FlopShader
+		if shader <> null then
+			counter = counter + 1
+			s = s + "MEMORY LEAK: (FlopShader " + shader\file$ + ") Count: " + str(counter) + " | "
+		endif
+	next
+	
 	return s
 End Function
 

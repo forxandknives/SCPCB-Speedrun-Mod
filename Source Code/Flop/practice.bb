@@ -2,6 +2,7 @@ Include "Source Code/Flop/flopFunctions.bb"
 Include "Source Code/Flop/practice_menu_screens.bb"
 Include "Source Code/Flop/practice_ui.bb"
 Include "Source Code/Flop/flopFonts.bb"
+Include "Source Code/Flop/flopShaders.bb"
 
 Type PracticeMenu
 
@@ -132,6 +133,8 @@ Function DeletePracticeMenu(m.PracticeMenu)
 		DeleteFlopDrawing(m\drawings)
 	next
 	
+	DeleteAllFlopShaders()
+	
 	DeleteAllFlopFonts()
 	
     delete m
@@ -192,7 +195,7 @@ Function UpdatePracticeMenu(m.PracticeMenu)
 
 			if MenuTexture = 0 Then
 				;MenuTexture = CreateTexture(m\rect\width, m\rect\height, 1 + 16 + 256 + 1024) ;yea idk
-				MenuTexture = CreateTexture(m\rect\width, m\rect\height)
+				MenuTexture = CreateTexture(m\rect\width, m\rect\height, 1 + 16 + 32)
 				;TextureFilter("MenuTexture", 1 + 2 + 1024)
 				TextureBlend(MenuTexture, 1)
 				;EntityTexture(Menu3D, MenuTexture)
@@ -367,10 +370,14 @@ Function DrawPracticeMenu(m.PracticeMenu)
 	Local sft% = FileTime(ShaderFolderPath)
 	;DebugLog("EDIT TIME: " + str(sft))
 	If ShaderFolderEditTime <> sft then
+		Debuglog("Attempting to reload all shaders...")
+		Msg = "Attempting to reload all shaders..."
+		MsgTimer = 1 * 70
 		ShaderFolderEditTime = sft
-		DeleteFlopShader(shader)
-		shader = CreateFlopShader("shader.fx")
-		SetEffectTexture(shader\shader, "myRect", MenuTexture)
+		ReloadAllFlopShaders()
+		;DeleteFlopShader(shader)
+		;shader = CreateFlopShader("shader.fx")
+		;SetEffectTexture(shader\shader, "myRect", MenuTexture)
 		;SetEntityEffect(Menu3D, shader\shader)
 	endif
 	
@@ -439,7 +446,7 @@ Function DrawPracticeMenu(m.PracticeMenu)
 	Local halfRadius% = radius / 2
 	;Oval(m\pixelX - halfRadius, m\pixelY - halfRadius, radius, radius, 1)	
 	
-	Set2DEffect(shader\shader)	
+	Set2DEffect(shader\shader)
 	DrawImage(FlopWatermark, 0, 0)
 	Clear2DEffect()
 	
