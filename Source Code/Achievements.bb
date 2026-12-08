@@ -173,8 +173,32 @@ Function UpdateAchievementMsg()
 	
 End Function
 
+Function GetUnlockedAchievmentsAmount%()
+	Local CurrAchvAmount%=0
+	For i = 0 To MAXACHIEVEMENTS-1
+		If Achievements(i)=True
+			CurrAchvAmount=CurrAchvAmount+1
+		EndIf
+	Next
+	return CurrAchvAmount
+End Function
 
+Include "Source Code/Difficulty.bb"
 
+Function CalculateOmniChance#(a%)
+
+	Local CurrAchvAmount% = a
+
+	Select SelectedDifficulty\otherFactors
+		Case EASY
+			return (1.0/(float(((MAXACHIEVEMENTS-1)*3)-((CurrAchvAmount-1)*3))+1)) * 100.0
+		Case NORMAL
+			return (1.0/(float(((MAXACHIEVEMENTS-1)*4)-((CurrAchvAmount-1)*3))+1)) * 100.0
+		Case HARD
+			return (1.0/(float(((MAXACHIEVEMENTS-1)*5)-((CurrAchvAmount-1)*3))+1)) * 100.0
+	End Select
+
+End Function
 
 ;~IDEal Editor Parameters:
 ;~F#31#48
