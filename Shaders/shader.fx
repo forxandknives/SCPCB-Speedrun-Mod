@@ -82,6 +82,10 @@ float4 MainPS(PS_INPUT input) : COLOR0
 float4 SimpleAnimated(PS_INPUT input) : COLOR0 {
 	float4 tc = tex2D(tex0Sampler, input.UV);
 	
+	if (all(tc.rgb <= 0.01)) {
+		return float4(tc.rgb, 0.0);
+	}
+	
 	float wave = 0.5 + 0.5 * sin(Time * 2.0 + input.UV.x * 6.0 + input.UV.y * 4.0);
 
 	float3 c1 = float3(0.1, 0.4, 0.9);
@@ -95,6 +99,7 @@ technique UVColorPSOnly
 {
 	pass P0
 	{
+		AlphaBlendEnable = True;
 		VertexShader = NULL;
 		PixelShader = compile ps_2_0 SimpleAnimated();
 	}

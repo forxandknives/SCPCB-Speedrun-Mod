@@ -524,6 +524,9 @@ Global shader2.FlopShader = CreateFlopShader("map_display_shader.fx")
 SetEffectFloat(shader2\shader, "MenuWidth", float(MenuTextureWidth))
 SetEffectFloat(shader2\shader, "MenuHeight", float(MenuTextureHeight))
 
+;DELETE THIS WHEN DONE
+Global InputImage = CreateImage(padding1*4 + boxSize*4 + mouseWidth, padding1*3 + barHeight + boxSize*2)
+
 Function PositionMenu()
 
 	PositionEntity(Menu3D, EntityX(Camera), EntityY(Camera), EntityZ(Camera))
@@ -556,6 +559,7 @@ Function QuitGame()
 	if memLeak <> "" then
 		RuntimeError("MEMORY LEAK " + memLeak)
 	endif
+	FreeImage(InputImage)
 	End
 end Function
 
@@ -8133,73 +8137,83 @@ Function DrawInputs()
 
 		; Beautiful looking code here mhm...
 		
+		Local iw% = ImageWidth(InputImage)
+		Local ih% = ImageHeight(InputImage)
+		
 		If RainbowMode Then
 			Color red, green, blue
 		Else	
 			Color TimerR, TimerG, TimerB
 		EndIf
-						
+		
+		SetBuffer(ImageBuffer(InputImage))
+		Cls
 		
 		Local mouse2Pressed% = False
 		If MouseDown(2) Then
 			mouse2Pressed = True
 		EndIf
-		Rect(MonitorWidth - padding1 - rectWidth, MonitorHeight - padding1 - rectHeight, rectWidth, rectHeight, mouse2Pressed)
-		
+		;Rect(MonitorWidth - padding1 - rectWidth, MonitorHeight - padding1 - rectHeight, rectWidth, rectHeight, mouse2Pressed)
+		Rect(iw - padding1 - rectWidth, ih - padding1 - rectHeight, rectWidth, rectHeight, mouse2Pressed)
 		Local mouse1Pressed% = False
 		If MouseDown(1) Then
 			mouse1Pressed = True
 		EndIf
-		Rect(MonitorWidth - mouseWidth, MonitorHeight - padding1 - rectHeight, rectWidth, rectHeight, mouse1Pressed)
+		Rect(iw - mouseWidth, ih - padding1 - rectHeight, rectWidth, rectHeight, mouse1Pressed)
 	
 		Local dPressed% = False
 		If KeyDown(KEY_RIGHT) Then 		
 			dPressed = True
 		EndIf
-		Rect(MonitorWidth - padding1 - boxSize - mouseWidth, MonitorHeight - padding1*2 - barHeight - boxSize, boxSize, boxSize, dPressed)
+		Rect(iw - padding1 - boxSize - mouseWidth, ih - padding1*2 - barHeight - boxSize, boxSize, boxSize, dPressed)
 	
 		Local sPressed% = False
 		If KeyDown(KEY_DOWN) Then		
 			sPressed = True
 		EndIf	
-		Rect(MonitorWidth - (padding1 * 2) - (boxSize * 2) - mouseWidth, MonitorHeight - padding1*2 - barHeight - boxSize, boxSize, boxSize, sPressed)
+		Rect(iw - (padding1 * 2) - (boxSize * 2) - mouseWidth, ih - padding1*2 - barHeight - boxSize, boxSize, boxSize, sPressed)
 		
 		Local escapePressed% = False
 		If KeyDown(1) Then ;1 is escape key
 			escapePressed = True
 		EndIf
-		Rect(MonitorWidth - (padding1 * 3) - (boxSize * 3) - mouseWidth, MonitorHeight - padding1*3 - barHeight - boxSize*2, boxSize, boxSize, escapePressed)
+		Rect(iw - (padding1 * 3) - (boxSize * 3) - mouseWidth, ih - padding1*3 - barHeight - boxSize*2, boxSize, boxSize, escapePressed)
 		
 		Local wPressed% = False	
 		If KeyDown(KEY_UP) Then
 			wPressed = True				
 		EndIf
-		Rect(MonitorWidth - (padding1 * 2) - (boxSize * 2) - mouseWidth, MonitorHeight - padding1*3 - barHeight - boxSize*2, boxSize, boxSize, wPressed)			
+		Rect(iw - (padding1 * 2) - (boxSize * 2) - mouseWidth, ih - padding1*3 - barHeight - boxSize*2, boxSize, boxSize, wPressed)			
 		
 		Local savePressed% = False
 		If KeyDown(KEY_SAVE) Then
 			savePressed = True
 		EndIf
-		Rect(MonitorWidth - padding1 - boxSize - mouseWidth, MonitorHeight - padding1*3 - barHeight - boxSize*2, boxSize, boxSize, savePressed)
-
+		Rect(iw - padding1 - boxSize - mouseWidth, ih - padding1*3 - barHeight - boxSize*2, boxSize, boxSize, savePressed)
 		
 		Local aPressed% = False
 		If KeyDown(KEY_LEFT) Then
 			aPressed = True				
 		EndIf
-		Rect(MonitorWidth - (padding1 * 3) - (boxSize * 3) - mouseWidth, MonitorHeight - padding1*2 - barHeight - boxSize, boxSize, boxSize, aPressed)
+		Rect(iw - (padding1 * 3) - (boxSize * 3) - mouseWidth, ih - padding1*2 - barHeight - boxSize, boxSize, boxSize, aPressed)
 		
 		Local spacePressed% = False
 		If KeyDown(KEY_BLINK) Then
 			spacePressed = True
 		EndIf
-		Rect(MonitorWidth - (padding1 * 3) - (boxSize * 3) - mouseWidth, MonitorHeight - padding1 - barHeight, barWidth, barHeight, spacePressed)
+		Rect(iw - (padding1 * 3) - (boxSize * 3) - mouseWidth, ih - padding1 - barHeight, barWidth, barHeight, spacePressed)
 		
 		Local shiftPressed% = False
 		If KeyDown(KEY_SPRINT) Then
 			shiftPressed = True
 		EndIf
-		Rect(MonitorWidth - padding1*4 - boxSize*4 - mouseWidth, MonitorHeight - padding1 - boxSize, boxSize, boxSize, shiftPressed)
+		Rect(iw - padding1*4 - boxSize*4 - mouseWidth, ih - padding1 - boxSize, boxSize, boxSize, shiftPressed)
+
+		SetBuffer(BackBuffer())
+		Set2DEffect(shader\shader)
+		SetEffectFloat(shader\shader, "Time", float(FlopTimerGetElapsedTime()/1000.0))
+		DrawImage(InputImage, MonitorWidth - padding1*4 - boxSize*4 - mouseWidth, MonitorHeight - padding1*3 - barHeight - boxSize*2)
+		Clear2DEffect()
 
 End Function
 
@@ -8829,14 +8843,19 @@ Function DrawMenu()
 					y = y + 30 * MenuScale
 					
 					AAText(x, y, "Show Inputs Size:")
+					Local currentSlider = ShowInputsSlider
 					ShowInputsSlider# = (SlideBar(x + 220*MenuScale, y, 150*MenuScale, ShowInputsSlider * 100.0)/100.0)				
-					boxSize = Int(Float(defaultBoxSize) * (ShowInputsSlider + 1.0))
-					; Have to recalculate all the of the other variables that rely on box size.
-					barWidth% = (boxSize * 3) + (padding1 * 2)
-					barHeight% = boxSize / 2					
-					rectHeight = boxSize * 2
-					rectWidth  = boxSize					
-					mouseWidth% = padding1*2 + rectWidth*2
+					if ShowInputsSlider <> currentSlider then
+						boxSize = Int(Float(defaultBoxSize) * (ShowInputsSlider + 1.0))
+						; Have to recalculate all the of the other variables that rely on box size.
+						barWidth% = (boxSize * 3) + (padding1 * 2)
+						barHeight% = boxSize / 2
+						rectHeight = boxSize * 2
+						rectWidth  = boxSize
+						mouseWidth% = padding1*2 + rectWidth*2
+						FreeImage(InputImage)
+						InputImage = CreateImage(padding1*4 + boxSize*4 + mouseWidth, padding1*3 + barHeight + boxSize*2)
+					endif
 					;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 					
