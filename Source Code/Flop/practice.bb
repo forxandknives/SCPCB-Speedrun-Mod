@@ -333,12 +333,12 @@ Function UpdatePracticeMenu(m.PracticeMenu)
     endif
 	
 	;This draws the parts of the menu that never change.
-	CreatePracticeMenuHomeScreen(m)
+	CreatePracticeMenuSideBar(m)
 	
 	;Here we should choose which screen to draw.
 	Select(m\activeScreen)
-		case SECOND_SCREEN:
-			CreatePracticeMenuSecondScreen(m)
+		case HOME_SCREEN:
+			CreatePracticeMenuHomeScreen(m)
 		case CHEAT_SCREEN:
 			CreatePracticeMenuCheatScreen(m)
 		case TELEPORT_SCREEN:
@@ -522,29 +522,6 @@ Function DrawFlopButtons(m.PracticeMenu)
 		Color(m\buttons\textR, m\buttons\textG, m\buttons\textG)
         AAText(Int(bmx), Int(bmy), m\buttons\buttonText, true, true)
     Next
-End Function
-
-Function UpdateButtons(m.PracticeMenu)
-
-    m\hotUIID = 0
-    m\activeUIID = 0
-
-    for m\buttons = Each FlopButton
-
-		if PointInRect(m\pixelX, m\pixelY, m\buttons\rect) Then
-			m\hotUIID = m\buttons\id
-			
-			if MouseHit1 Then
-				m\activeUIID = m\buttons\id
-			Endif
-			
-		EndIf
-        ;if MouseInRect(m\buttons\rect) Then
-        ;    m\hotButton = m\buttons
-        ;endif
-
-    next
-
 End Function
 ;BUTTONS;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 

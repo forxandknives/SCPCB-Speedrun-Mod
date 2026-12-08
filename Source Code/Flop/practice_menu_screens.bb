@@ -1,12 +1,10 @@
 Include "Source Code/Flop/flopFunctions.bb"
 
 const HOME_SCREEN   = 0
-const SECOND_SCREEN = 1
-const CHEAT_SCREEN  = 2
-const TELEPORT_SCREEN = 3
+const CHEAT_SCREEN  = 1
+const TELEPORT_SCREEN = 2
 
-Function CreatePracticeMenuHomeScreen(m.PracticeMenu)
-
+Function CreatePracticeMenuSideBar(m.PracticeMenu)
 	;REMEMBER, WE DO NOT DRAW FROM THE (X,Y) POSITION OF THE MENU	
 
 	Local startX = m\padding
@@ -17,7 +15,12 @@ Function CreatePracticeMenuHomeScreen(m.PracticeMenu)
 	;	TeleportPlayer("room2ccont")
 	;Endif
 
-	;startY = startY + m\padding + m\buttonHeight
+	Local HomeButton = ui_do_button(m, "Home", startX, startY, m\buttonWidth, m\buttonHeight)
+	if HomeButton then
+		m\activeScreen = HOME_SCREEN
+	endif
+
+	startY = startY + m\padding + m\buttonHeight
 	
 	Local SecondButton = ui_do_button%(m, "Second Screen", startX, startY, m\buttonWidth, m\buttonHeight)
 	if SecondButton Then
@@ -40,24 +43,29 @@ Function CreatePracticeMenuHomeScreen(m.PracticeMenu)
 
 End Function
 
-Function CreatePracticeMenuSecondScreen(m.PracticeMenu)
+Include "Source Code/Achievements.bb"
+
+Function CreatePracticeMenuHomeScreen(m.PracticeMenu)
+
+	Local startX% = m\activeRect\x + m\padding
+	Local startY% = m\activeRect\y + m\padding
 	
-	;If text is wider than the button.
-	;Local modifiedButtonWidth% = 0		
+	Local AccessCode = ui_do_text(m, "Access Code: " + str(AccessCode), startX, startY, false, false, 255, 255, 255, MenuHeaderFont)
 	
-	Local startX = m\activeRect\x + m\padding
-	Local startY% = m\headerRect\height + m\padding
+	startY = m\activeRect\y + m\padding + (m\activeRect\height * 0.10)
 	
-	Local backButton = ui_do_button%(m, "Back", startX, startY, m\buttonWidth, m\buttonHeight)
-	if backButton then
-		m\activeScreen = HOME_SCREEN
-	endif
-End Function	
+	Local AchievementCount = ui_do_text(m, "Achievements: " + GetUnlockedAchievmentsAmount() + "/" + str(MAXACHIEVEMENTS), startX, startY, false, false, 255, 255, 255, MenuHeaderFont)
+	
+	startY = m\activeRect\y + m\padding + (m\activeRect\height * 0.20)
+
+	Local omniChance = ui_do_text(m, "Omni chance: " + str(CalculateOmniChance(GetUnlockedAchievmentsAmount())), startX, startY, false, false, 0, 0, 255, MenuHeaderFont)
+
+End Function
 	
 Function CreatePracticeMenuCheatScreen(m.PracticeMenu)
 	
 	Local startX% = m\activeRect\x + m\padding
-	Local startY% = m\activeRect\y + m\padding
+	Local startY% = m\activeRect\y + m\padding	
 	
 	GodMode = ui_do_button(m, "Godmode", startX, startY, m\buttonWidth, m\buttonHeight, GodMode)
 	
