@@ -1,8 +1,9 @@
 Include "Source Code/Flop/flopFunctions.bb"
 
-const HOME_SCREEN   = 0
-const CHEAT_SCREEN  = 1
-const TELEPORT_SCREEN = 2
+const HOME_SCREEN        = 0
+const CHEAT_SCREEN       = 1
+const TELEPORT_SCREEN    = 2
+const ACHIEVEMENT_SCREEN = 3
 
 Function CreatePracticeMenuSideBar(m.PracticeMenu)
 	;REMEMBER, WE DO NOT DRAW FROM THE (X,Y) POSITION OF THE MENU	
@@ -22,16 +23,23 @@ Function CreatePracticeMenuSideBar(m.PracticeMenu)
 
 	startY = startY + m\padding + m\buttonHeight
 	
-	Local SecondButton = ui_do_button%(m, "Second Screen", startX, startY, m\buttonWidth, m\buttonHeight)
-	if SecondButton Then
+	Local CheatButton = ui_do_button%(m, "Cheats", startX, startY, m\buttonWidth, m\buttonHeight)
+	if CheatButton Then
 		m\activeScreen = CHEAT_SCREEN
 	Endif
 
 	startY = startY + m\padding + m\buttonHeight
 	
-	Local TeleportScreen = ui_do_button(m, "Teleport", startX, startY, m\buttonWidth, m\buttonHeight)
+	Local TeleportScreen = ui_do_button(m, "Map", startX, startY, m\buttonWidth, m\buttonHeight)
 	if TeleportScreen then
 		m\activeScreen = TELEPORT_SCREEN
+	endif
+	
+	startY = startY + m\padding + m\buttonHeight
+	
+	Local AchievementScreen = ui_do_button(m, "Achievements", startX, startY, m\buttonWidth, m\buttonHeight)
+	if AchievementScreen then
+		m\activeScreen = ACHIEVEMENT_SCREEN
 	endif
 
 	startX = m\rect\width - m\buttonWidth/2
@@ -58,7 +66,7 @@ Function CreatePracticeMenuHomeScreen(m.PracticeMenu)
 	
 	startY = m\activeRect\y + m\padding + (m\activeRect\height * 0.20)
 
-	Local omniChance = ui_do_text(m, "Omni chance: " + str(CalculateOmniChance(GetUnlockedAchievmentsAmount())), startX, startY, false, false, 0, 0, 255, MenuHeaderFont)
+	Local omniChance = ui_do_text(m, "Omni chance: " + str(CalculateOmniChance(GetUnlockedAchievmentsAmount())) + "%", startX, startY, false, false, 0, 0, 255, MenuHeaderFont)
 
 End Function
 	
@@ -195,6 +203,8 @@ Function DrawMapForMenu(m.PracticeMenu)
 		Rect(cellX, cellY, cellHeight, cellHeight, 1)
 	Next
 	
+	;THIS DOES NOT DRAW THE SHADER IN THE RIGHT SPOT ON DIFFERENT RESOLUTIONS
+	;IT IS BECAUSE I AM HARD-CODING THE GAME RESOLUTION IN THE SHADER FILE!!!!
 	if m\selectedRoom <> null then
 		SetBuffer(ImageBuffer(MenuImage))
 		ClsColor(0, 0, 0)
@@ -215,8 +225,128 @@ Function DrawMapForMenu(m.PracticeMenu)
 	endif
 
 End Function
+
+const cols% = 7
+
+Function CreatePracticeMenuAchievementScreen(m.PracticeMenu)
 	
+	;Local temp = ui_do_text(m, "test text amongus sex blyat", startX, startY, false, false, 0, 255, 255, MenuHeaderFont)
+
+	;DrawImage(AchvIMG(Achv008),startX, startY)
+	Local i% = ui_do_drawing(m, @UpdateAchievementsForAchievementMenu, @DrawAchievementsForAchievementMenu)
 	
+	Local achvSize% = ImageWidth(AchvIMG(Achv008))
+
+	;This is right after the right-most achievement image is drawn + padding
+	Local startX = m\activeRect\x + m\padding*(cols) + achvSize*cols
+	startX = startX + ((m\rect\width-startX)/2)
+	
+	Local startY = m\activeRect\y + (m\activeRect\height * 0.10)
+	
+	Local ed% = ui_do_text(m, "Click to toggle achievement", startX, startY, true, true, 255, 255, 255, MenuHeaderFont)
+
+	startY = startY + (m\activeRect\height * 0.10)
+
+	Local achvCount% = ui_do_text(m, "Achievements: " + GetUnlockedAchievmentsAmount() + "/" + str(MAXACHIEVEMENTS), startX, startY, true, true, 255, 255, 255, MenuHeaderFont)
+
+	startY = startY + (m\activeRect\height * 0.10)
+	
+	Local omniChance = ui_do_text(m, "Omni chance: " + str(CalculateOmniChance(GetUnlockedAchievmentsAmount())) + "%", startX, startY, true, true, 0, 0, 255, MenuHeaderFont)
+
+	startY = startY + (m\activeRect\height * 0.10)
+
+	Local halfButton% = m\buttonWidth
+	startX = startX - halfButton
+	Local unlockMost% = ui_do_button(m, "Unlock 34/37", startX, startY, m\buttonWidth*2, m\buttonHeight*2)
+	if unlockMost then
+		for i% = 0 to MAXACHIEVEMENTS-1
+			if i = Achv055 Or i = AchvConsole Or i = AchvKeter then 
+				Achievements(i) = false
+			else
+				Achievements(i) = true
+			endif
+		next
+	endif
+	
+	startY = startY + (m\activeRect\height * 0.10)
+	Local unlockAll% = ui_do_button(m, "Unlock All", startX, startY, m\buttonWidth*2, m\buttonHeight*2)
+	if unlockAll then
+		for i% = 0 to MAXACHIEVEMENTS-1
+			Achievements(i) = true
+		next
+	endif
+	
+	startY = startY + (m\activeRect\height * 0.10)
+	Local lockAll% = ui_do_button(m, "Lock All", startX, startY, m\buttonWidth*2, m\buttonHeight*2)
+	if lockAll then
+		for i% = 0 to MAXACHIEVEMENTS-1
+			Achievements(i) = false
+		next
+	endif
+End Function
+
+Function UpdateAchievementsForAchievementMenu(m.PracticeMenu)
+
+	Local startX% = m\activeRect\x
+	Local startY% = m\activeRect\y + m\padding
+	
+	Local achvSize% = ImageWidth(AchvIMG(Achv008))
+	
+	for i% = 0 to MAXACHIEVEMENTS-1
+
+		Local remainder% = i Mod cols
+
+		if remainder = 0 then
+			startX = m\activeRect\x + m\padding
+		else
+			startX = startX + m\padding + achvSize
+		endif
+		
+		if remainder = 0 and i <> 0 then
+			startY = startY + m\padding + achvSize
+		endif
+		
+		if MouseInMenuTranslated(m, startX, startY, achvSize, achvSize) then
+			if MouseHit1 then
+				Achievements(i) = Not Achievements(i)
+			endif
+		endif
+	next
+
+End Function
+
+Function DrawAchievementsForAchievementMenu(m.PracticeMenu)
+
+	Local startX% = m\activeRect\x
+	Local startY% = m\activeRect\y + m\padding
+	
+	Local achvSize% = ImageWidth(AchvIMG(Achv008))
+	
+	for i% = 0 to MAXACHIEVEMENTS-1
+
+		Local remainder% = i Mod cols
+
+		if remainder = 0 then
+			startX = m\activeRect\x + m\padding
+		else
+			startX = startX + m\padding + achvSize
+		endif
+		
+		if remainder = 0 and i <> 0 then
+			startY = startY + m\padding + achvSize
+		endif
+		
+		DrawImage(AchvIMG(i), startX, startY)
+		
+		if Achievements(i) then
+			Color(0, 255, 0)
+		else
+			Color(255, 0, 0)
+		endif
+		Rect(startX, startY, achvSize, achvSize, false)
+	next
+
+End Function
 	
 	
 	
