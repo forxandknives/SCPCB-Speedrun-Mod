@@ -498,8 +498,8 @@ Global FlopWatermark% = LoadImage_Strict("pic3.jpg")
 
 Global PracticeMenu = False
 ;Global menu.PracticeMenu = CreatePracticeMenu(MonitorWidth / 5, MonitorHeight / 4, MonitorWidth/3, MonitorHeight/3)
-Local MenuCenterX = (GraphicWidth/2) - (MenuTextureWidth/2)
-Local MenuCenterY = (GraphicHeight/2) - (MenuTextureHeight/2)
+Global MenuCenterX = (GraphicWidth/2) - (MenuTextureWidth/2)
+Global MenuCenterY = (GraphicHeight/2) - (MenuTextureHeight/2)
 Global menu.PracticeMenu = CreatePracticeMenu(MenuCenterX, MenuCenterY, MenuTextureWidth, MenuTextureHeight) 
 Global PracticeMenuUIID% = 0 ; 0 Means no ui.
 Global PracticeMenuSprite = 0
@@ -519,10 +519,10 @@ Global MenuTexture = 0;CreateTexture(512, 256, 1024)
 Global MenuImage = 0
 
 ;Global MenuImage = 0
-Global shader.FlopShader = CreateFlopShader("shader.fx")
-Global shader2.FlopShader = CreateFlopShader("map_display_shader.fx")
-SetEffectFloat(shader2\shader, "MenuWidth", float(MenuTextureWidth))
-SetEffectFloat(shader2\shader, "MenuHeight", float(MenuTextureHeight))
+;Global shader.FlopShader = CreateFlopShader("shader.fx")
+;Global shader2.FlopShader = CreateFlopShader("map_display_shader.fx")
+;SetEffectFloat(shader2\shader, "MenuWidth", float(MenuTextureWidth))
+;SetEffectFloat(shader2\shader, "MenuHeight", float(MenuTextureHeight))
 
 ;DELETE THIS WHEN DONE
 Global InputImage = CreateImage(padding1*4 + boxSize*4 + mouseWidth, padding1*3 + barHeight + boxSize*2)
@@ -592,6 +592,10 @@ Function ResetSpeedrunVariables()
 	if Menu3D <> 0 Then FreeEntity(Menu3D)
 	if MenuTexture <> 0 Then FreeTexture(MenuTexture) : MenuTexture = 0
 	;If MenuImage <> 0 Then FreeImage(MenuImage) : MenuImage = 0
+	if menu = null then
+		menu.PracticeMenu = CreatePracticeMenu(MenuCenterX, MenuCenterY, MenuTextureWidth, MenuTextureHeight) 
+	endif
+
 
 	
 End Function
@@ -10228,6 +10232,8 @@ Function NullGame(playbuttonsfx%=True)
 	ClearWorld
 	Menu3D = 0
 	MenuTexture = 0 ;Hacky but ok for now i guess :(
+	DeletePracticeMenu(menu)
+	menu = null
 	
 	ReloadAAFont()
 	Camera = 0

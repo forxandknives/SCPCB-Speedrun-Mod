@@ -7,6 +7,9 @@ Type FlopShader
 	field shader
 End Type
 
+Global shader.FlopShader
+Global shader2.FlopShader
+
 Function CreateFlopShader.FlopShader(file$)
 
 	Local s.FlopShader = new FlopShader
@@ -21,6 +24,12 @@ Function CreateFlopShader.FlopShader(file$)
 	return s
 
 End Function
+
+;We really should do some error checking here.
+Function CreateAllFlopShaders()
+	shader = CreateFlopShader("shader.fx")
+	shader2 = CreateFlopShader("map_display_shader.fx")
+end function
 
 Function ReloadFlopShader.FlopShader(s.FlopShader)
 	if s <> null then

@@ -113,11 +113,15 @@ Function CreatePracticeMenu.PracticeMenu(x%, y%, width%, height%)
 	m\activeRect\width = m\rect\width - m\activeRect\x
 	m\activeRect\height = m\rect\height - m\activeRect\y
 
+	CreateAllFlopShaders()
+	CreateAllFlopFonts()
+
     return m
 end function
 
 ;NOT IN USE
 Function DeletePracticeMenu(m.PracticeMenu)
+	if m = null then return
     delete m\rect
     delete m\headerRect
     delete m\activeRect
@@ -343,6 +347,8 @@ Function UpdatePracticeMenu(m.PracticeMenu)
 			CreatePracticeMenuCheatScreen(m)
 		case TELEPORT_SCREEN:
 			CreatePracticeMenuTeleportScreen(m)
+		case ACHIEVEMENT_SCREEN:
+			CreatePracticeMenuAchievementScreen(m)
 		default
 			;CreateConsoleMsg("UNKNOWN ACTIVE SCREEN -> ID: " + str(m\activeScreen))
 			;Debuglog("UNKNOWN ACTIVE SCREEN -> ID: " + str(m\activeScreen))
@@ -498,7 +504,7 @@ Function DrawFlopButtons(m.PracticeMenu)
 			Rect(bx, by, m\buttons\rect\width, m\buttons\rect\height, true)
 		endif
 
-		if m\hotUIID = m\buttons\id then
+		if ui_element_is_hot(m, m\buttons\id) then
 			Color(0, 255, 0)
 			Rect(bx, by, m\buttons\rect\width, m\buttons\rect\height, false)
 		endif

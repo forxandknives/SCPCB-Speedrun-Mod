@@ -52,10 +52,14 @@ end Function
 Global FlopFontMultiplier# = 0.03
 
 ;Global MenuFont% = AALoadFont("GFX\font\mono\mono.ttf", int(MenuTextureHeight * FontMultiplier), 0, 0, 0)
-Global MenuFont.FlopFont = FlopFont("GFX\font\mono\mono.ttf", int(MenuTextureHeight * FlopFontMultiplier))
-Global MenuHeaderFont.FlopFont = FlopFont("GFX\font\mono\mono.ttf", int(MenuTextureHeight * 0.05))
+Global MenuFont.FlopFont
+Global MenuHeaderFont.FlopFont
 
-
+;Again with the error checking.
+Function CreateAllFlopFonts()
+	MenuFont.FlopFont = FlopFont("GFX\font\mono\mono.ttf", int(MenuTextureHeight * FlopFontMultiplier))
+	MenuHeaderFont.FlopFont = FlopFont("GFX\font\mono\mono.ttf", int(MenuTextureHeight * 0.05))
+end function
 
 
 

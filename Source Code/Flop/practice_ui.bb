@@ -9,7 +9,7 @@ Function ui_element_is_active(m.PracticeMenu, id%)
 End Function
 
 Function ui_element_is_hot(m.PracticeMenu, id%)
-	if m\hotUIIDLastFrame = id then return true
+	if m\hotUIIDLastFrame = id  or m\hotUIID = id then return true
 	return false
 end function
 
@@ -130,10 +130,7 @@ Function ui_do_drawing%(m.PracticeMenu, f%(PracticeMenu), r%(PracticeMenu))
 	fd\id = m\UIID
 	fd\updateFunc = f
 	fd\renderFunc = r
-	
 	return fd\updateFunc(m)
-	
-	return false
 End Function
 
 
