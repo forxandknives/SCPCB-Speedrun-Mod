@@ -57,7 +57,9 @@ float CellX = 0.0;
 float CellY = 0.0;
 float CellSize = 0.0;
 
-float2 gTexSize = float2(floor(1920.0 * 0.80), floor(1080.0 * 0.70));
+//This is a float4 becuase we can't set float2's in blitz.
+//float2 gTexSize = float2(floor(1920.0 * 0.80), floor(1080.0 * 0.70));
+float4 gTexSize = float4(0.0, 0.0, 0.0, 0.0);
 
 float4 ps_main(float2 uv : TEXCOORD0) : COLOR0
 {

@@ -1,3 +1,5 @@
+Include "Source Code/Flop/flopFunctions.bb"
+
 Global ShaderFolderPath$ = "Shaders/"
 
 Global ShaderFolderEditTime% = FileTime(ShaderFolderPath)
@@ -29,6 +31,7 @@ End Function
 Function CreateAllFlopShaders()
 	shader = CreateFlopShader("shader.fx")
 	shader2 = CreateFlopShader("map_display_shader.fx")
+	SetEffectVector(shader2\shader, "gTexSize", MenuTextureWidth, MenuTextureHeight, -1, -1)
 end function
 
 Function ReloadFlopShader.FlopShader(s.FlopShader)
