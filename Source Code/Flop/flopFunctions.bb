@@ -215,7 +215,7 @@ Function PointInRect%(x#, y#, r.Rectangle)
 
 End Function
 
-Function TeleportPlayer(StrTemp$)
+Function TeleportPlayer(room.Rooms)
 
 	Select StrTemp
 		Case "895", "scp-895"
@@ -227,7 +227,7 @@ Function TeleportPlayer(StrTemp$)
 	End Select
 	
 	For r.Rooms = Each Rooms
-		If r\RoomTemplate\Name = StrTemp Then
+		If r\x = room\x and r\z = room\z Then
 			;PositionEntity (Collider, EntityX(r\obj), 0.7, EntityZ(r\obj))
 			PositionEntity (Collider, EntityX(r\obj), EntityY(r\obj)+0.7, EntityZ(r\obj))
 			ResetEntity(Collider)

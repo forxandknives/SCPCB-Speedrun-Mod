@@ -84,7 +84,14 @@ Function CreatePracticeMenuCheatScreen(m.PracticeMenu)
 	;if backButton Then
 		;m\activeScreen = HOME_SCREEN
 	;endif
+
+	startX = startX + m\buttonWidth + m\padding
 	
+	InfiniteStamina = ui_do_button(m, "Inf Stam", startX, startY, m\buttonWidth, m\buttonHeight, InfiniteStamina)
+	
+	startX = startX + m\buttonWidth + m\padding
+	
+	NoTarget = ui_do_button(m, "Notarget", startX, startY, m\buttonWidth, m\buttonHeight, NoTarget)
 
 End Function
 	
@@ -96,27 +103,31 @@ Function CreatePracticeMenuTeleportScreen(m.PracticeMenu)
 	Local startX = Round(m\activeRect\x + (m\activeRect\width * 0.75))
 	Local startY = m\activeRect\y + (m\activeRect\height * 0.05)
 	
-	Local HeaderText = ui_do_text(m, "Click on a room to teleport.", startX, startY, true, true, 255, 255, 255, MenuHeaderFont)
+	Local HeaderText = ui_do_text(m, "Click on a room for info.", startX, startY, true, true, 255, 255, 255, MenuHeaderFont)
 	
 	startY = m\activeRect\y + (m\activeRect\height * 0.15)
 	
 	Local drawingReturn% = ui_do_drawing(m, @UpdateMapForMenu, @DrawMapForMenu)
 	if m\selectedRoom <> null then
-		ui_do_text(m, m\selectedRoom\RoomTemplate\Name, startX, startY, true, true, 255, 255, 255, MenuHeaderFont)
+		Local nameText% = ui_do_text(m, m\selectedRoom\RoomTemplate\Name, startX, startY, true, true, 255, 255, 255, MenuHeaderFont)
+
+		startY = startY + (m\activeRect\height * 0.10)
+		
+		Local teleportButton% = ui_do_button(m, "Teleport", startX, startY, m\buttonWidth, m\buttonHeight)
+		if teleportButton then
+			TeleportPlayer(m\selectedRoom)
+		endif
 	endif
 
 End Function
 
 Function UpdateMapForMenu(m.PracticeMenu)
-	Local cellHeight% = float(Round((float(m\activeRect\width) / 2.0) / 19.0))
+	;Instead of dividing by 19 we should multiply by a scale factor.
+	Local cellHeight% = m\activeRect\width * 0.025;float(Round((float(m\activeRect\width) / 2.0) / 19.0))
 	
 	Local selectedRoom.Rooms
 	
 	For r.Rooms = Each Rooms
-		If PlayerRoom\x = r\x And PlayerRoom\z = r\z Then
-			Color 0, 255, 0
-		endif
-		
 		;Local cellHeight% = int(floor((m\activeRect\width / 2) / 19))
 		Local cellX% = Round(float(m\padding)/2.0 + float(m\activeRect\x) + ((18 - Float(r\x / 8.0)) * cellHeight))
 		Local cellY% = Round(float(m\padding)/2.0 + float(m\activeRect\y) + ((r\z / 8.0) * cellHeight))				
@@ -134,7 +145,7 @@ End Function
 
 Function DrawMapForMenu(m.PracticeMenu)
 
-	Local cellHeight% = float(Round((float(m\activeRect\width) / 2.0) / 19.0))
+	Local cellHeight% = m\activeRect\width * 0.025;float(Round((float(m\activeRect\width) / 2.0) / 19.0))
 	;debuglog((m\activeRect\width/2)/18) + " : " + (float(m\activeRect\width)/2)/18
 	
 	For r.Rooms = Each Rooms
@@ -268,7 +279,7 @@ Function CreatePracticeMenuAchievementScreen(m.PracticeMenu)
 		next
 	endif
 	
-	startY = startY + (m\activeRect\height * 0.10)
+	startY = startY + (m\activeRect\height * 0.15)
 	Local unlockAll% = ui_do_button(m, "Unlock All", startX, startY, m\buttonWidth*2, m\buttonHeight*2)
 	if unlockAll then
 		for i% = 0 to MAXACHIEVEMENTS-1
@@ -276,7 +287,7 @@ Function CreatePracticeMenuAchievementScreen(m.PracticeMenu)
 		next
 	endif
 	
-	startY = startY + (m\activeRect\height * 0.10)
+	startY = startY + (m\activeRect\height * 0.15)
 	Local lockAll% = ui_do_button(m, "Lock All", startX, startY, m\buttonWidth*2, m\buttonHeight*2)
 	if lockAll then
 		for i% = 0 to MAXACHIEVEMENTS-1
