@@ -113,6 +113,8 @@ Function CreatePracticeMenuTeleportScreen(m.PracticeMenu)
 
 		startY = startY + (m\activeRect\height * 0.10)
 		
+		startX = startX - (m\buttonWidth/2)
+		
 		Local teleportButton% = ui_do_button(m, "Teleport", startX, startY, m\buttonWidth, m\buttonHeight)
 		if teleportButton then
 			TeleportPlayer(m\selectedRoom)
@@ -268,10 +270,10 @@ Function CreatePracticeMenuAchievementScreen(m.PracticeMenu)
 
 	Local halfButton% = m\buttonWidth
 	startX = startX - halfButton
-	Local unlockMost% = ui_do_button(m, "Unlock 34/37", startX, startY, m\buttonWidth*2, m\buttonHeight*2)
+	Local unlockMost% = ui_do_button(m, "Unlock 33/37", startX, startY, m\buttonWidth*2, m\buttonHeight*2)
 	if unlockMost then
 		for i% = 0 to MAXACHIEVEMENTS-1
-			if i = Achv055 Or i = AchvConsole Or i = AchvKeter then 
+			if i = Achv055 Or i = AchvConsole Or i = AchvKeter or i = AchvOmni then 
 				Achievements(i) = false
 			else
 				Achievements(i) = true
