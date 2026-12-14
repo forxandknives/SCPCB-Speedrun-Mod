@@ -51,6 +51,8 @@ Type NPCs
 	Field State#, State2#, State3#, PrevState%
 	Field MakingNoise%
 	
+	Field Name$
+	
 	Field Frame#
 	
 	Field Angle#
@@ -120,6 +122,7 @@ Function CreateNPC.NPCs(NPCtype%, x#, y#, z#)
 	Select NPCtype
 		Case NPCtype173
 			;[Block]
+			n\Name = "SCP-173"
 			n\NVName = "SCP-173"
 			n\Collider = CreatePivot()
 			EntityRadius n\Collider, 0.23, 0.32
@@ -149,6 +152,7 @@ Function CreateNPC.NPCs(NPCtype%, x#, y#, z#)
 			;[End Block]
 		Case NPCtypeOldMan
 			;[Block]
+			n\Name = "SCP-106"
 			n\NVName = "SCP-106"
 			n\Collider = CreatePivot()
 			n\GravityMult = 0.0
@@ -175,6 +179,7 @@ Function CreateNPC.NPCs(NPCtype%, x#, y#, z#)
 			;[End Block]
 		Case NPCtypeGuard
 			;[Block]
+			n\Name = "Guard"
 			n\NVName = "Human"
 			n\Collider = CreatePivot()
 			EntityRadius n\Collider, 0.2
@@ -191,6 +196,7 @@ Function CreateNPC.NPCs(NPCtype%, x#, y#, z#)
 			;[End Block]
 		Case NPCtypeMTF
 			;[Block]
+			n\Name = "MTF"
 			n\NVName = "Human"
 			n\Collider = CreatePivot()
 			EntityRadius n\Collider, 0.2
@@ -239,6 +245,7 @@ Function CreateNPC.NPCs(NPCtype%, x#, y#, z#)
 			;[End Block]
 		Case NPCtypeD
 			;[Block]
+			n\Name = "Class-D"
 			n\NVName = "Human"
 			n\Collider = CreatePivot()
 			EntityRadius n\Collider, 0.32
@@ -257,6 +264,7 @@ Function CreateNPC.NPCs(NPCtype%, x#, y#, z#)
 			;[End Block]
 		Case NPCtype372
 			;[Block]
+			n\Name = "SCP-372"
 			n\Collider = CreatePivot()
 			EntityRadius n\Collider, 0.2
 			n\obj = LoadAnimMesh_Strict("GFX\npcs\372.b3d")
@@ -266,6 +274,7 @@ Function CreateNPC.NPCs(NPCtype%, x#, y#, z#)
 			;[End Block]
 		Case NPCtype5131
 			;[Block]
+			n\Name = "SCP-513-1"
 			n\NVName = "SCP-513-1"
 			n\Collider = CreatePivot()
 			EntityRadius n\Collider, 0.2
@@ -280,6 +289,7 @@ Function CreateNPC.NPCs(NPCtype%, x#, y#, z#)
 			;[End Block]
 		Case NPCtype096
 			;[Block]
+			n\Name = "SCP-096"
 			n\NVName = "SCP-096"
 			n\Collider = CreatePivot()
 			EntityRadius n\Collider, 0.26
@@ -297,6 +307,7 @@ Function CreateNPC.NPCs(NPCtype%, x#, y#, z#)
 			;[End Block]
 		Case NPCtype049
 			;[Block]
+			n\Name = "SCP-049"
 			n\NVName = "SCP-049"
 			n\Collider = CreatePivot()
 			EntityRadius n\Collider, 0.2
@@ -317,6 +328,7 @@ Function CreateNPC.NPCs(NPCtype%, x#, y#, z#)
 			;[End Block]
 		Case NPCtypeZombie
 			;[Block]
+			n\Name = "SCP-049-2"
 			n\NVName = "Human"
 			n\Collider = CreatePivot()
 			EntityRadius n\Collider, 0.2
@@ -349,6 +361,7 @@ Function CreateNPC.NPCs(NPCtype%, x#, y#, z#)
 			;[End Block]
 		Case NPCtypeApache
 			;[Block]
+			n\Name = "Apache"
 			n\NVName = "Human"
 			n\GravityMult = 0.0
 			n\MaxGravity = 0.0
@@ -391,6 +404,7 @@ Function CreateNPC.NPCs(NPCtype%, x#, y#, z#)
 			;[End Block]
 		Case NPCtypeTentacle
 			;[Block]
+			n\Name = "Tentacle"
 			n\NVName = "Unidentified"
 			
 			n\Collider = CreatePivot()
@@ -411,6 +425,7 @@ Function CreateNPC.NPCs(NPCtype%, x#, y#, z#)
 			;[End Block]
 		Case NPCtype860
 			;[Block]
+			n\Name = "SCP-860"
 			n\NVName = "Unidentified"
 			
 			n\Collider = CreatePivot()
@@ -446,7 +461,7 @@ Function CreateNPC.NPCs(NPCtype%, x#, y#, z#)
 			;For n2.NPCs = Each NPCs
 			;	If (n\NPCtype = n2\NPCtype) And (n<>n2) Then i=i+36
 			;Next
-			;n\NVName = "SCP-939-"+i
+			;n\NVName = "SCP-939-"+i			
 			Local amount939% = 0
 			For n2.NPCs = Each NPCs
 				If (n\NPCtype = n2\NPCtype) And (n<>n2)
@@ -456,6 +471,7 @@ Function CreateNPC.NPCs(NPCtype%, x#, y#, z#)
 			If amount939% = 0 Then i = 53
 			If amount939% = 1 Then i = 89
 			If amount939% = 2 Then i = 96
+			n\Name = "SCP-939-"+str(i)
 			n\NVName = "SCP-939-"+i
 			
 			n\Collider = CreatePivot()
@@ -509,6 +525,7 @@ Function CreateNPC.NPCs(NPCtype%, x#, y#, z#)
 			;[End Block]
 		Case NPCtype066
 			;[Block]
+			n\Name = "SCP-066"
 			n\NVName = "SCP-066"
 			n\Collider = CreatePivot()
 			EntityRadius n\Collider, 0.2
@@ -536,6 +553,7 @@ Function CreateNPC.NPCs(NPCtype%, x#, y#, z#)
 			For n2.NPCs = Each NPCs
 				If (n\NPCtype = n2\NPCtype) And (n<>n2) Then i=i+1
 			Next
+			n\Name = "SCP-966-"+i
 			n\NVName = "SCP-966-"+i
 			
 			n\Collider = CreatePivot()
@@ -567,6 +585,7 @@ Function CreateNPC.NPCs(NPCtype%, x#, y#, z#)
 			;[End Block]
 		Case NPCtype1048a
 			;[Block]
+			n\Name = "SCP-1048-A"
 			n\NVName = "SCP-1048-A"
 			n\obj =	LoadAnimMesh_Strict("GFX\npcs\scp-1048a.b3d")
 			ScaleEntity n\obj, 0.05,0.05,0.05
@@ -577,6 +596,7 @@ Function CreateNPC.NPCs(NPCtype%, x#, y#, z#)
 			;[End Block]
 		Case NPCtype1499
 			;[Block]
+			n\Name = "SCP-1499-1"
 			n\NVName = "Unidentified"
 			n\Collider = CreatePivot()
 			EntityRadius n\Collider, 0.2
@@ -603,6 +623,7 @@ Function CreateNPC.NPCs(NPCtype%, x#, y#, z#)
 			;[End Block]
 		Case NPCtype008
 			;[Block]
+			n\Name = "Zombie Surgeon"
 			n\NVName = "Human"
 			n\Collider = CreatePivot()
 			EntityRadius n\Collider, 0.2
@@ -625,6 +646,7 @@ Function CreateNPC.NPCs(NPCtype%, x#, y#, z#)
 			;[End Block]
 		Case NPCtypeClerk
 			;[Block]
+			n\Name = "Clerk"
 			n\NVName = "Human"
 			n\Collider = CreatePivot()
 			EntityRadius n\Collider, 0.32
