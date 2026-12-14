@@ -133,6 +133,60 @@ Function ui_do_drawing%(m.PracticeMenu, f%(PracticeMenu), r%(PracticeMenu))
 	return fd\updateFunc(m)
 End Function
 
+Function ui_do_tick_text%(m.PracticeMenu, value%, s$, x%, y%, font.FlopFont=null, tr%=255, tg%=255, tb%=255)
+	
+	Local t.FlopTick = New FlopTick
+	m\UIID = m\UIID + 1
+	t\id = m\UIID
+	t\s = s
+	t\r = tr
+	t\g = tg
+	t\b = tb
+	t\value = value
+	
+	if font <> null then
+		t\font = font
+		AASetFont(t\font\font)
+	else
+		AASetFont(MenuFont\font)
+	endif
+	t\tickRect = New Rectangle
+	t\tickRect\x = x
+	t\tickRect\y = y
+	t\tickRect\height = AAStringHeight(t\s)
+	t\tickRect\width = t\tickRect\height
+	
+	t\innerTickRect = New Rectangle
+	t\innerTickRect\width = Round(t\tickRect\width * 0.70)
+	t\innerTickRect\height = t\innerTickRect\width
+	t\innerTickRect\x = t\tickRect\x + Round(t\tickRect\width * 0.15)
+	t\innerTickRect\y = t\tickRect\y + Round(t\tickRect\width * 0.15)
+	
+	t\rect = New Rectangle
+	t\rect\x = x
+	t\rect\y = y
+	t\rect\width = t\tickRect\width + m\padding + AAStringWidth(t\s)
+	t\rect\height = t\tickRect\height
+	
+	if ui_element_is_active(m, t\id) then
+		if MouseReleased1 and MouseInMenuRectTranslated(m, t\rect)
+			m\activeUIID = 0
+			MouseReleased1 = false
+			t\value = not t\value
+			return t\value
+		endif
+	else if ui_element_is_hot(m, t\id) then
+		if MouseHit1 then
+			m\activeUIID = t\id
+			MouseHit1 = false
+		endif
+	endif
+
+	If MouseInMenuRectTranslated(m, t\rect) Then
+		ui_element_set_hot(m, t\id)
+	endif
+	return t\value
+End Function
 
 
 

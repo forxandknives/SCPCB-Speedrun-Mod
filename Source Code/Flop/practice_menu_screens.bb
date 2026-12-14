@@ -4,6 +4,8 @@ const HOME_SCREEN        = 0
 const CHEAT_SCREEN       = 1
 const TELEPORT_SCREEN    = 2
 const ACHIEVEMENT_SCREEN = 3
+const NPC_SCREEN         = 4
+const ITEM_SCREEN        = 5
 
 Function CreatePracticeMenuSideBar(m.PracticeMenu)
 	;REMEMBER, WE DO NOT DRAW FROM THE (X,Y) POSITION OF THE MENU	
@@ -30,6 +32,13 @@ Function CreatePracticeMenuSideBar(m.PracticeMenu)
 
 	startY = startY + m\padding + m\buttonHeight
 	
+	Local ItemButton% = ui_do_button(m, "Items", startX, startY, m\buttonWidth, m\buttonHeight)
+	if ItemButton Then
+		m\activeScreen = ITEM_SCREEN
+	endif
+
+	startY = startY + m\padding + m\buttonHeight
+	
 	Local TeleportScreen = ui_do_button(m, "Map", startX, startY, m\buttonWidth, m\buttonHeight)
 	if TeleportScreen then
 		m\activeScreen = TELEPORT_SCREEN
@@ -40,6 +49,13 @@ Function CreatePracticeMenuSideBar(m.PracticeMenu)
 	Local AchievementScreen = ui_do_button(m, "Achievements", startX, startY, m\buttonWidth, m\buttonHeight)
 	if AchievementScreen then
 		m\activeScreen = ACHIEVEMENT_SCREEN
+	endif
+
+	startY = startY + m\padding + m\buttonHeight
+	
+	Local NpcScreen = ui_do_button(m, "NPCs", startX, startY, m\buttonWidth, m\buttonHeight)
+	if NpcScreen then
+		m\activeScreen = NPC_SCREEN
 	endif
 
 	startX = m\rect\width - m\buttonWidth/2
@@ -58,7 +74,7 @@ Function CreatePracticeMenuHomeScreen(m.PracticeMenu)
 	Local startX% = m\activeRect\x + m\padding
 	Local startY% = m\activeRect\y + m\padding
 	
-	Local AccessCode = ui_do_text(m, "Access Code: " + str(AccessCode), startX, startY, false, false, 255, 255, 255, MenuHeaderFont)
+	Local accessCode = ui_do_text(m, "Access Code: " + str(AccessCode), startX, startY, false, false, 255, 255, 255, MenuHeaderFont)
 	
 	startY = m\activeRect\y + m\padding + (m\activeRect\height * 0.10)
 	
@@ -94,7 +110,16 @@ Function CreatePracticeMenuCheatScreen(m.PracticeMenu)
 	NoTarget = ui_do_button(m, "Notarget", startX, startY, m\buttonWidth, m\buttonHeight, NoTarget)
 
 End Function
-	
+
+Function CreatePracticeMenuItemScreen(m.PracticeMenu)
+
+	Local startX% = m\activeRect\x
+	Local startY% = m\activeRect\y
+
+	DebugHUD = ui_do_tick_text%(m, DebugHUD, "Test Tick Text", startX, startY, MenuHeaderFont)
+
+End Function
+
 Function CreatePracticeMenuTeleportScreen(m.PracticeMenu)
 
 	;I envision a 2d layout of the map (like the 'showmap' command does), and we can click
@@ -360,6 +385,31 @@ Function DrawAchievementsForAchievementMenu(m.PracticeMenu)
 	next
 
 End Function
+	
+Function CreateNpcScreen(m.PracticeMenu)
+
+	Local startX% = m\activeRect\x + m\padding
+	Local startY% = m\activeRect\y + m\padding
+	
+	
+
+End Function
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
 	
 	
 	

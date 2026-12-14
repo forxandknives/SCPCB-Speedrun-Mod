@@ -70,6 +70,23 @@ Type FlopDrawing
 	field renderFunc%(PracticeMenu)
 End Type
 
+Type FlopTick
+	field id%
+	
+	field s$
+	field font.FlopFont
+	field r%
+	field g%
+	field b%
+	
+	;Main rectangle
+	field rect.Rectangle	
+	field tickRect.Rectangle
+	field innerTickRect.Rectangle
+	
+	field value%
+End Type
+
 Function DeleteFlopButton(f.FlopButton)
 	Delete(f\rect)
 	Delete(f)
@@ -84,6 +101,13 @@ Function DeleteFlopDrawing(fd.FlopDrawing)
 	delete(fd)
 End Function
 
+Function DeleteFlopTick(t.FlopTick)
+	Delete(t\rect)
+	Delete(t\tickRect)
+	Delete(t\innerTickRect)
+	Delete(t)
+End Function
+
 Function CheckForMemoryLeaksPracticeMenu$()
 	
 	;Practice Menu (should just be a singleton but just in case.)
@@ -93,6 +117,7 @@ Function CheckForMemoryLeaksPracticeMenu$()
 	Local r.Rectangle
 	Local t.FlopText
 	Local d.FlopDrawing
+	Local tick.FlopTick
 	
 	for m.PracticeMenu = each PracticeMenu
 		if m <> null then
@@ -155,6 +180,14 @@ Function CheckForMemoryLeaksPracticeMenu$()
 		endif
 	next
 	
+	;Ticks
+	counter = 0
+	For tick.FlopTick = Each FlopTick
+		if t <> null then
+			counter = counter + 1
+			s = s + "MEMORY LEAK: (FlopTick Text: " + tick\s + ") Count: " + str(counter) + " | "
+		endif
+	next
 	return s
 End Function
 

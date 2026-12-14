@@ -53,6 +53,8 @@ Type PracticeMenu
 	
 	field drawings.FlopDrawing
 	
+	field ticks.FlopTick
+	
 	field selectedRoom.Rooms
 end type
 
@@ -119,7 +121,6 @@ Function CreatePracticeMenu.PracticeMenu(x%, y%, width%, height%)
     return m
 end function
 
-;NOT IN USE
 Function DeletePracticeMenu(m.PracticeMenu)
 	if m = null then return
     delete m\rect
@@ -135,6 +136,10 @@ Function DeletePracticeMenu(m.PracticeMenu)
 	
 	For m\drawings = each FlopDrawing
 		DeleteFlopDrawing(m\drawings)
+	next
+	
+	For m\ticks = each FlopTick
+		DeleteFlopTick(m\ticks)
 	next
 	
 	DeleteAllFlopShaders()
@@ -285,6 +290,9 @@ Function UpdatePracticeMenu(m.PracticeMenu)
 	For m\drawings = Each FlopDrawing
 		DeleteFlopDrawing(m\drawings)
 	next
+	For m\ticks = Each FlopTick
+		DeleteFlopTick(m\ticks)
+	next
 	
 	
 	m\buttons = null
@@ -349,6 +357,8 @@ Function UpdatePracticeMenu(m.PracticeMenu)
 			CreatePracticeMenuTeleportScreen(m)
 		case ACHIEVEMENT_SCREEN:
 			CreatePracticeMenuAchievementScreen(m)
+		case ITEM_SCREEN:
+			CreatePracticeMenuItemScreen(m)
 		default
 			;CreateConsoleMsg("UNKNOWN ACTIVE SCREEN -> ID: " + str(m\activeScreen))
 			;Debuglog("UNKNOWN ACTIVE SCREEN -> ID: " + str(m\activeScreen))
@@ -440,8 +450,12 @@ Function DrawPracticeMenu(m.PracticeMenu)
 	;Text
 	DrawFlopTexts(m)
 
+	;Drawings
 	DrawFlopDrawings(m)
 
+	;Tick Boxes with Text
+	DrawFlopTicks(m)
+	
 	;Cursor
 	if MouseDown1 Then
 		Color(0, 255, 0)
@@ -568,7 +582,28 @@ Function DrawFlopDrawings(m.PracticeMenu)
 	next
 end function
 
-
+Function DrawFlopTicks(m.PracticeMenu)
+	for m\ticks = Each FlopTick
+		Color(0, 0, 255)
+		Rect(m\ticks\rect\x, m\ticks\rect\y, m\ticks\rect\width, m\ticks\rect\height, False)
+		
+		Color(0, 0, 0)
+		Rect(m\ticks\tickRect\x, m\ticks\tickRect\y, m\ticks\tickRect\width, m\ticks\tickRect\height, true)
+		
+		if m\ticks\value then
+			Color(255, 255, 255)
+			Rect(m\ticks\innerTickRect\x, m\ticks\innerTickRect\y, m\ticks\innerTickRect\width, m\ticks\innerTickRect\height, true)
+		endif
+		
+		if m\ticks\font <> null then
+			AASetFont(m\ticks\font\font)
+		else
+			AASetFont(MenuFont\font)
+		endif
+		Color(m\ticks\r, m\ticks\g, m\ticks\b)
+		AAText(m\ticks\tickRect\x + m\ticks\tickRect\width + m\padding, m\ticks\rect\y, m\ticks\s)
+	Next
+End Function
 
 
 
