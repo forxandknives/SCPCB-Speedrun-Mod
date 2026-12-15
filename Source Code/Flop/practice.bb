@@ -3,6 +3,7 @@ Include "Source Code/Flop/practice_menu_screens.bb"
 Include "Source Code/Flop/practice_ui.bb"
 Include "Source Code/Flop/flopFonts.bb"
 Include "Source Code/Flop/flopShaders.bb"
+Include "Source Code/Flop/practice_menu_console.bb"
 
 Type PracticeMenu
 
@@ -56,6 +57,8 @@ Type PracticeMenu
 	field ticks.FlopTick
 	
 	field selectedRoom.Rooms
+	
+	field commands.FlopCommand
 end type
 
 Function CreatePracticeMenu.PracticeMenu(x%, y%, width%, height%)
@@ -118,6 +121,9 @@ Function CreatePracticeMenu.PracticeMenu(x%, y%, width%, height%)
 	CreateAllFlopShaders()
 	CreateAllFlopFonts()
 
+	AddToCommandHistory("monkey jew " + str(FlopMillisecs()))
+	AddToCommandHistory("monkey jew2 " + str(FlopMillisecs()))			
+
     return m
 end function
 
@@ -145,6 +151,8 @@ Function DeletePracticeMenu(m.PracticeMenu)
 	DeleteAllFlopShaders()
 	
 	DeleteAllFlopFonts()
+	
+	ClearConsole()
 	
     delete m
 end function
@@ -359,6 +367,8 @@ Function UpdatePracticeMenu(m.PracticeMenu)
 			CreatePracticeMenuAchievementScreen(m)
 		case ITEM_SCREEN:
 			CreatePracticeMenuItemScreen(m)
+		case CONSOLE_SCREEN:
+			CreatePracticeMenuConsoleScreen(m)			
 		default
 			;CreateConsoleMsg("UNKNOWN ACTIVE SCREEN -> ID: " + str(m\activeScreen))
 			;Debuglog("UNKNOWN ACTIVE SCREEN -> ID: " + str(m\activeScreen))
@@ -455,6 +465,10 @@ Function DrawPracticeMenu(m.PracticeMenu)
 
 	;Tick Boxes with Text
 	DrawFlopTicks(m)
+	
+	if m\activeScreen = CONSOLE_SCREEN then
+		DrawFlopCommands(m)
+	endif
 	
 	;Cursor
 	if MouseDown1 Then
@@ -605,7 +619,42 @@ Function DrawFlopTicks(m.PracticeMenu)
 	Next
 End Function
 
+Function DrawFlopCommands(m.PracticeMenu)
 
+	Local startX% = m\activeRect\x + m\padding
+	Local startY% = m\activeRect\y + m\padding
+
+	AASetFont(MenuFont\font)
+
+	Local height% = AAStringHeight("A")
+
+	Local stringSpace% = m\activeRect\width - (m\padding*2)
+
+	for m\commands = Each FlopCommand
+		Color(255, 255, 255)
+		Local width% = AAStringWidth(m\commands\command)
+		if width > stringSpace then
+			Local startIndex% = 1
+			Local sub$ = ""
+			for i = 1 to len(m\commands\command)
+				sub$ = Mid(m\commands\command, startIndex, i-startIndex+1)
+				if AAStringWidth(sub) > stringSpace then
+					sub = Mid(m\commands\command, startIndex, i-startIndex)
+					AAText(startX, startY, sub)
+					startY = startY + height
+					startIndex = i
+				endif
+			next
+			if startIndex+1 <> i then
+				AAText(startX, startY, sub)
+				startY = startY + height
+			endif
+		else
+			AAText(startX, startY, m\commands\command)
+			startY = startY + height
+		endif
+	next
+end function
 
 
 

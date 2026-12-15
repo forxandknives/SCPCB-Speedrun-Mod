@@ -1,5 +1,6 @@
 //For textures
 texture myRect;
+
 sampler2D RectSampler = sampler_state
 {
     Texture   = <myRect>;

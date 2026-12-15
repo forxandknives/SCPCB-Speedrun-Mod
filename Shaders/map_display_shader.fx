@@ -82,7 +82,7 @@ float4 ps_main(float2 uv : TEXCOORD0) : COLOR0
 	
 	float3 outRgb = lerp(float3(0.0, 0.0, 0.0), gGlowColor, pulse);
 	float outAlpha = lerp(baseCol.a, 1.0, insideMask);
-	
+
 	return float4(outRgb, outAlpha);
 }
 

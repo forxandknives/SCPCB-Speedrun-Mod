@@ -188,6 +188,15 @@ Function CheckForMemoryLeaksPracticeMenu$()
 			s = s + "MEMORY LEAK: (FlopTick Text: " + tick\s + ") Count: " + str(counter) + " | "
 		endif
 	next
+	
+	;Commands
+	counter = 0
+	For command.FlopCommand = each FlopCommand
+		if command <> null then
+			counter = counter + 1
+			s = s + "MEMORY LEAK: (FlopCommand Command: " + command\command + ") Count: " + str(counter) + " | "
+		endif
+	next
 	return s
 End Function
 

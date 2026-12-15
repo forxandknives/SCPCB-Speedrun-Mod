@@ -1,4 +1,5 @@
 Include "Source Code/Flop/flopFunctions.bb"
+Include "Source Code/Flop/practice_menu_console.bb"
 
 const HOME_SCREEN        = 0
 const CHEAT_SCREEN       = 1
@@ -6,6 +7,7 @@ const TELEPORT_SCREEN    = 2
 const ACHIEVEMENT_SCREEN = 3
 const NPC_SCREEN         = 4
 const ITEM_SCREEN        = 5
+const CONSOLE_SCREEN     = 6
 
 Function CreatePracticeMenuSideBar(m.PracticeMenu)
 	;REMEMBER, WE DO NOT DRAW FROM THE (X,Y) POSITION OF THE MENU	
@@ -56,6 +58,20 @@ Function CreatePracticeMenuSideBar(m.PracticeMenu)
 	Local NpcScreen = ui_do_button(m, "NPCs", startX, startY, m\buttonWidth, m\buttonHeight)
 	if NpcScreen then
 		m\activeScreen = NPC_SCREEN
+	endif
+	
+	startY = startY + m\padding + m\buttonHeight
+	
+	Local errorColor% = 0
+	if FlopConsoleError then
+		errorColor = 255
+	endif
+	Local ConsoleScreen = ui_do_button(m, "Console", startX, startY, m\buttonWidth, m\buttonHeight, -1, errorColor, 0, 0)
+	if ConsoleScreen then
+		if FlopConsoleError then
+			FlopConsoleError = false
+		endif
+		m\activeScreen = CONSOLE_SCREEN
 	endif
 
 	startX = m\rect\width - m\buttonWidth/2
@@ -395,8 +411,30 @@ Function CreateNpcScreen(m.PracticeMenu)
 
 End Function
 	
+Function CreatePracticeMenuConsoleScreen(m.PracticeMenu)
+
+	Local startX% = m\activeRect\x + m\padding
+	Local startY% = m\activeRect\y + m\padding
+
+	AASetFont(MenuFont\font)
+
+	Local height = AAStringHeight("A")
+
+	for m\commands = Each FlopCommand
+		;Local omniChance = ui_do_text(m, "Omni chance: " + str(CalculateOmniChance(GetUnlockedAchievmentsAmount())) + "%", startX, startY, true, true, 0, 0, 255, MenuHeaderFont)
+		;ui_do_text(m, m\commands\command, startX, startY)
+		startY = startY + height
+	next
 	
-	
+	startX = m\activeRect\x
+	startY = m\activeRect\y + m\activeRect\height - m\buttonHeight
+	Local clear% = ui_do_button(m, "Clear", startX, startY, m\buttonWidth/2, m\buttonHeight)
+	if clear then
+		ClearConsole()
+	endif
+		
+End Function
+
 	
 	
 	

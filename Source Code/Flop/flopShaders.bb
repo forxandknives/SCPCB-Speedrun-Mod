@@ -1,4 +1,5 @@
 Include "Source Code/Flop/flopFunctions.bb"
+Include "Source Code/Flop/practice_menu_console.bb"
 
 Global ShaderFolderPath$ = "Shaders/"
 
@@ -20,6 +21,7 @@ Function CreateFlopShader.FlopShader(file$)
 	
 	Local shaderError$ = GetEffectError()
 	if (s\shader = 0 or shaderError <> "")
+		FlopConsoleAlertError(shaderError)
 		DebugLog("SHADER: " + ShaderFolderPath + s\file + " FAILED TO LOAD. (" + shaderError + ")")
 	endif
 	
@@ -34,6 +36,7 @@ Function CreateAllFlopShaders()
 	SetEffectVector(shader2\shader, "gTexSize", MenuTextureWidth, MenuTextureHeight, -1, -1)
 end function
 
+;HAVE THIS CALL CREATEALLFLOPSHADERS INSTEAD OF WHATEVER THIS IS
 Function ReloadFlopShader.FlopShader(s.FlopShader)
 	if s <> null then
 		FreeEffect(s\shader)
@@ -41,6 +44,7 @@ Function ReloadFlopShader.FlopShader(s.FlopShader)
 		s\shader = LoadEffect(ShaderFolderPath + s\file)
 		Local shaderError$ = GetEffectError()
 		if s\shader = 0 or shaderError <> "" then
+			FlopConsoleAlertError(shaderError)
 			DebugLog("SHADER RELOAD: " + ShaderFolderPath + s\file + " FAILED TO RELOAD. (" + shaderError + ")")			
 		endif
 		;Debuglog("Successfully reloaded shader: " + s\file)
