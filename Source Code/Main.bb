@@ -8214,10 +8214,14 @@ Function DrawInputs()
 		Rect(iw - padding1*4 - boxSize*4 - mouseWidth, ih - padding1 - boxSize, boxSize, boxSize, shiftPressed)
 
 		SetBuffer(BackBuffer())
-		Set2DEffect(shader\shader)
-		SetEffectFloat(shader\shader, "Time", float(FlopTimerGetElapsedTime()/1000.0))
-		DrawImage(InputImage, MonitorWidth - padding1*4 - boxSize*4 - mouseWidth, MonitorHeight - padding1*3 - barHeight - boxSize*2)
-		Clear2DEffect()
+		if shader <> null then
+			Set2DEffect(shader\shader)
+			SetEffectFloat(shader\shader, "Time", float(FlopTimerGetElapsedTime()/1000.0))
+			DrawImage(InputImage, MonitorWidth - padding1*4 - boxSize*4 - mouseWidth, MonitorHeight - padding1*3 - barHeight - boxSize*2)			
+			Clear2DEffect()
+		else
+			DrawImage(InputImage, MonitorWidth - padding1*4 - boxSize*4 - mouseWidth, MonitorHeight - padding1*3 - barHeight - boxSize*2)
+		endif
 
 End Function
 
