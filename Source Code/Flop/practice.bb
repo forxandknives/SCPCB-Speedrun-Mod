@@ -121,8 +121,9 @@ Function CreatePracticeMenu.PracticeMenu(x%, y%, width%, height%)
 	CreateAllFlopShaders()
 	CreateAllFlopFonts()
 
-	AddToCommandHistory("monkey jew " + str(FlopMillisecs()))
-	AddToCommandHistory("monkey jew2 " + str(FlopMillisecs()))			
+	for i = 0 to 50
+		AddToCommandHistory(str(i) + ": " + Str(FlopMillisecs()))
+	next
 
     return m
 end function
@@ -630,6 +631,17 @@ Function DrawFlopCommands(m.PracticeMenu)
 
 	Local stringSpace% = m\activeRect\width - (m\padding*2)
 
+	Local vp.Rectangle = new Rectangle
+	vp\x = startX
+	vp\y = startY
+	vp\width = m\activeRect\width - m\padding*2
+	vp\height = m\activeRect\height - m\padding*2 - m\buttonHeight
+
+	Color(50, 50, 50)
+	Rect(vp\x, vp\y, vp\width, vp\height, true)
+
+	viewport(vp\x, vp\y, vp\width, vp\height)
+
 	for m\commands = Each FlopCommand
 		Color(255, 255, 255)
 		Local width% = AAStringWidth(m\commands\command)
@@ -654,6 +666,8 @@ Function DrawFlopCommands(m.PracticeMenu)
 			startY = startY + height
 		endif
 	next
+	delete(vp)
+	viewport(0, 0, GraphicsWidth(), GraphicsHeight())
 end function
 
 
