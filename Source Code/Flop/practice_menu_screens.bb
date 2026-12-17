@@ -63,13 +63,13 @@ Function CreatePracticeMenuSideBar(m.PracticeMenu)
 	startY = startY + m\padding + m\buttonHeight
 	
 	Local errorColor% = 0
-	if FlopConsoleError then
+	if m\console\err then
 		errorColor = 255
 	endif
 	Local ConsoleScreen = ui_do_button(m, "Console", startX, startY, m\buttonWidth, m\buttonHeight, -1, errorColor, 0, 0)
 	if ConsoleScreen then
-		if FlopConsoleError then
-			FlopConsoleError = false
+		if m\console\err then
+			m\console\err = false
 		endif
 		m\activeScreen = CONSOLE_SCREEN
 	endif
@@ -419,6 +419,10 @@ Function CreatePracticeMenuConsoleScreen(m.PracticeMenu)
 	AASetFont(MenuFont\font)
 
 	m\console\scroll = m\console\scroll + MouseZSpeed()
+	;Clamp the top of console commands.
+	if m\console\scroll > 0 then
+		m\console\scroll = 0
+	endif
 	
 	startX = m\activeRect\x
 	startY = m\activeRect\y + m\activeRect\height - m\buttonHeight
@@ -427,6 +431,12 @@ Function CreatePracticeMenuConsoleScreen(m.PracticeMenu)
 		ClearConsole(m\console)
 	endif
 		
+	;We should set the amount of characters that we want to have per line,
+	;like we do with number of total lines displayed at once.
+	;This will allow us to specify how many lines a single command will take up,
+	;and then we can scroll the entire command, instead of each line of a multi-line
+	;command message.
+	
 End Function
 
 	

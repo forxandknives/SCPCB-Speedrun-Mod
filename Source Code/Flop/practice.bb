@@ -118,13 +118,13 @@ Function CreatePracticeMenu.PracticeMenu(x%, y%, width%, height%)
 	m\activeRect\width = m\rect\width - m\activeRect\x
 	m\activeRect\height = m\rect\height - m\activeRect\y
 
-	CreateAllFlopShaders()
+	CreateAllFlopShaders(m)
 	CreateAllFlopFonts()
 
 	m\console = CreateFlopConsole()
-
+	FlopConsoleAlertError(m\console, "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaAAAAAAAAAAAAAAAAAAAAAAAA")
 	for i = 0 to 50
-		AddToCommandHistory(str(i) + ": " + Str(FlopMillisecs()))
+		AddToCommandHistory(m\console, str(i) + ": " + Str(FlopMillisecs()))
 	next
 
     return m
@@ -403,7 +403,7 @@ Function DrawPracticeMenu(m.PracticeMenu)
 		Msg = "Attempting to reload all shaders..."
 		MsgTimer = 1 * 70
 		ShaderFolderEditTime = sft
-		ReloadAllFlopShaders()
+		ReloadAllFlopShaders(m)
 		;DeleteFlopShader(shader)
 		;shader = CreateFlopShader("shader.fx")
 		;SetEffectTexture(shader\shader, "myRect", MenuTexture)
@@ -629,7 +629,7 @@ Function DrawFlopCommands(m.PracticeMenu)
 
 	AASetFont(MenuFont\font)
 
-	Local height% = AAStringHeight("A")
+	Local height% = m\console\lineHeight * 25 ;Arbitrary constant for now.
 
 	Local stringSpace% = m\activeRect\width - (m\padding*2)
 
@@ -637,7 +637,7 @@ Function DrawFlopCommands(m.PracticeMenu)
 	vp\x = startX
 	vp\y = startY
 	vp\width = m\activeRect\width - m\padding*2
-	vp\height = m\activeRect\height - m\padding*2 - m\buttonHeight
+	vp\height = height;m\activeRect\height - m\padding*2 - m\buttonHeight
 
 	Color(50, 50, 50)
 	Rect(vp\x, vp\y, vp\width, vp\height, true)
@@ -648,7 +648,7 @@ Function DrawFlopCommands(m.PracticeMenu)
 
 	for m\console\commands = Each FlopCommand
 		Color(255, 255, 255)
-		Local width% = m\console\lineHeight;AAStringWidth(m\console\commands\command)
+		Local width% = AAStringWidth(m\console\commands\command)
 		if width > stringSpace then
 			Local startIndex% = 1
 			Local sub$ = ""
@@ -657,17 +657,17 @@ Function DrawFlopCommands(m.PracticeMenu)
 				if AAStringWidth(sub) > stringSpace then
 					sub = Mid(m\console\commands\command, startIndex, i-startIndex)
 					AAText(startX, startY, sub)
-					startY = startY + height
+					startY = startY + m\console\lineHeight
 					startIndex = i
 				endif
 			next
 			if startIndex+1 <> i then
 				AAText(startX, startY, sub)
-				startY = startY + height
+				startY = startY + m\console\lineHeight
 			endif
 		else
 			AAText(startX, startY, m\console\commands\command)
-			startY = startY + height
+			startY = startY + m\console\lineHeight
 		endif
 	next
 	delete(vp)
