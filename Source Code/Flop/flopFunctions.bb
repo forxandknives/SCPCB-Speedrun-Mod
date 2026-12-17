@@ -197,6 +197,15 @@ Function CheckForMemoryLeaksPracticeMenu$()
 			s = s + "MEMORY LEAK: (FlopCommand Command: " + command\command + ") Count: " + str(counter) + " | "
 		endif
 	next
+	
+	;Console
+	counter = 0
+	For console.FlopConsole = each FlopConsole
+		if console <> null then
+		counter = counter + 1
+			s = s + "MEMORY LEAK: (FlopConsole)" + " Count: " + str(counter) + " | "
+		endif
+	next
 	return s
 End Function
 

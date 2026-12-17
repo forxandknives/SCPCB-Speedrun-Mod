@@ -58,7 +58,7 @@ Type PracticeMenu
 	
 	field selectedRoom.Rooms
 	
-	field commands.FlopCommand
+	field console.FlopConsole
 end type
 
 Function CreatePracticeMenu.PracticeMenu(x%, y%, width%, height%)
@@ -121,6 +121,8 @@ Function CreatePracticeMenu.PracticeMenu(x%, y%, width%, height%)
 	CreateAllFlopShaders()
 	CreateAllFlopFonts()
 
+	m\console = CreateFlopConsole()
+
 	for i = 0 to 50
 		AddToCommandHistory(str(i) + ": " + Str(FlopMillisecs()))
 	next
@@ -153,7 +155,7 @@ Function DeletePracticeMenu(m.PracticeMenu)
 	
 	DeleteAllFlopFonts()
 	
-	ClearConsole()
+	DeleteFlopConsole(m\console)
 	
     delete m
 end function
@@ -642,16 +644,16 @@ Function DrawFlopCommands(m.PracticeMenu)
 
 	viewport(vp\x, vp\y, vp\width, vp\height)
 
-	for m\commands = Each FlopCommand
+	for m\console\commands = Each FlopCommand
 		Color(255, 255, 255)
-		Local width% = AAStringWidth(m\commands\command)
+		Local width% = AAStringWidth(m\console\commands\command)
 		if width > stringSpace then
 			Local startIndex% = 1
 			Local sub$ = ""
-			for i = 1 to len(m\commands\command)
-				sub$ = Mid(m\commands\command, startIndex, i-startIndex+1)
+			for i = 1 to len(m\console\commands\command)
+				sub$ = Mid(m\console\commands\command, startIndex, i-startIndex+1)
 				if AAStringWidth(sub) > stringSpace then
-					sub = Mid(m\commands\command, startIndex, i-startIndex)
+					sub = Mid(m\console\commands\command, startIndex, i-startIndex)
 					AAText(startX, startY, sub)
 					startY = startY + height
 					startIndex = i
@@ -662,7 +664,7 @@ Function DrawFlopCommands(m.PracticeMenu)
 				startY = startY + height
 			endif
 		else
-			AAText(startX, startY, m\commands\command)
+			AAText(startX, startY, m\console\commands\command)
 			startY = startY + height
 		endif
 	next

@@ -3,6 +3,10 @@ Include "Source Code/Flop/string_split.bb"
 
 Global FlopConsoleError% = true
 
+Type FlopConsole
+	field commands.FlopCommand
+end type
+
 Type FlopCommand
 
 	field command$
@@ -11,6 +15,11 @@ Type FlopCommand
 	field r%, g%, b%
 
 End Type
+
+Function CreateFlopConsole.FlopConsole()
+	Local c.FlopConsole = new FlopConsole
+	return c
+end function
 
 Function DoConsoleCommand(m.PracticeMenu, command$)
 
@@ -23,11 +32,15 @@ Function FlopConsoleAlertError(error$)
 	AddToCommandHistory(error)
 end function
 
-Function ClearConsole()
-	Local commands.FlopCommand
+Function DeleteFlopConsole(console.FlopConsole)
+	ClearConsole(console)
+	delete(console)
+end Function
 
-	for commands = each FlopCommand
-		delete(commands)
+Function ClearConsole(console.FlopConsole)
+
+	for console\commands = each FlopCommand
+		delete(console\commands)
 	next
 end Function
 

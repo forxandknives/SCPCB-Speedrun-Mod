@@ -420,7 +420,7 @@ Function CreatePracticeMenuConsoleScreen(m.PracticeMenu)
 
 	Local height = AAStringHeight("A")
 
-	for m\commands = Each FlopCommand
+	for m\console\commands = Each FlopCommand
 		;Local omniChance = ui_do_text(m, "Omni chance: " + str(CalculateOmniChance(GetUnlockedAchievmentsAmount())) + "%", startX, startY, true, true, 0, 0, 255, MenuHeaderFont)
 		;ui_do_text(m, m\commands\command, startX, startY)
 		startY = startY + height
@@ -430,7 +430,7 @@ Function CreatePracticeMenuConsoleScreen(m.PracticeMenu)
 	startY = m\activeRect\y + m\activeRect\height - m\buttonHeight
 	Local clear% = ui_do_button(m, "Clear", startX, startY, m\buttonWidth/2, m\buttonHeight)
 	if clear then
-		ClearConsole()
+		ClearConsole(m\console)
 	endif
 		
 End Function
