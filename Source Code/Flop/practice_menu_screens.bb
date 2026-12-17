@@ -418,13 +418,7 @@ Function CreatePracticeMenuConsoleScreen(m.PracticeMenu)
 
 	AASetFont(MenuFont\font)
 
-	Local height = AAStringHeight("A")
-
-	for m\console\commands = Each FlopCommand
-		;Local omniChance = ui_do_text(m, "Omni chance: " + str(CalculateOmniChance(GetUnlockedAchievmentsAmount())) + "%", startX, startY, true, true, 0, 0, 255, MenuHeaderFont)
-		;ui_do_text(m, m\commands\command, startX, startY)
-		startY = startY + height
-	next
+	m\console\scroll = m\console\scroll + MouseZSpeed()
 	
 	startX = m\activeRect\x
 	startY = m\activeRect\y + m\activeRect\height - m\buttonHeight

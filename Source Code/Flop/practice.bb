@@ -644,9 +644,11 @@ Function DrawFlopCommands(m.PracticeMenu)
 
 	viewport(vp\x, vp\y, vp\width, vp\height)
 
+	startY = startY + (m\console\scroll * m\console\lineHeight)
+
 	for m\console\commands = Each FlopCommand
 		Color(255, 255, 255)
-		Local width% = AAStringWidth(m\console\commands\command)
+		Local width% = m\console\lineHeight;AAStringWidth(m\console\commands\command)
 		if width > stringSpace then
 			Local startIndex% = 1
 			Local sub$ = ""
