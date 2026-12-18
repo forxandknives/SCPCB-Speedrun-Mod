@@ -122,10 +122,10 @@ Function CreatePracticeMenu.PracticeMenu(x%, y%, width%, height%)
 	CreateAllFlopFonts()
 
 	m\console = CreateFlopConsole()
-	FlopConsoleAlert(m\console, "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaAAAAAAAAAAAAAAAAAAAAAAAA", CONSOLE_ERROR)
-	FlopConsoleAlert(m\console, "this text should be yellow or somrthing", CONSOLE_WARNING)
+	FlopConsoleAlert(m, "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaAAAAAAAAAAAAAAAAAAAAAAAA", CONSOLE_ERROR)
+	FlopConsoleAlert(m, "this text should be yellow or somrthing", CONSOLE_WARNING)
 	for i = 0 to 50
-		AddToCommandHistory(m\console, str(i) + ": " + Str(FlopMillisecs()))
+		AddToCommandHistory(m, str(i) + ": " + Str(FlopMillisecs()))
 	next
 
     return m

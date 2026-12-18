@@ -423,9 +423,11 @@ Function CreatePracticeMenuConsoleScreen(m.PracticeMenu)
 		;Clamp the top of console commands.
 		if m\console\scroll > 0 then
 			m\console\scroll = 0
-		else if Abs(m\console\scroll) > m\console\outputLineAmount then
-			m\console\scroll = -m\console\outputLineAmount
+		;Only show the last output line if scrolled all the way down.
+		else if Abs(m\console\scroll) > m\console\outputLineAmount-1 then
+			m\console\scroll = -m\console\outputLineAmount+1
 		endif
+		debuglog("OUTPUT LINES: " + str(m\console\outputLineAmount) + " SCROLL: " + str(m\console\scroll))
 	endif	
 	
 	startX = m\activeRect\x

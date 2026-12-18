@@ -54,9 +54,11 @@ Function DoConsoleCommand(m.PracticeMenu, command$)
 
 End Function
 
-Function FlopConsoleAlert(c.FlopConsole, error$, problem%=CONSOLE_OK)
-	c\err = true
-	AddToCommandHistory(c, error, problem)
+Function FlopConsoleAlert(m.practiceMenu, error$, problem%=CONSOLE_OK)
+	if m\activeScreen <> CONSOLE_SCREEN then
+		m\console\err = true
+	endif
+	AddToCommandHistory(m, error, problem)
 end function
 
 Function DeleteFlopConsole(console.FlopConsole)
@@ -72,11 +74,24 @@ Function ClearConsole(console.FlopConsole)
 	console\outputLineAmount = 0
 end Function
 
-Function AddToCommandHistory(console.FlopConsole, command$, problem%=CONSOLE_OK)
+Function AddToCommandHistory(m.PracticeMenu, command$, problem%=CONSOLE_OK)
 	Local c.FlopCommand = New FlopCommand
 	c\command = command
 	c\problem = problem
-	console\outputLineAmount = console\outputLineAmount + 1
+	if m\console\font = null then
+		AASetFont(MenuFont\font)
+	else
+		AASetFont(m\console\font\font)
+	endif
+	Local stringSpace% = m\activeRect\width - (m\padding*2)
+	Local lineWidth% = AAStringWidth(c\command)
+	if lineWidth > stringSpace then
+		Local lines% = Int(Ceil(Float(lineWidth) / Float(stringSpace)))
+		m\console\outputLineAmount = m\console\outputLineAmount + lines
+		debuglog("ADDED " + str(lines) + " TO CONSOLE OUTPUT | TOTAL: " + str(m\console\outputLineAmount))
+	else 
+		m\console\outputLineAmount = m\console\outputLineAmount + 1
+	endif
 end function
 
 Function SetConsoleTextColor(problem%)
