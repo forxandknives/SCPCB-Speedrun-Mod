@@ -122,7 +122,8 @@ Function CreatePracticeMenu.PracticeMenu(x%, y%, width%, height%)
 	CreateAllFlopFonts()
 
 	m\console = CreateFlopConsole()
-	FlopConsoleAlertError(m\console, "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaAAAAAAAAAAAAAAAAAAAAAAAA")
+	FlopConsoleAlert(m\console, "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaAAAAAAAAAAAAAAAAAAAAAAAA", CONSOLE_ERROR)
+	FlopConsoleAlert(m\console, "this text should be yellow or somrthing", CONSOLE_WARNING)
 	for i = 0 to 50
 		AddToCommandHistory(m\console, str(i) + ": " + Str(FlopMillisecs()))
 	next
@@ -647,7 +648,7 @@ Function DrawFlopCommands(m.PracticeMenu)
 	startY = startY + (m\console\scroll * m\console\lineHeight)
 
 	for m\console\commands = Each FlopCommand
-		Color(255, 255, 255)
+		SetConsoleTextColor(m\console\commands\problem)
 		Local width% = AAStringWidth(m\console\commands\command)
 		if width > stringSpace then
 			Local startIndex% = 1

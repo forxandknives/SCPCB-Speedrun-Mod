@@ -21,7 +21,7 @@ Function CreateFlopShader.FlopShader(m.PracticeMenu, file$)
 	
 	Local shaderError$ = GetEffectError()
 	if (s\shader = 0 or shaderError <> "")
-		FlopConsoleAlertError(m\console, shaderError)
+		FlopConsoleAlert(m\console, shaderError)
 		DebugLog("SHADER: " + ShaderFolderPath + s\file + " FAILED TO LOAD. (" + shaderError + ")")
 	endif
 	
@@ -44,7 +44,7 @@ Function ReloadFlopShader.FlopShader(m.PracticeMenu, s.FlopShader)
 		s\shader = LoadEffect(ShaderFolderPath + s\file)
 		Local shaderError$ = GetEffectError()
 		if s\shader = 0 or shaderError <> "" then
-			FlopConsoleAlertError(m\console, shaderError)
+			FlopConsoleAlert(m\console, shaderError)
 			DebugLog("SHADER RELOAD: " + ShaderFolderPath + s\file + " FAILED TO RELOAD. (" + shaderError + ")")			
 		endif
 		;Debuglog("Successfully reloaded shader: " + s\file)

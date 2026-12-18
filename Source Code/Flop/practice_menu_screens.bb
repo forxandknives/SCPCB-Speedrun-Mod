@@ -418,11 +418,15 @@ Function CreatePracticeMenuConsoleScreen(m.PracticeMenu)
 
 	AASetFont(MenuFont\font)
 
-	m\console\scroll = m\console\scroll + MouseZSpeed()
-	;Clamp the top of console commands.
-	if m\console\scroll > 0 then
-		m\console\scroll = 0
-	endif
+	if m\console\outputLineAmount > CONSOLE_LINE_AMOUNT then
+		m\console\scroll = m\console\scroll + MouseZSpeed()
+		;Clamp the top of console commands.
+		if m\console\scroll > 0 then
+			m\console\scroll = 0
+		else if Abs(m\console\scroll) > m\console\outputLineAmount then
+			m\console\scroll = -m\console\outputLineAmount
+		endif
+	endif	
 	
 	startX = m\activeRect\x
 	startY = m\activeRect\y + m\activeRect\height - m\buttonHeight
