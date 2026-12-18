@@ -418,7 +418,7 @@ Function CreatePracticeMenuConsoleScreen(m.PracticeMenu)
 
 	AASetFont(MenuFont\font)
 
-	if m\console\outputLineAmount > CONSOLE_LINE_AMOUNT then
+	if m\console\outputLineAmount > CONSOLE_MAX_LINE_AMOUNT then
 		m\console\scroll = m\console\scroll + MouseZSpeed()
 		;Clamp the top of console commands.
 		if m\console\scroll > 0 then
@@ -436,7 +436,11 @@ Function CreatePracticeMenuConsoleScreen(m.PracticeMenu)
 	if clear then
 		ClearConsole(m\console)
 	endif
-		
+	
+	if MouseHit2 then
+		AddToCommandHistory(m, "here i am hitting mouse2: " + str(FlopMillisecs()))
+	endif
+	
 	;We should set the amount of characters that we want to have per line,
 	;like we do with number of total lines displayed at once.
 	;This will allow us to specify how many lines a single command will take up,

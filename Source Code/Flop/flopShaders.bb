@@ -19,12 +19,24 @@ Function CreateFlopShader.FlopShader(m.PracticeMenu, file$)
 	s\file = file
 	s\shader = LoadEffect(ShaderFolderPath + file)
 	
+	Local out$ = ""
+	Local problem% = CONSOLE_DEFAULT
 	Local shaderError$ = GetEffectError()
 	if (s\shader = 0 or shaderError <> "")
-		FlopConsoleAlert(m, shaderError, CONSOLE_ERROR)
-		DebugLog("SHADER: " + ShaderFolderPath + s\file + " FAILED TO LOAD. (" + shaderError + ")")
+		;FlopConsoleAlert(m, shaderError, CONSOLE_ERROR)
+		;DebugLog("SHADER: " + ShaderFolderPath + s\file + " FAILED TO LOAD. (" + shaderError + ")")
+		out = shaderError
+		problem = CONSOLE_ERROR
 	endif
-	
+	if out = "" then
+		out = "Shader " + s\file + " loaded successfully."
+		problem = CONSOLE_OK
+	endif
+	if m\console <> null then
+		FlopConsoleAlert(m, out, problem)
+	else
+		CreateConsoleMsg(out)
+	endif
 	return s
 
 End Function
@@ -42,12 +54,24 @@ Function ReloadFlopShader.FlopShader(m.PracticeMenu, s.FlopShader)
 		FreeEffect(s\shader)
 		s\shader = 0
 		s\shader = LoadEffect(ShaderFolderPath + s\file)
-		Local shaderError$ = GetEffectError()
+		Local shaderError$ = GetEffectError()		
+		Local out$ = ""
+		Local problem% = CONSOLE_DEFAULT
 		if s\shader = 0 or shaderError <> "" then
-			FlopConsoleAlert(m, shaderError, CONSOLE_ERROR)
-			DebugLog("SHADER RELOAD: " + ShaderFolderPath + s\file + " FAILED TO RELOAD. (" + shaderError + ")")			
+			;FlopConsoleAlert(m, shaderError, CONSOLE_ERROR)
+			;DebugLog("SHADER RELOAD: " + ShaderFolderPath + s\file + " FAILED TO RELOAD. (" + shaderError + ")")			
+			out = shaderError
+			problem = CONSOLE_ERROR
 		endif
-		;Debuglog("Successfully reloaded shader: " + s\file)
+		if out = "" then
+			out = "Shader " + s\file + " re-loaded successfully."
+			problem = CONSOLE_OK
+		endif
+		if m\console <> null then
+			FlopConsoleAlert(m, out, problem)
+		else
+			CreateConsoleMsg(out)
+		endif
 	endif
 	return s
 End Function
@@ -65,7 +89,6 @@ End Function
 
 Function DeleteAllFlopShaders()
 	for s.FlopShader = each FlopShader
-		debuglog("DELETING: " + s\file)
 		DeleteFlopShader(s)
 	next
 End Function

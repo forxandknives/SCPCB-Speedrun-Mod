@@ -2,11 +2,12 @@ Include "Source Code/Flop/practice.bb"
 Include "Source Code/Flop/string_split.bb"
 Include "Source Code/Flop/flopFonts.bb"
 
-const CONSOLE_OK%      = 0
-const CONSOLE_WARNING% = 1
-const CONSOLE_ERROR%   = 2
+const CONSOLE_DEFAULT  = 0
+const CONSOLE_OK%      = 1
+const CONSOLE_WARNING% = 2
+const CONSOLE_ERROR%   = 3
 
-const CONSOLE_LINE_AMOUNT = 25
+const CONSOLE_MAX_LINE_AMOUNT = 25
 
 Type FlopConsole
 	field font.FlopFont
@@ -54,7 +55,7 @@ Function DoConsoleCommand(m.PracticeMenu, command$)
 
 End Function
 
-Function FlopConsoleAlert(m.practiceMenu, error$, problem%=CONSOLE_OK)
+Function FlopConsoleAlert(m.practiceMenu, error$, problem%=CONSOLE_DEFAULT)
 	if m\activeScreen <> CONSOLE_SCREEN then
 		m\console\err = true
 	endif
@@ -72,9 +73,11 @@ Function ClearConsole(console.FlopConsole)
 		delete(console\commands)
 	next
 	console\outputLineAmount = 0
+	console\scroll = 0
+	console\err = false
 end Function
 
-Function AddToCommandHistory(m.PracticeMenu, command$, problem%=CONSOLE_OK)
+Function AddToCommandHistory(m.PracticeMenu, command$, problem%=CONSOLE_DEFAULT)
 	Local c.FlopCommand = New FlopCommand
 	c\command = command
 	c\problem = problem
@@ -85,19 +88,27 @@ Function AddToCommandHistory(m.PracticeMenu, command$, problem%=CONSOLE_OK)
 	endif
 	Local stringSpace% = m\activeRect\width - (m\padding*2)
 	Local lineWidth% = AAStringWidth(c\command)
+	Local lines% = 0
 	if lineWidth > stringSpace then
-		Local lines% = Int(Ceil(Float(lineWidth) / Float(stringSpace)))
+		lines = Int(Ceil(Float(lineWidth) / Float(stringSpace)))
 		m\console\outputLineAmount = m\console\outputLineAmount + lines
-		debuglog("ADDED " + str(lines) + " TO CONSOLE OUTPUT | TOTAL: " + str(m\console\outputLineAmount))
+		
+		if m\console\outputLineAmount > CONSOLE_MAX_LINE_AMOUNT  And c\problem = CONSOLE_ERROR then
+			;Set scroll to have this output at the top.
+			m\console\scroll = -m\console\outputLineAmount + lines
+		endif
 	else 
-		m\console\outputLineAmount = m\console\outputLineAmount + 1
+		lines = 1
+		m\console\outputLineAmount = m\console\outputLineAmount + lines
 	endif
+	
 end function
+
 
 Function SetConsoleTextColor(problem%)
 	select (problem)
 	case CONSOLE_OK:
-		Color(255, 255, 255)
+		Color(0, 255, 0)
 	case CONSOLE_WARNING: 
 		Color(255, 255, 0)
 	case CONSOLE_ERROR:

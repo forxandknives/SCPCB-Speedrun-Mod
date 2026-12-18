@@ -630,7 +630,7 @@ Function DrawFlopCommands(m.PracticeMenu)
 
 	AASetFont(MenuFont\font)
 
-	Local height% = m\console\lineHeight * 25 ;Arbitrary constant for now.
+	Local height% = m\console\lineHeight * CONSOLE_MAX_LINE_AMOUNT
 
 	Local stringSpace% = m\activeRect\width - (m\padding*2)
 
@@ -671,6 +671,9 @@ Function DrawFlopCommands(m.PracticeMenu)
 			startY = startY + m\console\lineHeight
 		endif
 	next
+	
+	SetConsoleTextColor(CONSOLE_DEFAULT)
+	
 	delete(vp)
 	viewport(0, 0, GraphicsWidth(), GraphicsHeight())
 end function
