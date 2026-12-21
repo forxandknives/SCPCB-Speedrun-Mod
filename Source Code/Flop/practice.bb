@@ -121,10 +121,10 @@ Function CreatePracticeMenu.PracticeMenu(x%, y%, width%, height%)
 	CreateAllFlopShaders(m)
 	CreateAllFlopFonts()
 
-	m\console = CreateFlopConsole()
+	m\console = CreateFlopConsole(m)
 	FlopConsoleAlert(m, "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaAAAAAAAAAAAAAAAAAAAAAAAA", CONSOLE_ERROR)
 	FlopConsoleAlert(m, "this text should be yellow or somrthing", CONSOLE_WARNING)
-	for i = 0 to 50
+	for i = 0 to 5
 		AddToCommandHistory(m, str(i) + ": " + Str(FlopMillisecs()))
 	next
 
@@ -165,18 +165,18 @@ Global BindToPlayer% = true
 
 Function UpdatePracticeMenu(m.PracticeMenu)	
 	
-	if keyhit(203) then ;left arrow		
-		FlopFontMultiplier = FlopFontMultiplier - 0.01
-		if FlopFontMultiplier <= 0.0 then
-			FlopFontMultiplier = 0.01
-		endif
-		ReloadFlopFont(MenuFont, int(MenuTextureHeight * FlopFontMultiplier))
-		CreateConsoleMsg("FontMultiplier-: " + str(FlopFontMultiplier))		
-	else if keyhit(205)		
-		FlopFontMultiplier = FlopFontMultiplier + 0.01
-		ReloadFlopFont(MenuFont, int(MenuTextureHeight * FlopFontMultiplier))
-		CreateConsoleMsg("FontMultiplier+: " + str(FlopFontMultiplier))
-	endif
+	;if keyhit(203) then ;left arrow		
+		;FlopFontMultiplier = FlopFontMultiplier - 0.01
+		;if FlopFontMultiplier <= 0.0 then
+			;FlopFontMultiplier = 0.01
+		;endif
+		;ReloadFlopFont(MenuFont, int(MenuTextureHeight * FlopFontMultiplier))
+		;CreateConsoleMsg("FontMultiplier-: " + str(FlopFontMultiplier))		
+	;else if keyhit(205)		
+		;FlopFontMultiplier = FlopFontMultiplier + 0.01
+		;ReloadFlopFont(MenuFont, int(MenuTextureHeight * FlopFontMultiplier))
+		;CreateConsoleMsg("FontMultiplier+: " + str(FlopFontMultiplier))
+	;endif
 	
 	if keyhit(56) then ;left alt
 		PracticeMenu = Not PracticeMenu
@@ -630,16 +630,9 @@ Function DrawFlopCommands(m.PracticeMenu)
 
 	AASetFont(MenuFont\font)
 
-	Local height% = m\console\lineHeight * CONSOLE_MAX_LINE_AMOUNT
+	Local vp.Rectangle = m\console\mainRect
 
-	Local stringSpace% = m\activeRect\width - (m\padding*2)
-
-	Local vp.Rectangle = new Rectangle
-	vp\x = startX
-	vp\y = startY
-	vp\width = m\activeRect\width - m\padding*2
-	vp\height = height;m\activeRect\height - m\padding*2 - m\buttonHeight
-
+	;Main Console Body
 	Color(50, 50, 50)
 	Rect(vp\x, vp\y, vp\width, vp\height, true)
 
@@ -647,6 +640,9 @@ Function DrawFlopCommands(m.PracticeMenu)
 
 	startY = startY + (m\console\scroll * m\console\lineHeight)
 
+	Local stringSpace% = vp\width
+
+	;Command history
 	for m\console\commands = Each FlopCommand
 		SetConsoleTextColor(m\console\commands\problem)
 		Local width% = AAStringWidth(m\console\commands\command)
@@ -673,9 +669,25 @@ Function DrawFlopCommands(m.PracticeMenu)
 	next
 	
 	SetConsoleTextColor(CONSOLE_DEFAULT)
+	;viewport(0, 0, GraphicsWidth(), GraphicsHeight())
 	
-	delete(vp)
+	viewport(m\console\inputRect\x, m\console\inputRect\y, m\console\inputRect\width, m\console\inputRect\height)
+	
+	;Input Rectangle
+	Color(50, 50, 50)
+	Rect(m\console\inputRect\x, m\console\inputRect\y, m\console\inputRect\width, m\console\inputRect\height, true)
+	
+	;Cursor
+	Color(255, 255, 255)	
+	Rect(m\console\cursor\x + cursorX, m\console\cursor\y, m\console\cursor\width, m\console\cursor\height, true)
+	
+	;InputText
+	Local x% = m\console\inputRect\x + m\padding
+	Local y% = m\console\inputRect\y + (m\padding/2)
+	AAText(x, y, m\console\inputString)
+	
 	viewport(0, 0, GraphicsWidth(), GraphicsHeight())
+	
 end function
 
 

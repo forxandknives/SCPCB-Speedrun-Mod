@@ -71,6 +71,7 @@ Function CreatePracticeMenuSideBar(m.PracticeMenu)
 		if m\console\err then
 			m\console\err = false
 		endif
+		FlushKeys()
 		m\activeScreen = CONSOLE_SCREEN
 	endif
 
@@ -410,13 +411,22 @@ Function CreateNpcScreen(m.PracticeMenu)
 	
 
 End Function
+
+Function CreatePracticeMenuConsoleScreen(m.PracticeMenu)	
+	;Local drawingReturn% = ui_do_drawing(m, @UpdateMapForMenu, @DrawMapForMenu)
+	Local drawingReturn% = ui_do_drawing(m, @UpdatePracticeMenuConsoleScreen, @DrawFlopCommands)
+		
 	
-Function CreatePracticeMenuConsoleScreen(m.PracticeMenu)
+End Function
+
+Function UpdatePracticeMenuConsoleScreen(m.PracticeMenu)
 
 	Local startX% = m\activeRect\x + m\padding
 	Local startY% = m\activeRect\y + m\padding
 
 	AASetFont(MenuFont\font)
+
+	BuildConsoleInputString(m, m\console)
 
 	if m\console\outputLineAmount > CONSOLE_MAX_LINE_AMOUNT then
 		m\console\scroll = m\console\scroll + MouseZSpeed()

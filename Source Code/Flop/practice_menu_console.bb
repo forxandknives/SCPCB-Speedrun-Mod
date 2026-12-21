@@ -10,6 +10,13 @@ const CONSOLE_ERROR%   = 3
 const CONSOLE_MAX_LINE_AMOUNT = 25
 
 Type FlopConsole
+
+	field mainRect.Rectangle
+	field inputRect.Rectangle
+	field inputString$
+	field cursor.Rectangle
+	field cIndex% ;i already have a global called cursorIndex god dammit
+
 	field font.FlopFont
 	field lineHeight%
 	field scroll%
@@ -31,8 +38,9 @@ Type FlopCommand
 
 End Type
 
-Function CreateFlopConsole.FlopConsole(font.FlopFont=null)
+Function CreateFlopConsole.FlopConsole(m.PracticeMenu, font.FlopFont=null)
 	Local c.FlopConsole = new FlopConsole
+		
 	if font = null then
 		AASetFont(MenuFont\font)
 	else
@@ -45,6 +53,27 @@ Function CreateFlopConsole.FlopConsole(font.FlopFont=null)
 	c\lineHeight = AAStringHeight("W")
 	c\scroll = 0
 	c\outputLineAmount = 0
+	
+	c\mainRect = New Rectangle
+	c\mainRect\x = m\activeRect\x + m\padding
+	c\mainRect\y = m\activeRect\y + m\padding
+	c\mainRect\width = m\activeRect\width - m\padding*2
+	c\mainRect\height = c\lineHeight * CONSOLE_MAX_LINE_AMOUNT
+	
+	c\inputRect = New Rectangle
+	c\inputRect\x = c\mainRect\x
+	c\inputRect\y = c\mainRect\y + c\mainRect\height + m\padding
+	c\inputRect\width = c\mainRect\width
+	c\inputRect\height = c\lineHeight + m\padding
+	
+	c\cursor = New Rectangle
+	c\cursor\x = c\inputRect\x + m\padding
+	c\cursor\y = c\inputRect\y + (m\padding/2)
+	c\cursor\width = m\padding/4
+	c\cursor\height = c\inputRect\height - m\padding
+	
+	c\cIndex = 0
+	
 	return c
 end function
 
@@ -64,6 +93,9 @@ end function
 
 Function DeleteFlopConsole(console.FlopConsole)
 	ClearConsole(console)
+	delete(console\mainRect)
+	delete(console\inputRect)
+	delete(console\cursor)
 	delete(console)
 end Function
 
@@ -76,6 +108,67 @@ Function ClearConsole(console.FlopConsole)
 	console\scroll = 0
 	console\err = false
 end Function
+
+Function BuildConsoleInputString(m.PracticeMenu, c.FlopConsole)
+
+	Local char% = GetKey()
+	
+	if char >= 32 and char <= 126 then
+		c\inputString = c\inputString + chr(char)
+		c\cIndex = c\cIndex + 1
+	endif	
+		
+	if KeyHit(14) Then ;Backspace
+		if c\cIndex = 0 then ;Beginning of string
+			;Nothing
+		else if c\cIndex = len(c\inputString) then ;End of string
+			c\inputString = Left(c\inputString, c\cIndex - 1)
+			c\cIndex = c\cIndex - 1
+		else ;Not at beginning or end of string.
+			Local l$ = Left(c\inputString, c\cIndex-1)
+			Local r$ = Right(c\inputString, len(c\inputString) - c\cIndex)
+			c\inputString = l + r
+			c\cIndex = c\cIndex - 1
+		endif
+
+
+	else if KeyHit(211) Then ;Delete
+		if c\cIndex = len(c\inputString) Then ;End of string
+			;Nothing
+		else if c\cIndex = 0 Then ;Beginning of string
+			c\inputString = Right(c\inputString, len(c\inputString)-1)
+		else ;Not at beginning or end of string
+			Local ld$ = Left(c\inputString, c\cIndex)
+			Local rd$ = Right(c\inputString, len(c\inputString) - c\cIndex-1)
+			c\inputString = ld + rd
+		endif
+	endif
+
+	if KeyHit(203) Then ;Left arrow
+		c\cIndex = c\cIndex - 1
+		if c\cIndex < 0 then
+			c\cIndex = 0
+		endif
+	else if KeyHit(205) Then ;Right arrow
+		c\cIndex = c\cIndex + 1
+		if c\cIndex > len(c\inputString) then
+			c\cIndex = len(c\InputString)
+		endif
+	endif
+
+	if KeyHit(199) Then ;Home
+		c\cIndex = 0
+	else if KeyHit(207) Then ;End
+		c\cIndex = Len(c\inputString)
+	endif
+
+	Local sub$ = Mid(c\inputString, 1, c\cIndex)	
+	SetToConsoleFont(c)
+	Local cursorX = AAStringWidth(sub)
+	Local baseCursorX% = c\inputRect\x + m\padding
+	c\cursor\x = baseCursorX + cursorX
+
+End Function
 
 Function AddToCommandHistory(m.PracticeMenu, command$, problem%=CONSOLE_DEFAULT)
 	Local c.FlopCommand = New FlopCommand
@@ -104,6 +197,15 @@ Function AddToCommandHistory(m.PracticeMenu, command$, problem%=CONSOLE_DEFAULT)
 	
 end function
 
+Function SetToConsoleFont(c.FlopConsole)
+
+	if c\font = null then
+		AASetFont(Menufont\font)
+	else
+		AASetFont(c\font\font)
+	endif
+
+End Function
 
 Function SetConsoleTextColor(problem%)
 	select (problem)
