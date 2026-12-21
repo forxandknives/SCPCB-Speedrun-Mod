@@ -202,8 +202,26 @@ Function CheckForMemoryLeaksPracticeMenu$()
 	counter = 0
 	For console.FlopConsole = each FlopConsole
 		if console <> null then
-		counter = counter + 1
+			counter = counter + 1
 			s = s + "MEMORY LEAK: (FlopConsole)" + " Count: " + str(counter) + " | "
+		endif
+	next
+	
+	;Console Functions
+	counter = 0
+	For cf.ConsoleFunction = each ConsoleFunction
+		if cf <> null then
+			counter = counter + 1
+			s = s + "MEMORY LEAK: (Console Function)" + " Count: " + str(counter) + " | "
+		endif
+	next
+	
+	;Console Function Args
+	counter = 0
+	For arg.FunctionArg = each FunctionArg
+		if arg <> null then
+			counter = counter + 1
+			s = s + "MEMORY LEAK: (Console Function Args)" + " Count: " + str(counter) + " | "
 		endif
 	next
 	return s

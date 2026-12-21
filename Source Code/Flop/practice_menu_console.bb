@@ -1,6 +1,7 @@
 Include "Source Code/Flop/practice.bb"
 Include "Source Code/Flop/string_split.bb"
 Include "Source Code/Flop/flopFonts.bb"
+Include "Source Code/Flop/console_functions.bb"
 
 const CONSOLE_DEFAULT  = 0
 const CONSOLE_OK%      = 1
@@ -25,13 +26,15 @@ Type FlopConsole
 
 	field outputLineAmount%
 	field commands.FlopCommand
+	field consoleFunctions.ConsoleFunction
+	
 end type
 
 Type FlopCommand
 
 	field command$
 	field returnMessage$
-	field lineCount% ;How many lines does a command/return message take up.
+	field lineCount% ;How many lines does a command/return message take up. IGNORE FOR NOW
 	field problem%
 	
 	field r%, g%, b%
@@ -92,6 +95,8 @@ Function FlopConsoleAlert(m.practiceMenu, error$, problem%=CONSOLE_DEFAULT)
 end function
 
 Function DeleteFlopConsole(console.FlopConsole)
+	DeleteConsoleFunctions(console)
+	DeleteAllConsoleArgs()
 	ClearConsole(console)
 	delete(console\mainRect)
 	delete(console\inputRect)
@@ -190,9 +195,24 @@ Function ParseConsoleCommand(m.PracticeMenu)
 	m\console\cIndex = 0
 	
 	command = Trim(command)
+	command = Lower(command)
+	Local a.FunctionArg = New FunctionArg
+	a\arg = "amongus man sex gay"
 	
-	AddToCommandHistory(m, command)
+	ExecuteConsoleCommand(m, command)
+	
+	DeleteAllConsoleArgs()
+End Function
 
+Function ExecuteConsoleCommand(m.PracticeMenu, s$)
+	for c.ConsoleFunction = each ConsoleFunction
+		if c\keyword = s then
+			c\func(m)
+			return
+		endif
+	next
+	AddToCommandHistory(m, s + " -> is not a command.")
+	return
 End Function
 
 Function AddToCommandHistory(m.PracticeMenu, command$, problem%=CONSOLE_DEFAULT)
