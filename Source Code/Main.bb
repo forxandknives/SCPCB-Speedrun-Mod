@@ -44,8 +44,8 @@ Global ConsoleFont%
 
 Global VersionNumber$ = "1.3.11"
 Global CompatibleNumber$ = "1.3.11" ;Only change this if the version given isn't working with the current build version - ENDSHN
-Global SpeedrunVersion$ = "0.0.9"
-Global VersionDate$ = "November 6 8:30 PM EST"
+Global SpeedrunVersion$ = "0.1.0"
+Global VersionDate$ = "CHANGE BEFORE SHIPPING"
 
 Global MenuWhite%, MenuBlack%
 Global ButtonSFX%

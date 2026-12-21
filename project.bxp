@@ -1,0 +1,14 @@
+<BlitzX3DProject MainFile="Game.bb">
+  <File Path="Game.bb"/>
+  <File Path="../focus.bb"/>
+  <File Path="Source Code/Main.bb"/>
+  <File Path="Source Code/Flop/practice.bb"/>
+  <File Path="Source Code/Flop/practice_menu_screens.bb"/>
+  <File Path="Source Code/Flop/flopFunctions.bb"/>
+  <File Path="Source Code/Flop/practice_ui.bb"/>
+  <File Path="Shaders/shader.fx"/>
+  <File Path="Shaders/map_display_shader.fx"/>
+  <File Path="Source Code/Flop/flopShaders.bb"/>
+  <File Path="Source Code/Flop/practice_menu_console.bb"/>
+  <CompileOptions NoAutoDecl="false" Experimental="true"/>
+</BlitzX3DProject>
