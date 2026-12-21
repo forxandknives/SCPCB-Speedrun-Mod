@@ -5,18 +5,20 @@ Type ConsoleFunction
 	field keyword$
 	field func%(PracticeMenu)
 	field expectedArgs%
+	field desc$
 End Type
 
 Type FunctionArg
 	field arg$
 End Type
 
-Function CreateConsoleFunction.ConsoleFunction(keyword$, func%(PracticeMenu), args%=0)
+Function CreateConsoleFunction.ConsoleFunction(keyword$, func%(PracticeMenu), args%=0, desc$="")
 
 	Local c.ConsoleFunction = New ConsoleFunction
 	c\keyword = keyword
 	c\func = func
 	c\expectedArgs = args
+	c\desc = desc
 	
 End Function
 
@@ -32,8 +34,9 @@ Function DeleteAllConsoleArgs()
 	next
 end function
 
-CreateConsoleFunction("hello", @console_hello)
-CreateConsoleFunction("clear", @console_clear)
+CreateConsoleFunction("hello", @console_hello, 0)
+CreateConsoleFunction("clear", @console_clear, 0, "Clears the console")
+CreateConsoleFunction("quit",  @console_quit, 0, "Quits the game")
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;ACTUAL CONSOLE FUNCTIONS;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
@@ -51,6 +54,10 @@ end function
 Function console_clear(m.PracticeMenu)
 	ClearConsole(m\console)
 end Function
+
+Function console_quit(m.PracticeMenu)
+	QuitGame()
+end function
 
 
 
