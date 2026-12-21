@@ -114,7 +114,16 @@ Function BuildConsoleInputString(m.PracticeMenu, c.FlopConsole)
 	Local char% = GetKey()
 	
 	if char >= 32 and char <= 126 then
-		c\inputString = c\inputString + chr(char)
+	
+		if c\cIndex = 0 then ;Cursor at beginning of string
+			c\inputString = chr(char) + c\inputString
+		else if c\cIndex = len(c\inputString) then ;Cursor at end of string
+			c\inputString = c\inputString + chr(char)
+		else ;Not at beginning or end of string
+			Local ll$ = Left(c\inputString, c\cIndex)
+			Local rr$ = Right(c\inputString, len(c\inputString) - c\cIndex)
+			c\inputString = ll + chr(char) + rr
+		endif
 		c\cIndex = c\cIndex + 1
 	endif	
 		
@@ -162,11 +171,27 @@ Function BuildConsoleInputString(m.PracticeMenu, c.FlopConsole)
 		c\cIndex = Len(c\inputString)
 	endif
 
+	if KeyHit(28) Then ;Enter
+		ParseConsoleCommand(m)
+	endif
+
 	Local sub$ = Mid(c\inputString, 1, c\cIndex)	
 	SetToConsoleFont(c)
 	Local cursorX = AAStringWidth(sub)
 	Local baseCursorX% = c\inputRect\x + m\padding
 	c\cursor\x = baseCursorX + cursorX
+
+End Function
+
+Function ParseConsoleCommand(m.PracticeMenu)
+
+	Local command$ = m\console\inputString
+	m\console\inputString = ""
+	m\console\cIndex = 0
+	
+	command = Trim(command)
+	
+	AddToCommandHistory(m, command)
 
 End Function
 
