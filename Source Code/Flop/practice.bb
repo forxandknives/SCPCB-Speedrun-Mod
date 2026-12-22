@@ -4,6 +4,7 @@ Include "Source Code/Flop/practice_ui.bb"
 Include "Source Code/Flop/flopFonts.bb"
 Include "Source Code/Flop/flopShaders.bb"
 Include "Source Code/Flop/practice_menu_console.bb"
+Include "Source Code/Flop/string_split.bb"
 
 Type PracticeMenu
 
@@ -158,6 +159,8 @@ Function DeletePracticeMenu(m.PracticeMenu)
 	
 	DeleteFlopConsole(m\console)
 	
+	DeleteAllSplitStrings()
+	
     delete m
 end function
 
@@ -232,6 +235,9 @@ Function UpdatePracticeMenu(m.PracticeMenu)
 			if (m\savedMouseX <> 0 and m\savedMouseY <> 0) then
 				MoveMouse(m\savedMouseX, m\savedMouseY)
 			endif
+			
+			FlushKeys()
+			
 		else
 			;Save mouse position when we close the menu.
 			m\savedMouseX = MouseX()
@@ -305,7 +311,6 @@ Function UpdatePracticeMenu(m.PracticeMenu)
 	For m\ticks = Each FlopTick
 		DeleteFlopTick(m\ticks)
 	next
-	
 	
 	m\buttons = null
 	m\texts = null

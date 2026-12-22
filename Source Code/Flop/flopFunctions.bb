@@ -216,14 +216,14 @@ Function CheckForMemoryLeaksPracticeMenu$()
 		endif
 	next
 	
-	;Console Function Args
+	;Strings from SplitString()
 	counter = 0
-	For arg.FunctionArg = each FunctionArg
-		if arg <> null then
+	For splits.Split = each Split
+		if splits <> null then
 			counter = counter + 1
-			s = s + "MEMORY LEAK: (Console Function Args)" + " Count: " + str(counter) + " | "
+			s = s + "MEMORY LEAK: (Split: " + splits\arr[0] + ")" + " Count: " + str(counter) + " | "
 		endif
-	next
+	next	
 	return s
 End Function
 

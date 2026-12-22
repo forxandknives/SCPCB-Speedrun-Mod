@@ -96,7 +96,6 @@ end function
 
 Function DeleteFlopConsole(console.FlopConsole)
 	DeleteConsoleFunctions(console)
-	DeleteAllConsoleArgs()
 	ClearConsole(console)
 	delete(console\mainRect)
 	delete(console\inputRect)
@@ -195,19 +194,33 @@ Function ParseConsoleCommand(m.PracticeMenu)
 	m\console\cIndex = 0
 	
 	command = Trim(command)
-	command = Lower(command)
-	Local a.FunctionArg = New FunctionArg
-	a\arg = "amongus man sex gay"
+	if command = "" then
+		return
+	endif
+	;command = Lower(command)
 	
-	ExecuteConsoleCommand(m, command)
+	Local args.Split = SplitString(command, " ")
+	if args\arr[0] <> "" then
+		Local l$ = lower(args\arr[0])
+		ExecuteConsoleCommand(m, Lower(l), args)
+	else
+		AddToCommandHistory(m, "ERROR: You somehow entered a command with an empty string!", CONSOLE_ERROR)
+	endif
 	
-	DeleteAllConsoleArgs()
+	DeleteSplitString(s.Split)
 End Function
 
-Function ExecuteConsoleCommand(m.PracticeMenu, s$)
+Function ExecuteConsoleCommand(m.PracticeMenu, s$, args.Split)
 	for c.ConsoleFunction = each ConsoleFunction
 		if c\keyword = s then
-			c\func(m)
+			
+			;+1 because the command itself is an arg,
+			;like how c++ program name is argv[0].
+			if c\argAmount+1 <> args\length then
+				AddToCommandHistory(m, c\keyword + ": Expected " + str(c\argAmount) + " arg(s), got " + str(args\length-1) + ".", CONSOLE_ERROR)
+			else
+				c\func(m, args)
+			endif
 			return
 		endif
 	next

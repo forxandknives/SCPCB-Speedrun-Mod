@@ -71,3 +71,13 @@ Function SplitString.Split(s$, delimiter$)
 	Return splitArray
 	
 End Function
+
+Function DeleteSplitString(s.Split)
+	Delete(s)
+end Function
+
+Function DeleteAllSplitStrings()
+	for s.Split = each Split
+		delete(s)
+	next
+end function
