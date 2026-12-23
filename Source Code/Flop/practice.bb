@@ -236,6 +236,10 @@ Function UpdatePracticeMenu(m.PracticeMenu)
 				MoveMouse(m\savedMouseX, m\savedMouseY)
 			endif
 			
+			if ButtonImage = 0 then
+				ButtonImage = CreateImage(m\buttonWidth, m\buttonHeight)
+			endif
+			
 			FlushKeys()
 			
 		else
@@ -377,7 +381,9 @@ Function UpdatePracticeMenu(m.PracticeMenu)
 		case ITEM_SCREEN:
 			CreatePracticeMenuItemScreen(m)
 		case CONSOLE_SCREEN:
-			CreatePracticeMenuConsoleScreen(m)			
+			CreatePracticeMenuConsoleScreen(m)
+		case CUSTOM_SCREEN:
+			CreatePracticeMenuCustomScreen(m)
 		default
 			;CreateConsoleMsg("UNKNOWN ACTIVE SCREEN -> ID: " + str(m\activeScreen))
 			;Debuglog("UNKNOWN ACTIVE SCREEN -> ID: " + str(m\activeScreen))
@@ -431,9 +437,6 @@ Function DrawPracticeMenu(m.PracticeMenu)
 	;and then mask all the undesireable background color with MaskImage,
 	;and then call DrawImage onto the texture buffer.
 	
-	SetBuffer(TextureBuffer(MenuTexture))
-	Cls
-	
 	SetBuffer(ImageBuffer(MenuImage))
 	ClsColor(30, 30, 30)
 	Cls
@@ -445,6 +448,7 @@ Function DrawPracticeMenu(m.PracticeMenu)
     ;
 
     SetBuffer(TextureBuffer(MenuTexture))
+    Cls
    	;SetEffectFloat(shader\shader, "Time", float(FlopTimerGetElapsedTime()/1000.0))
     ;Set2DEffect(shader\shader)
     DrawImage(MenuImage, 0, 0)
@@ -493,6 +497,7 @@ Function DrawPracticeMenu(m.PracticeMenu)
 	DrawImage(FlopWatermark, 0, 0)
 	Clear2DEffect()
 	
+	;i dont think this is doing anything meaningfull
 	SetEffectFloat(shader\shader, "Time", float(FlopTimerGetElapsedTime()/1000.0))
 	CopyRect(0, 0, m\rect\width, m\rect\height, m\rect\x, m\rect\y, TextureBuffer(MenuTexture), BackBuffer())
 
@@ -526,7 +531,7 @@ Function DrawFlopButtons(m.PracticeMenu)
 			Local newHeight = int(m\buttons\rect\height * 0.80)
 			
 			Local newX = bx + int(m\buttons\rect\width * 0.10) / 2
-			Local newY = by + int(m\buttons\rect\height* 0.20) / 2			
+			Local newY = by + int(m\buttons\rect\height* 0.20) / 2
 			
 			if m\buttons\toggle then 
 				Color(0, 255, 0)
@@ -539,6 +544,26 @@ Function DrawFlopButtons(m.PracticeMenu)
 		else
 			;Main button rect body
 			Rect(bx, by, m\buttons\rect\width, m\buttons\rect\height, true)
+			
+			;Don't worry about all this fr...
+			;SetBuffer(ImageBuffer(ButtonImage))
+			;ClsColor(0, 0, 0)
+			;Cls
+			;SetBuffer(TextureBuffer(MenuTexture))
+			;SetEffectFloat(buttonShader\shader, "gTime", float(FlopTimerGetElapsedTime()/1000.0))
+			;if ui_element_is_hot(m, m\buttons\id) then
+				;SetEffectFloat(buttonShader\shader, "gHover", 1.0)
+			;else
+				;SetEffectFloat(buttonShader\shader, "gHover", 0.0)
+			;endif
+			;if m\buttons\id = 1 then
+				;SetEffectFloat(buttonShader\shader, "gActive", 1.0)
+			;else
+				;SetEffectFloat(buttonShader\shader, "gActive", 0.0)
+			;endif
+			;Set2DEffect(buttonShader\shader)
+			;DrawImage(buttonImage, bx, by)
+			;Clear2DEffect()
 		endif
 
 		if ui_element_is_hot(m, m\buttons\id) then

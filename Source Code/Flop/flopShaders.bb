@@ -12,6 +12,10 @@ End Type
 
 Global shader.FlopShader
 Global shader2.FlopShader
+Global buttonShader.FlopShader
+
+;TEMPORARY REMOVE
+Global ButtonImage% = 0
 
 Function CreateFlopShader.FlopShader(m.PracticeMenu, file$)
 
@@ -46,6 +50,7 @@ Function CreateAllFlopShaders(m.PracticeMenu)
 	shader = CreateFlopShader(m, "shader.fx")
 	shader2 = CreateFlopShader(m, "map_display_shader.fx")
 	SetEffectVector(shader2\shader, "gTexSize", MenuTextureWidth, MenuTextureHeight, -1, -1)
+	buttonShader = CreateFlopShader(m, "selected_button.fx")
 end function
 
 ;HAVE THIS CALL CREATEALLFLOPSHADERS INSTEAD OF WHATEVER THIS IS
@@ -91,4 +96,5 @@ Function DeleteAllFlopShaders()
 	for s.FlopShader = each FlopShader
 		DeleteFlopShader(s)
 	next
+	FreeImage(ButtonImage)
 End Function

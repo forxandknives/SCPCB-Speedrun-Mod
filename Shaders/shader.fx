@@ -89,8 +89,8 @@ float4 SimpleAnimated(PS_INPUT input) : COLOR0 {
 	
 	float wave = 0.5 + 0.5 * sin(Time * 2.0 + input.UV.x * 6.0 + input.UV.y * 4.0);
 
-	float3 c1 = float3(0.1, 0.4, 0.9);
-	float3 c2 = float3(0.9, 0.3, 0.6);
+	float3 c1 = float3(0.4, 0.0, 0.1);
+	float3 c2 = float3(0.9, 0.8, 0.9);
 	float3 col = lerp(c1, c2, wave);
 
 	return float4(tc.rgb * col, tc.a);

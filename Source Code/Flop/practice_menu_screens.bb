@@ -8,6 +8,7 @@ const ACHIEVEMENT_SCREEN = 3
 const NPC_SCREEN         = 4
 const ITEM_SCREEN        = 5
 const CONSOLE_SCREEN     = 6
+const CUSTOM_SCREEN      = 7
 
 Function CreatePracticeMenuSideBar(m.PracticeMenu)
 	;REMEMBER, WE DO NOT DRAW FROM THE (X,Y) POSITION OF THE MENU	
@@ -60,6 +61,13 @@ Function CreatePracticeMenuSideBar(m.PracticeMenu)
 		m\activeScreen = NPC_SCREEN
 	endif
 	
+	startY = startY + m\padding + m\buttonHeight
+
+	Local customScreen = ui_do_button(m, "Custom", startX, startY, m\buttonWidth, m\buttonHeight)
+	if customScreen then
+		m\activeScreen = CUSTOM_SCREEN
+	endif
+
 	startY = startY + m\padding + m\buttonHeight
 	
 	Local errorColor% = 0
@@ -459,9 +467,27 @@ Function UpdatePracticeMenuConsoleScreen(m.PracticeMenu)
 	
 End Function
 
+Function CreatePracticeMenuCustomScreen(m.PracticeMenu)
+
+	Local startX% = m\activeRect\x + m\padding
+	Local startY% = m\activeRect\y + m\padding
+
+	;Local omniChance = ui_do_text(m, "Omni chance: ", startX, startY, true, true, 0, 0, 255, MenuHeaderFont)
+	Local text173% = ui_do_text(m, "173", startX, startY, false, false, 255, 255, 255, MenuHeaderFont)
+
+	AASetFont(Menufont\font)
+	startY% = m\activeRect\y + m\activeRect\height * 0.10
+
+	Local s$ = "Teleport to me"
+	Local sw% = AAStringWidth(s) + m\padding
 	
-	
-	
+	Local tp173% = ui_do_button(m, s, startX, startY, sw, m\buttonHeight)
+	if tp173 then
+		PositionEntity(Curr173\collider, EntityX(Collider, True), EntityY(Collider, True) + 0.25, EntityZ(Collider, True))
+		ResetEntity(Curr173\collider)
+	endif
+
+End Function
 	
 	
 	
