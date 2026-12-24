@@ -494,6 +494,7 @@ Global RainbowMode% = GetINIInt(OptionFile, "options", "rainbow mode")
 ;;;;;;;;;;;;;;PRACTICE MODE;;;;;;;;;;;;;;;;;;;;;;
 
 Global FlopWatermark% = LoadImage_Strict("pic3.jpg")
+Global FlopWatermarkTexture% = LoadTexture("pic3.jpg")
 ;MaskImage(FlopWatermark, 255, 255, 255)
 
 Global PracticeMenu = False
@@ -3491,6 +3492,9 @@ Repeat
 	FPSfactor2 = FPSfactor
 	
 	If MenuOpen Or InvOpen Or OtherOpen<>Null Or ConsoleOpen Or SelectedDoor <> Null Or SelectedScreen <> Null Or Using294 Then FPSfactor = 0
+	
+	;REMOVE
+	do_temp_pick()
 	
 	If Framelimit > 0 Then
 	    ;Framelimit

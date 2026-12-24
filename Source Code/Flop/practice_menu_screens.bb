@@ -467,6 +467,18 @@ Function UpdatePracticeMenuConsoleScreen(m.PracticeMenu)
 	
 End Function
 
+Global doPick% = false
+Global pickTime% = Millisecs()
+Global pickText$ = ""
+Global pickMarker% = CreateSphere(12)
+Global pickX#, pickY#, pickZ#
+ScaleEntity(pickMarker, .12, .12, .12)
+EntityColor(pickMarker, 0, 255, 0)
+EntityFx(pickMarker, 1)
+EntityOrder(pickMarker, -100)
+EntityPickMode(pickMarker, 0)
+;HideEntity(pickMarker)
+
 Function CreatePracticeMenuCustomScreen(m.PracticeMenu)
 
 	Local startX% = m\activeRect\x + m\padding
@@ -487,8 +499,41 @@ Function CreatePracticeMenuCustomScreen(m.PracticeMenu)
 		ResetEntity(Curr173\collider)
 	endif
 
+	startY = startY + (m\activeRect\height * 0.10)
+	
+	doPick% = ui_do_button(m, "Pick", startX, startY, m\buttonWidth, m\buttonHeight, doPick)
+	if doPick then
+		;do_temp_pick()
+		startY = startY + (m\activeRect\height * 0.10)
+		ui_do_text(m, pickText, startX, startY)
+		
+		startY = startY + (m\activeRect\height * 0.10)
+		ui_do_text(m, "Player X: " + EntityX(Collider) + " Z: " + EntityZ(Collider), startX, startY)
+	endif
+
 End Function
 	
+Function do_temp_pick()
+	if Camera = 0 then return
+	Local e% = EntityPick(Camera, 3.0)
+	if e then
+		SetEffectFloat(shader\shader, "Time", float(FlopTimerGetElapsedTime()/1000.0))
+		pickX = PickedX()
+		pickY = PickedY()
+		pickZ = PickedZ()
+		pickText = "X: " + str(pickX) + " Y: " + str(pickY) + " Z: " + str(pickZ)
+		
+		EntityColor(pickMarker, 255, 255, 255)
+		PositionEntity(pickMarker, pickX, pickY, pickZ)
+	else
+		pickText = "Nothing picked"
+		TFormPoint(0, 0, 3.0, Camera, 0)
+		PositionEntity(pickMarker, TFormedX(), TFormedY(), TFormedZ())
+		EntityColor(pickMarker, 255, 0, 0)
+		;HideEntity(pickMarker)
+	endif
+	return
+end function
 	
 	
 	

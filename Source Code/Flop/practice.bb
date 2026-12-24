@@ -161,6 +161,8 @@ Function DeletePracticeMenu(m.PracticeMenu)
 	
 	DeleteAllSplitStrings()
 	
+	FreeTexture(FlopWatermarkTexture)
+	
     delete m
 end function
 
@@ -239,6 +241,10 @@ Function UpdatePracticeMenu(m.PracticeMenu)
 			if ButtonImage = 0 then
 				ButtonImage = CreateImage(m\buttonWidth, m\buttonHeight)
 			endif
+			
+			EntityTexture(pickMarker, FlopWatermarkTexture)
+			EntityColor(pickMarker, 255, 255, 255)
+			;SetEntityEffect(pickMarker, shader\shader)
 			
 			FlushKeys()
 			
