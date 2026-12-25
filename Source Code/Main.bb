@@ -494,7 +494,7 @@ Global RainbowMode% = GetINIInt(OptionFile, "options", "rainbow mode")
 ;;;;;;;;;;;;;;PRACTICE MODE;;;;;;;;;;;;;;;;;;;;;;
 
 Global FlopWatermark% = LoadImage_Strict("pic3.jpg")
-Global FlopWatermarkTexture% = LoadTexture("pic3.jpg")
+Global FlopWatermarkTexture% = 0
 ;MaskImage(FlopWatermark, 255, 255, 255)
 
 Global PracticeMenu = False
@@ -3493,9 +3493,6 @@ Repeat
 	
 	If MenuOpen Or InvOpen Or OtherOpen<>Null Or ConsoleOpen Or SelectedDoor <> Null Or SelectedScreen <> Null Or Using294 Then FPSfactor = 0
 	
-	;REMOVE
-	do_temp_pick()
-	
 	If Framelimit > 0 Then
 	    ;Framelimit
 		Local WaitingTime% = (1000.0 / Framelimit) - (MilliSecs2() - LoopDelay)
@@ -4084,6 +4081,10 @@ Repeat
 	EndIf
 	
 	CatchErrors("Main loop / uncaught")
+	
+	for flopFunction.FlopFunction = each FlopFunction
+		flopFunction\void()
+	next
 	
 	If Vsync = 0 Then
 		Flip 0

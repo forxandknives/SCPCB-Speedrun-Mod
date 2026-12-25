@@ -188,7 +188,11 @@ Function ui_do_tick_text%(m.PracticeMenu, value%, s$, x%, y%, font.FlopFont=null
 	return t\value
 End Function
 
-
+;void only for now (aka int)
+Function do_flop_function%(func%)
+	Local f.FlopFunction = new FlopFunction
+	f\void = func
+end function
 
 
 

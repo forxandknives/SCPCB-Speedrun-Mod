@@ -161,7 +161,10 @@ Function DeletePracticeMenu(m.PracticeMenu)
 	
 	DeleteAllSplitStrings()
 	
+	DeleteFlopFunctions()
+	
 	FreeTexture(FlopWatermarkTexture)
+	FlopWatermarkTexture = 0
 	
     delete m
 end function
@@ -242,11 +245,23 @@ Function UpdatePracticeMenu(m.PracticeMenu)
 				ButtonImage = CreateImage(m\buttonWidth, m\buttonHeight)
 			endif
 			
-			EntityTexture(pickMarker, FlopWatermarkTexture)
-			EntityColor(pickMarker, 255, 255, 255)
+			if FlopWatermarkTexture = 0 then
+				FlopWatermarkTexture = LoadTexture("pic3.jpg")
+				if EntityExist(pickMarker) then
+					EntityTexture(pickMarker, FlopWatermarkTexture)
+				endif
+				;EntityColor(pickMarker, 255, 255, 255)
+			endif
+			if Not EntityExist(pickMarker) then
+				pickMarker = CreateSphere(12)
+				EntityTexture(pickMarker, FlopWatermarkTexture)
+				EntityColor(pickMarker, 255, 255, 255)
+			endif
 			;SetEntityEffect(pickMarker, shader\shader)
 			
 			FlushKeys()
+			FlushMouse()
+			MouseZSpeed() ;Do this because FlushMouse doesn't clear it.
 			
 		else
 			;Save mouse position when we close the menu.
@@ -321,6 +336,8 @@ Function UpdatePracticeMenu(m.PracticeMenu)
 	For m\ticks = Each FlopTick
 		DeleteFlopTick(m\ticks)
 	next
+	
+	DeleteFlopFunctions()
 	
 	m\buttons = null
 	m\texts = null

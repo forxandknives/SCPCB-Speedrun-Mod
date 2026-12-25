@@ -473,11 +473,21 @@ Global pickText$ = ""
 Global pickMarker% = CreateSphere(12)
 Global pickX#, pickY#, pickZ#
 ScaleEntity(pickMarker, .12, .12, .12)
-EntityColor(pickMarker, 0, 255, 0)
+;EntityColor(pickMarker, 0, 255, 0)
 EntityFx(pickMarker, 1)
 EntityOrder(pickMarker, -100)
 EntityPickMode(pickMarker, 0)
 ;HideEntity(pickMarker)
+
+Global pickDistance# = 3.0
+Global pickSliderAmount# = 0.1
+
+global teleport173% = false
+Global teleportTimer# = 1.0
+Global teleportTimerIncrements# = 0.5
+Global teleportTime% = 0
+Global teleportFront% = false
+Global debugBall% = false
 
 Function CreatePracticeMenuCustomScreen(m.PracticeMenu)
 
@@ -490,48 +500,108 @@ Function CreatePracticeMenuCustomScreen(m.PracticeMenu)
 	AASetFont(Menufont\font)
 	startY% = m\activeRect\y + m\activeRect\height * 0.10
 
-	Local s$ = "Teleport to me"
+	Local s$ = "Teleport every " + str(teleportTimer) + " seconds"
 	Local sw% = AAStringWidth(s) + m\padding
 	
-	Local tp173% = ui_do_button(m, s, startX, startY, sw, m\buttonHeight)
-	if tp173 then
-		PositionEntity(Curr173\collider, EntityX(Collider, True), EntityY(Collider, True) + 0.25, EntityZ(Collider, True))
-		ResetEntity(Curr173\collider)
-	endif
-
-	startY = startY + (m\activeRect\height * 0.10)
+	ui_do_text(m, s, startX, startY)
 	
-	doPick% = ui_do_button(m, "Pick", startX, startY, m\buttonWidth, m\buttonHeight, doPick)
-	if doPick then
-		;do_temp_pick()
-		startY = startY + (m\activeRect\height * 0.10)
-		ui_do_text(m, pickText, startX, startY)
-		
-		startY = startY + (m\activeRect\height * 0.10)
-		ui_do_text(m, "Player X: " + EntityX(Collider) + " Z: " + EntityZ(Collider), startX, startY)
+	startY% = m\activeRect\y + m\activeRect\height * 0.15
+	
+	Local increase% = ui_do_button(m, "Increase", startX, startY, m\buttonWidth, m\buttonHeight)
+	if increase then
+		teleportTimer = teleportTimer + teleportTimerIncrements
 	endif
+	startX = startX + m\buttonWidth + m\padding
+	Local decrease% = ui_do_button(m, "Decrease", startX, startY, m\buttonWidth, m\buttonHeight)
+	if decrease then
+		teleportTimer = teleportTimer - teleportTimerIncrements
+		if teleportTimer < teleportTimerIncrements then
+			teleportTimer = teleportTimerIncrements
+		endif
+	endif
+	
+	startX = m\activeRect\x + m\padding
+	
+	startY = startY + (m\activeRect\height * 0.10)
+	if teleport173 then
+		Local remainingTime# = float(float(Millisecs()) - teleportTime)/1000.0
+		remainingTime = teleportTimer - remainingTime
+		ui_do_text(m, "Time until teleport: " + str(remainingTime), startX, startY)
+	else
+		ui_do_text(m, "Time until teleport: ", startX, startY)
+	endif
+	Local scroll% = MouseZSpeed()
+	pickDistance = pickDistance + (pickSliderAmount * float(scroll))
+	if pickDistance < 0.0 then pickDistance = 0.0
 
+	startY = startY + (m\activeRect\height * 0.08)
+	ui_do_text(m, "Scroll to change distance by " + str(pickSliderAmount), startX, startY)	
+
+	startY = startY + (m\activeRect\height * 0.08)
+	ui_do_text(m, "Distance: " + str(pickDistance), startX, starty)
+
+	startY = startY + (m\activeRect\height * 0.08)
+	s = "Continuous teleport"
+	sw = AAStringWidth(s) + m\padding
+	teleport173% = ui_do_button(m, s, startX, startY, sw, m\buttonHeight, teleport173)
+	
+	startY = startY + (m\activeRect\height * 0.10)
+	debugBall = ui_do_button(m, "Debug ball", startX, startY, m\buttonWidth, m\buttonHeight, debugBall)
+	if debugBall then
+		ShowEntity(pickMarker)
+	else
+		HideEntity(pickMarker)
+	endif
+	
+	startY = startY + (m\activeRect\height * 0.10)
+	ui_do_text(m, pickText, startX, startY)
+	
+	if teleport173 or debugBall then
+		do_flop_function(@do_temp_pick)
+	endif
+	
 End Function
 	
 Function do_temp_pick()
-	if Camera = 0 then return
-	Local e% = EntityPick(Camera, 3.0)
+	;Don't bother doing this because Camera is never reset to 0
+	;if Camera = 0 then return
+	
+	if (Not debugBall) and (Not teleport173) then
+		return
+	endif
+	
+	Local e% = EntityPick(Camera, pickDistance)
 	if e then
 		SetEffectFloat(shader\shader, "Time", float(FlopTimerGetElapsedTime()/1000.0))
 		pickX = PickedX()
 		pickY = PickedY()
 		pickZ = PickedZ()
-		pickText = "X: " + str(pickX) + " Y: " + str(pickY) + " Z: " + str(pickZ)
-		
-		EntityColor(pickMarker, 255, 255, 255)
-		PositionEntity(pickMarker, pickX, pickY, pickZ)
+		;EntityColor(pickMarker, 255, 255, 255)
+		;PositionEntity(pickMarker, pickX, pickY, pickZ)
 	else
 		pickText = "Nothing picked"
-		TFormPoint(0, 0, 3.0, Camera, 0)
-		PositionEntity(pickMarker, TFormedX(), TFormedY(), TFormedZ())
-		EntityColor(pickMarker, 255, 0, 0)
+		TFormPoint(0, 0, pickDistance, Camera, 0)
+		pickX = TFormedX()
+		pickY = TFormedY()
+		pickZ = TFormedZ()
+		;PositionEntity(pickMarker, TFormedX(), TFormedY(), TFormedZ())
+		;EntityColor(pickMarker, 255, 0, 0)
 		;HideEntity(pickMarker)
 	endif
+	
+	if debugBall then
+		PositionEntity(pickMarker, pickX, pickY, pickZ)
+	endif
+	
+	if teleport173 then
+		if float(Millisecs() - teleportTime) > teleportTimer*1000.0 then
+			teleportTime = Millisecs()
+			PositionEntity(Curr173\collider, pickX, EntityY(Collider, true)+0.1, pickZ)
+			PointEntity(Curr173\collider, Camera)
+			ResetEntity(Curr173\collider)
+		endif
+	endif
+	pickText = "X: " + str(pickX) + " Y: " + str(pickY) + " Z: " + str(pickZ)
 	return
 end function
 	

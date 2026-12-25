@@ -87,6 +87,10 @@ Type FlopTick
 	field value%
 End Type
 
+Type FlopFunction
+	field void%()
+end type
+
 Function DeleteFlopButton(f.FlopButton)
 	Delete(f\rect)
 	Delete(f)
@@ -107,6 +111,12 @@ Function DeleteFlopTick(t.FlopTick)
 	Delete(t\innerTickRect)
 	Delete(t)
 End Function
+
+Function DeleteFlopFunctions()
+	for f.FlopFunction = each FlopFunction
+		delete(f)
+	next
+end function
 
 Function CheckForMemoryLeaksPracticeMenu$()
 	
@@ -222,6 +232,15 @@ Function CheckForMemoryLeaksPracticeMenu$()
 		if splits <> null then
 			counter = counter + 1
 			s = s + "MEMORY LEAK: (Split: " + splits\arr[0] + ")" + " Count: " + str(counter) + " | "
+		endif
+	next	
+	
+	;Flop Function
+	counter = 0
+	For ff.FlopFunction = each FlopFunction
+		if ff <> null then
+			counter = counter + 1
+			s = s + "MEMORY LEAK: (FlopFunction) Count: " + str(counter) + " | "
 		endif
 	next	
 	return s
