@@ -89,7 +89,7 @@ Function CreatePracticeMenu.PracticeMenu(x%, y%, width%, height%)
     m\headerRect\y = m\rect\y
     m\headerRect\width = m\rect\width
     m\headerRect\height = int(m\rect\height / 10)
-    m\headerText = "Here is the header text yippee!"
+    m\headerText = "Hold to Drag Menu"
 
     ;Local buttonWidth% = m\rect\width / 4
     ;Local buttonHeight% = m\rect\height / 10
