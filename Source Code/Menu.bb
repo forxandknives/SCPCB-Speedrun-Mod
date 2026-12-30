@@ -1613,8 +1613,8 @@ Function UpdateMainMenu()
 					
 					Color 255,255,255
 					AAText(x + 20 * MenuScale, y, "Antialiased text:")
-					AATextEnable% = DrawTick(x + 310 * MenuScale, y + MenuScale, AATextEnable%)
-					If AATextEnable_Prev% <> AATextEnable
+					;AATextEnable% = DrawTick(x + 310 * MenuScale, y + MenuScale, AATextEnable%)
+					If 0;AATextEnable_Prev% <> AATextEnable
 						For font.AAFont = Each AAFont
 							FreeFont font\lowResFont%
 							If (Not AATextEnable)
