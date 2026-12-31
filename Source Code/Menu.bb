@@ -700,6 +700,13 @@ Function UpdateMainMenu()
 									returnValue = CPUGenerator(GenerateSeedNumber(RandomSeed), RerollChoice)
 								EndIf
 								
+								debuglog("SEED GENERATOR: " + str(returnValue))
+								
+								if returnValue = 0 Then ;This means that the exe is not found.
+									SeedsRerolled = -1
+									exit
+								endif
+								
 								If returnValue <> expectedReturn Then
 								
 									If DEBUG_MODE Then
@@ -2309,7 +2316,14 @@ Function DrawLoading(percent%, shortloading=False)
 			AAText(GraphicWidth / 2, GraphicHeight * 0.10, rerollString, True, True)
 			
 			AASetFont Font1
-		
+		else if SeedsRerolled = -1 then
+			Local rerollS$ = "Failed to re-roll (missing exe?)"
+			Color 255,255,255
+			AASetFont FontMono
+			
+			AAText(GraphicWidth / 2, GraphicHeight * 0.10, rerollS, True, True)
+			
+			AASetFont Font1
 		EndIf
 		;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 		
