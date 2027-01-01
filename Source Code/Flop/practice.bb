@@ -188,32 +188,7 @@ Function UpdatePracticeMenu(m.PracticeMenu)
 	
 	if keyhit(56) then ;left alt
 		PracticeMenu = Not PracticeMenu
-		
-		;TEMPORARY -> REMOVE
-		For snd.Sound = Each Sound
-			For i = 0 To 31
-				If snd\channels[i]<>0 Then
-					StopChannel snd\channels[i]
-				EndIf
-			Next
-		Next
-		
-		For e.Events = Each Events
-			If e\EventName = "alarm" Then 
-				If e\room\NPC[0] <> Null Then RemoveNPC(e\room\NPC[0])
-				If e\room\NPC[1] <> Null Then RemoveNPC(e\room\NPC[1])
-				If e\room\NPC[2] <> Null Then RemoveNPC(e\room\NPC[2])
-				
-				FreeEntity e\room\Objects[0] : e\room\Objects[0]=0
-				FreeEntity e\room\Objects[1] : e\room\Objects[1]=0
-				PositionEntity Curr173\Collider, 0,0,0
-				ResetEntity Curr173\Collider
-				ShowEntity Curr173\obj
-				RemoveEvent(e)
-				Exit
-			EndIf
-		Next
-		
+
 		if PracticeMenu Then
 			if 0;Menu3D = 0 Then
 				Menu3D = CreateRectangleMesh(m\menuWidth, m\menuHeight)
