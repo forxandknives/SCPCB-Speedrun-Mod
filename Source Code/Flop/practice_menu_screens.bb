@@ -99,7 +99,7 @@ Function CreatePracticeMenuSideBar(m.PracticeMenu)
 	if keyhit(15) then ;Tab
 		if KeyDown(42) Then ;Shift
 			m\activeScreen = m\activeScreen - 1
-			if m\activeScreen < 0 then
+			if m\activeScreen < HOME_SCREEN then
 				m\activeScreen = MENU_SCREENS_AMOUNT - 1
 			endif
 		else
