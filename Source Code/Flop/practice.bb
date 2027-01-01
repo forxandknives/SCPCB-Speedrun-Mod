@@ -704,15 +704,23 @@ Function DrawFlopCommands(m.PracticeMenu)
 	;Input Rectangle
 	Color(50, 50, 50)
 	Rect(m\console\inputRect\x, m\console\inputRect\y, m\console\inputRect\width, m\console\inputRect\height, true)
+		
+	;InputText
+	Local x% = m\console\inputRect\x + m\padding
+	Local y% = m\console\inputRect\y + (m\padding/2)
+	
+	;Auto-complete text
+	Color(40, 30, 30)
+	AAText(x, y, m\console\autocompleteString)
+	
+	;Input text
+	Color(255, 255, 255)
+	AAText(x, y, m\console\inputString)
 	
 	;Cursor
 	Color(255, 255, 255)	
 	Rect(m\console\cursor\x + cursorX, m\console\cursor\y, m\console\cursor\width, m\console\cursor\height, true)
 	
-	;InputText
-	Local x% = m\console\inputRect\x + m\padding
-	Local y% = m\console\inputRect\y + (m\padding/2)
-	AAText(x, y, m\console\inputString)
 	
 	viewport(0, 0, GraphicsWidth(), GraphicsHeight())
 	

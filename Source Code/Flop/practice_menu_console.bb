@@ -15,6 +15,7 @@ Type FlopConsole
 	field mainRect.Rectangle
 	field inputRect.Rectangle
 	field inputString$
+	field autocompleteString$
 	field cursor.Rectangle
 	field cIndex% ;i already have a global called cursorIndex god dammit
 
@@ -129,6 +130,9 @@ Function BuildConsoleInputString(m.PracticeMenu, c.FlopConsole)
 			c\inputString = ll + chr(char) + rr
 		endif
 		c\cIndex = c\cIndex + 1
+		
+		SetAutocompleteString(c, c\inputString)
+		
 	endif	
 		
 	if KeyHit(14) Then ;Backspace
@@ -144,6 +148,7 @@ Function BuildConsoleInputString(m.PracticeMenu, c.FlopConsole)
 			c\cIndex = c\cIndex - 1
 		endif
 
+		SetAutocompleteString(c, c\inputString)
 
 	else if KeyHit(211) Then ;Delete
 		if c\cIndex = len(c\inputString) Then ;End of string
@@ -155,6 +160,9 @@ Function BuildConsoleInputString(m.PracticeMenu, c.FlopConsole)
 			Local rd$ = Right(c\inputString, len(c\inputString) - c\cIndex-1)
 			c\inputString = ld + rd
 		endif
+		
+		SetAutocompleteString(c, c\inputString)
+		
 	endif
 
 	if KeyHit(203) Then ;Left arrow
@@ -175,6 +183,14 @@ Function BuildConsoleInputString(m.PracticeMenu, c.FlopConsole)
 		c\cIndex = Len(c\inputString)
 	endif
 
+	;Auto-complete
+	if KeyHit(15) Then ;Tab
+		if c\autocompleteString <> "" then
+			c\inputString = c\autoCompleteString + " "
+			c\cIndex = len(c\inputString)
+		endif
+	endif
+
 	if KeyHit(28) Then ;Enter
 		ParseConsoleCommand(m)
 	endif
@@ -191,6 +207,7 @@ Function ParseConsoleCommand(m.PracticeMenu)
 
 	Local command$ = m\console\inputString
 	m\console\inputString = ""
+	m\console\autocompleteString = ""
 	m\console\cIndex = 0
 	
 	command = Trim(command)
@@ -276,4 +293,19 @@ Function SetConsoleTextColor(problem%)
 	default:
 		Color(255, 255, 255)
 	end select
+end function
+
+Function SetAutocompleteString(console.FlopConsole, s$)
+	if s = "" then
+		console\autocompleteString = ""
+		return
+	endif
+
+	for c.ConsoleFunction = Each ConsoleFunction
+		if Instr(c\keyword, s) then
+			console\autocompleteString = c\keyword
+			return
+		endif
+	next
+	console\autocompleteString = ""
 end function
