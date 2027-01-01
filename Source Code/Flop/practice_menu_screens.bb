@@ -1,14 +1,20 @@
 Include "Source Code/Flop/flopFunctions.bb"
 Include "Source Code/Flop/practice_menu_console.bb"
 
-const HOME_SCREEN        = 0
-const CHEAT_SCREEN       = 1
-const TELEPORT_SCREEN    = 2
-const ACHIEVEMENT_SCREEN = 3
-const NPC_SCREEN         = 4
-const ITEM_SCREEN        = 5
-const CONSOLE_SCREEN     = 6
-const CUSTOM_SCREEN      = 7
+Enum MenuScreens
+
+	HOME_SCREEN = 0
+	CHEAT_SCREEN
+	ITEM_SCREEN
+	TELEPORT_SCREEN
+	ACHIEVEMENT_SCREEN
+	NPC_SCREEN
+	CUSTOM_SCREEN
+	CONSOLE_SCREEN
+	
+	MENU_SCREENS_AMOUNT
+
+End Enum
 
 Function CreatePracticeMenuSideBar(m.PracticeMenu)
 	;REMEMBER, WE DO NOT DRAW FROM THE (X,Y) POSITION OF THE MENU	
@@ -89,6 +95,20 @@ Function CreatePracticeMenuSideBar(m.PracticeMenu)
 	if QuitButton then
 		QuitGame()
 	endif 
+
+	if keyhit(15) then ;Tab
+		if KeyDown(42) Then ;Shift
+			m\activeScreen = m\activeScreen - 1
+			if m\activeScreen <= 0 then
+				m\activeScreen = MENU_SCREENS_AMOUNT - 1
+			endif
+		else
+			m\activeScreen = m\activeScreen + 1
+			if m\activeScreen >= MENU_SCREENS_AMOUNT then
+				m\activeScreen = HOME_SCREEN
+			endif
+		endif
+	endif
 
 End Function
 
