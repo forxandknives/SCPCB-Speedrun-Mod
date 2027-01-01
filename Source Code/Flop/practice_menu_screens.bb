@@ -554,6 +554,9 @@ Function CreatePracticeMenuCustomScreen(m.PracticeMenu)
 	endif
 	
 	startY = startY + (m\activeRect\height * 0.10)
+	teleportFront = ui_do_button(m, "Forwards", startX, startY, m\buttonWidth, m\buttonHeight, teleportFront)
+	
+	startY = startY + (m\activeRect\height * 0.10)
 	ui_do_text(m, pickText, startX, startY)
 	
 	if teleport173 or debugBall then
@@ -570,24 +573,54 @@ Function do_temp_pick()
 		return
 	endif
 	
-	Local e% = EntityPick(Camera, pickDistance)
-	if e then
-		SetEffectFloat(shader\shader, "Time", float(FlopTimerGetElapsedTime()/1000.0))
+	Local ox# = EntityX(Camera, True)
+	Local oy# = EntityY(Camera, True)
+	Local oz# = EntityZ(Camera, True)
+	
+	Local sign# = 0.0
+	if teleportFront then
+		sign = 1.0
+	else
+		sign = -1.0
+	endif
+	
+	TFormVector(0, 0, pickDistance * sign, Camera, 0)
+	
+	pickX = TFormedX()
+	pickY = TFormedY()
+	pickZ = TFormedZ()
+	
+	Local lp = LinePick(ox, oy, oz, pickX, pickY, pickZ)
+	
+	if lp then
 		pickX = PickedX()
 		pickY = PickedY()
 		pickZ = PickedZ()
-		;EntityColor(pickMarker, 255, 255, 255)
-		;PositionEntity(pickMarker, pickX, pickY, pickZ)
 	else
-		pickText = "Nothing picked"
-		TFormPoint(0, 0, pickDistance, Camera, 0)
+		TformPoint(0, 0, pickDistance * sign, Camera, 0)
 		pickX = TFormedX()
 		pickY = TFormedY()
 		pickZ = TFormedZ()
-		;PositionEntity(pickMarker, TFormedX(), TFormedY(), TFormedZ())
-		;EntityColor(pickMarker, 255, 0, 0)
-		;HideEntity(pickMarker)
-	endif
+	endif	
+	
+	;Local e% = EntityPick(Camera, pickDistance)
+	;if e then
+		;SetEffectFloat(shader\shader, "Time", float(FlopTimerGetElapsedTime()/1000.0))
+		;pickX = PickedX()
+		;pickY = PickedY()
+		;pickZ = PickedZ()
+		;;EntityColor(pickMarker, 255, 255, 255)
+		;;PositionEntity(pickMarker, pickX, pickY, pickZ)
+	;else
+		;pickText = "Nothing picked"
+		;TFormPoint(0, 0, pickDistance, Camera, 0)
+		;pickX = TFormedX()
+		;pickY = TFormedY()
+		;pickZ = TFormedZ()
+		;;PositionEntity(pickMarker, TFormedX(), TFormedY(), TFormedZ())
+		;;EntityColor(pickMarker, 255, 0, 0)
+		;;HideEntity(pickMarker)
+	;endif
 	
 	if debugBall then
 		PositionEntity(pickMarker, pickX, pickY, pickZ)
