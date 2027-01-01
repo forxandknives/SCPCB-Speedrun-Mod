@@ -438,6 +438,7 @@ Function UpdatePracticeMenuConsoleScreen(m.PracticeMenu)
 
 	if m\console\outputLineAmount > CONSOLE_MAX_LINE_AMOUNT then
 		m\console\scroll = m\console\scroll + MouseZSpeed()
+		;debuglog("SCROLL: " + m\console\scroll + " LINES: " + m\console\outputLineAmount)
 		;Clamp the top of console commands.
 		if m\console\scroll > 0 then
 			m\console\scroll = 0

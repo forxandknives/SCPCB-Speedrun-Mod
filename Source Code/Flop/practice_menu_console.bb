@@ -261,13 +261,17 @@ Function AddToCommandHistory(m.PracticeMenu, command$, problem%=CONSOLE_DEFAULT)
 		lines = Int(Ceil(Float(lineWidth) / Float(stringSpace)))
 		m\console\outputLineAmount = m\console\outputLineAmount + lines
 		
-		if m\console\outputLineAmount > CONSOLE_MAX_LINE_AMOUNT  And c\problem = CONSOLE_ERROR then
-			;Set scroll to have this output at the top.
-			m\console\scroll = -m\console\outputLineAmount + lines
-		endif
+		;if m\console\outputLineAmount > CONSOLE_MAX_LINE_AMOUNT  And c\problem = CONSOLE_ERROR then
+		;	;Set scroll to have this output at the top.
+		;m\console\scroll = m\console\outputLineAmount + lines
+		;endif
 	else 
 		lines = 1
 		m\console\outputLineAmount = m\console\outputLineAmount + lines
+	endif
+	
+	if m\console\outputLineAmount > CONSOLE_MAX_LINE_AMOUNT then
+		m\console\scroll = -m\console\outputLineAmount + CONSOLE_MAX_LINE_AMOUNT
 	endif
 	
 end function
@@ -296,8 +300,6 @@ Function SetConsoleTextColor(problem%)
 end function
 
 Function SetAutocompleteString(console.FlopConsole, s$)
-	;THIS NEEDS TO BE RE-WORKED..........
-	;DO SUBSTRING INSTEAD OF STRING INSIDE OTHER STRING.
 	if s = "" then
 		console\autocompleteString = ""
 		return
