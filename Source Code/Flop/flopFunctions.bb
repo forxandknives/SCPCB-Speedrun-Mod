@@ -32,6 +32,8 @@ Type FlopButton
     field buttonText$
     
     field toggle%
+    
+    field useShader%
 End Type    
 
 Function CreateRect.Rectangle(x%, y%, width%, height%) 

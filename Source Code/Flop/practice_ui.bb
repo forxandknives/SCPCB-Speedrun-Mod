@@ -34,6 +34,12 @@ Function ui_do_button%(m.PracticeMenu, buttonText$, x%, y%, width%, height%, tog
     
     f\toggle = toggle
 
+	Debuglog("BUTTON ID: " + f\id + " MENU ID: " + m\activeScreen)
+	;Shader for menu screen button
+	if f\id-1 = m\activeScreen then
+		f\useShader = true
+	endif
+
 	if ui_element_is_active(m, f\id) then
 		if MouseReleased1 and MouseInMenuRectTranslated(m, f\rect);PointInRect(m\pixelX, m\pixelY, f\rect)
 			m\activeUIID = 0

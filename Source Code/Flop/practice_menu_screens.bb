@@ -82,9 +82,6 @@ Function CreatePracticeMenuSideBar(m.PracticeMenu)
 	endif
 	Local ConsoleScreen = ui_do_button(m, "Console", startX, startY, m\buttonWidth, m\buttonHeight, -1, errorColor, 0, 0)
 	if ConsoleScreen then
-		if m\console\err then
-			m\console\err = false
-		endif
 		FlushKeys()
 		m\activeScreen = CONSOLE_SCREEN
 	endif
@@ -96,7 +93,9 @@ Function CreatePracticeMenuSideBar(m.PracticeMenu)
 		QuitGame()
 	endif 
 
-	if keyhit(15) then ;Tab
+	;So when we hit tab, we autocomplete instead of changing screens.
+	if m\console\autocompleteString = "" and keyhit(15) then ;Tab
+		FlushKeys()
 		if KeyDown(42) Then ;Shift
 			m\activeScreen = m\activeScreen - 1
 			if m\activeScreen < HOME_SCREEN then
@@ -448,6 +447,8 @@ Function CreatePracticeMenuConsoleScreen(m.PracticeMenu)
 End Function
 
 Function UpdatePracticeMenuConsoleScreen(m.PracticeMenu)
+
+	if m\console\err then m\console\err = false
 
 	Local startX% = m\activeRect\x + m\padding
 	Local startY% = m\activeRect\y + m\padding

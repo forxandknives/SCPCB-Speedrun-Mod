@@ -89,7 +89,7 @@ Function DoConsoleCommand(m.PracticeMenu, command$)
 End Function
 
 Function FlopConsoleAlert(m.practiceMenu, error$, problem%=CONSOLE_DEFAULT)
-	if m\activeScreen <> CONSOLE_SCREEN then
+	if m\activeScreen <> CONSOLE_SCREEN and problem = CONSOLE_ERROR then
 		m\console\err = true
 	endif
 	AddToCommandHistory(m, error, problem)
@@ -188,6 +188,7 @@ Function BuildConsoleInputString(m.PracticeMenu, c.FlopConsole)
 		if c\autocompleteString <> "" then
 			c\inputString = c\autoCompleteString + " "
 			c\cIndex = len(c\inputString)
+			c\autocompleteString = ""
 		endif
 	endif
 

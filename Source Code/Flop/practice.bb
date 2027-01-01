@@ -523,7 +523,7 @@ Function DrawFlopButtons(m.PracticeMenu)
         ;if m\buttons\id = m\hotUIID then 
         ;    hot = true 
         ;endif    
-        ;Rect(bx, by, m\buttons\rect\width, m\buttons\rect\height, hot)        
+        ;Rect(bx, by, m\buttons\rect\width, m\buttons\rect\height, hot)
 		if m\buttons\toggle <> -1 then
 			Local newWidth% = int(m\buttons\rect\width * 0.90)
 			Local newHeight = int(m\buttons\rect\height * 0.80)
@@ -542,6 +542,12 @@ Function DrawFlopButtons(m.PracticeMenu)
 		else
 			;Main button rect body
 			Rect(bx, by, m\buttons\rect\width, m\buttons\rect\height, true)
+			if m\buttons\useShader And m\buttons\rect\width = m\buttonWidth then
+				SetEffectFloat(buttonShader\shader, "gTime", float(FlopTimerGetElapsedTime()/1000.0))
+				Set2DEffect(buttonShader\shader)
+				DrawImage(ButtonImage, bx, by)
+				Clear2DEffect()
+			endif
 			
 			;Don't worry about all this fr...
 			;SetBuffer(ImageBuffer(ButtonImage))
