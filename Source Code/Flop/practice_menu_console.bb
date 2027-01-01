@@ -296,13 +296,20 @@ Function SetConsoleTextColor(problem%)
 end function
 
 Function SetAutocompleteString(console.FlopConsole, s$)
+	;THIS NEEDS TO BE RE-WORKED..........
+	;DO SUBSTRING INSTEAD OF STRING INSIDE OTHER STRING.
 	if s = "" then
 		console\autocompleteString = ""
 		return
 	endif
 
 	for c.ConsoleFunction = Each ConsoleFunction
-		if Instr(c\keyword, s) then
+		Local aLen% = len(s)
+		if len(c\keyword) < aLen then Continue
+		
+		Local keywordSub$ = Mid(c\keyword, 1, aLen)
+		
+		if s = keywordSub then
 			console\autocompleteString = c\keyword
 			return
 		endif
